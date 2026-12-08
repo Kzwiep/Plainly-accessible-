@@ -92,11 +92,107 @@
 		};
 	}
 
+	/*
+	 * Who can fix a problem: the page's own content, the Site Editor,
+	 * the theme, or another plugin. Decided from where the element sits
+	 * on the page and which plugin, if any, its markup points to.
+	 */
+	var CONTENT_AREAS = '.entry-content, .wp-block-post-content, .post-content, .page-content';
+	var MIN_SLUG_LENGTH = 4;
+
+	function pluginFor( element ) {
+		var plugins = config.plugins || [];
+		var markup = element.outerHTML.slice( 0, 2000 ).toLowerCase();
+		var names = [];
+		for ( var node = element; node && node.nodeType === 1; node = node.parentElement ) {
+			names.push( ( node.id + ' ' + ( typeof node.className === 'string' ? node.className : '' ) ).toLowerCase() );
+		}
+		var trail = names.join( ' ' );
+
+		for ( var i = 0; i < plugins.length; i++ ) {
+			var slug = plugins[ i ].slug;
+			if ( slug.length < MIN_SLUG_LENGTH ) {
+				continue;
+			}
+			if ( markup.indexOf( '/plugins/' + slug + '/' ) !== -1 || trail.indexOf( slug ) !== -1 ) {
+				return plugins[ i ];
+			}
+		}
+		return null;
+	}
+
+	function ownerOf( doc, node ) {
+		var selector = node.target && node.target[ 0 ];
+		var element = null;
+		if ( typeof selector === 'string' ) {
+			try {
+				element = doc.querySelector( selector );
+			} catch ( error ) {
+				element = null;
+			}
+		}
+		if ( ! element ) {
+			return { kind: 'theme' };
+		}
+		var plugin = pluginFor( element );
+		if ( plugin ) {
+			return { kind: 'plugin', name: plugin.name };
+		}
+		if ( element.closest( CONTENT_AREAS ) ) {
+			return { kind: 'content' };
+		}
+		return { kind: config.isBlockTheme ? 'site' : 'theme' };
+	}
+
+	function classify( outcome, doc ) {
+		outcome.violations.forEach( function ( rule ) {
+			rule.nodes.forEach( function ( node ) {
+				node.owner = ownerOf( doc, node );
+			} );
+		} );
+	}
+
+	function ownerText( owner ) {
+		switch ( owner.kind ) {
+			case 'content':
+				return strings.ownerContent;
+			case 'site':
+				return strings.ownerSite;
+			case 'plugin':
+				return format( strings.ownerPlugin, owner.name );
+			default:
+				return strings.ownerTheme;
+		}
+	}
+
+	function sameOwner( a, b ) {
+		return a.kind === b.kind && a.name === b.name;
+	}
+
+	function renderOwner( rule, editUrl ) {
+		var owners = rule.nodes.map( function ( node ) {
+			return node.owner || { kind: 'theme' };
+		} );
+		var first = owners[ 0 ];
+		var mixed = owners.some( function ( owner ) {
+			return ! sameOwner( owner, first );
+		} );
+		var box = el( 'div', { 'class': 'plainly-a11y-owner plainly-a11y-owner-' + ( mixed ? 'mixed' : first.kind ) } );
+		box.appendChild( el( 'h4', null, strings.whoCanFix ) );
+		var p = el( 'p', null, mixed ? strings.ownerMixed : ownerText( first ) );
+		if ( ! mixed && first.kind === 'content' && editUrl ) {
+			p.appendChild( document.createTextNode( ' ' ) );
+			p.appendChild( el( 'a', { href: editUrl }, strings.editPage ) );
+		}
+		box.appendChild( p );
+		return box;
+	}
+
 	function byImpact( a, b ) {
 		return IMPACT_ORDER.indexOf( a.impact ) - IMPACT_ORDER.indexOf( b.impact );
 	}
 
-	function renderViolation( rule ) {
+	function renderViolation( rule, editUrl ) {
 		var text = plain( rule );
 		var impact = rule.impact || 'minor';
 		var article = el( 'article', { 'class': 'plainly-a11y-issue plainly-a11y-impact-' + impact } );
@@ -114,6 +210,8 @@
 			article.appendChild( el( 'p', null, text.fix ) );
 		}
 
+		article.appendChild( renderOwner( rule, editUrl ) );
+
 		var link = guideUrl( rule );
 		if ( link ) {
 			var guide = el( 'a', { href: link, target: '_blank', rel: 'noopener noreferrer' }, strings.fullGuide + ' ' );
@@ -130,6 +228,9 @@
 			var item = el( 'li' );
 			var snippet = node.html.length > 300 ? node.html.slice( 0, 300 ) + '…' : node.html;
 			item.appendChild( el( 'code', null, snippet ) );
+			if ( node.owner && rule.nodes.length > 1 ) {
+				item.appendChild( el( 'p', { 'class': 'plainly-a11y-node-owner' }, strings.whoCanFix + ': ' + ownerText( node.owner ) ) );
+			}
 			if ( node.failureSummary ) {
 				item.appendChild( el( 'p', { 'class': 'plainly-a11y-detail' }, node.failureSummary ) );
 			}
@@ -156,7 +257,7 @@
 		review.appendChild( details );
 	}
 
-	function renderResults( outcome ) {
+	function renderResults( outcome, editUrl ) {
 		var violations = outcome.violations.slice().sort( byImpact );
 		var places = violations.reduce( function ( total, rule ) {
 			return total + rule.nodes.length;
@@ -172,7 +273,7 @@
 			strings.noProblems;
 
 		violations.forEach( function ( rule ) {
-			list.appendChild( renderViolation( rule ) );
+			list.appendChild( renderViolation( rule, editUrl ) );
 		} );
 		renderReview( outcome.incomplete || [] );
 
@@ -224,7 +325,7 @@
 		setStatus( message );
 	}
 
-	function runScan( url ) {
+	function runScan( url, editUrl ) {
 		var frame = el( 'iframe', { title: 'scan', tabindex: '-1' } );
 		var timer = window.setTimeout( function () {
 			fail( strings.timedOut, frame, timer );
@@ -257,8 +358,9 @@
 					resultTypes: [ 'violations', 'incomplete' ]
 					} );
 				} ).then( function ( outcome ) {
+					classify( outcome, doc );
 					finish( frame, timer );
-					renderResults( outcome );
+					renderResults( outcome, editUrl );
 				} ).catch( function () {
 					fail( strings.loadFailed, frame, timer );
 				} );
@@ -279,6 +381,6 @@
 		results.hidden = true;
 		setBusy( true );
 		setStatus( strings.loading );
-		runScan( select.value );
+		runScan( select.value, select.options[ select.selectedIndex ].getAttribute( 'data-edit' ) || '' );
 	} );
 }() );

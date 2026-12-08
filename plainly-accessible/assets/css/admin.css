@@ -126,3 +126,25 @@
 		animation: none !important;
 	}
 }
+
+.plainly-a11y-owner {
+	margin: 12px 0 8px;
+	padding: 8px 12px;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.plainly-a11y-owner h4 {
+	margin-top: 0;
+}
+
+.plainly-a11y-owner-content {
+	background: #edfaef;
+	border-color: #68de7c;
+}
+
+.plainly-a11y-node-owner {
+	font-weight: 600;
+	margin: 4px 0;
+}

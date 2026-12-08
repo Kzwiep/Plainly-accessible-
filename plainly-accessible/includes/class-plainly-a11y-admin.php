@@ -120,6 +120,8 @@ class Plainly_A11y_Admin {
 			'guideBase'     => PLAINLY_A11Y_GUIDE_BASE,
 			'rules'         => plainly_a11y_plain_english_rules(),
 			'timeoutMs'     => 30000,
+			'isBlockTheme'  => function_exists( 'wp_is_block_theme' ) && wp_is_block_theme(),
+			'plugins'       => self::active_plugin_list(),
 			'strings'       => array(
 				'loading'      => __( 'Loading the page…', 'plainly-accessible' ),
 				'scanning'     => __( 'Checking the page for accessibility problems…', 'plainly-accessible' ),
@@ -147,6 +149,14 @@ class Plainly_A11y_Admin {
 				'fullGuide'    => __( 'Step-by-step fix guide', 'plainly-accessible' ),
 				'opensNewTab'  => __( '(opens in a new tab)', 'plainly-accessible' ),
 				'needsReview'  => __( 'Needs a person to check', 'plainly-accessible' ),
+				'whoCanFix'    => __( 'Who can fix this', 'plainly-accessible' ),
+				'ownerContent' => __( 'You can fix this in the page editor.', 'plainly-accessible' ),
+				'ownerSite'    => __( 'You can usually fix this in the Site Editor (Appearance > Editor), where the header, footer and templates live.', 'plainly-accessible' ),
+				'ownerTheme'   => __( 'This comes from your theme. Ask the theme author or your developer to fix it.', 'plainly-accessible' ),
+				/* translators: %s: plugin name */
+				'ownerPlugin'  => __( 'This comes from the %s plugin. Report it to that plugin\'s author.', 'plainly-accessible' ),
+				'ownerMixed'   => __( 'Different places need different people to fix them. See each place below.', 'plainly-accessible' ),
+				'editPage'     => __( 'Edit this page', 'plainly-accessible' ),
 				'impact'       => array(
 					'critical' => __( 'Critical', 'plainly-accessible' ),
 					'serious'  => __( 'Serious', 'plainly-accessible' ),
@@ -164,15 +174,45 @@ class Plainly_A11y_Admin {
 	}
 
 	/**
+	 * Active plugins other than this one, so problems can be traced to them.
+	 *
+	 * @return array<int, array{slug: string, name: string}>
+	 */
+	private static function active_plugin_list() {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		$all    = get_plugins();
+		$own    = plugin_basename( PLAINLY_A11Y_FILE );
+		$result = array();
+		foreach ( (array) get_option( 'active_plugins', array() ) as $file ) {
+			if ( $file === $own || ! isset( $all[ $file ] ) ) {
+				continue;
+			}
+			$slug = dirname( $file );
+			if ( '.' === $slug ) {
+				$slug = basename( $file, '.php' );
+			}
+			$result[] = array(
+				'slug' => strtolower( $slug ),
+				'name' => $all[ $file ]['Name'],
+			);
+		}
+		return $result;
+	}
+
+	/**
 	 * Published pages and posts the user can pick from.
 	 *
 	 * @return array<int, array{url: string, title: string}>
 	 */
 	private static function scan_targets() {
-		$targets = array(
+		$front_id = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
+		$targets  = array(
 			array(
 				'url'   => home_url( '/' ),
 				'title' => __( 'Home page', 'plainly-accessible' ),
+				'edit'  => $front_id ? (string) get_edit_post_link( $front_id, 'raw' ) : '',
 			),
 		);
 
@@ -199,6 +239,7 @@ class Plainly_A11y_Admin {
 			$type_object = get_post_type_object( $post->post_type );
 			$targets[]   = array(
 				'url'   => get_permalink( $post ),
+				'edit'  => (string) get_edit_post_link( $post, 'raw' ),
 				'title' => $type_object ? $title . ' (' . $type_object->labels->singular_name . ')' : $title,
 			);
 		}
@@ -225,7 +266,7 @@ class Plainly_A11y_Admin {
 				<label for="plainly-a11y-target"><?php esc_html_e( 'Page to check', 'plainly-accessible' ); ?></label>
 				<select id="plainly-a11y-target" name="target">
 					<?php foreach ( $targets as $target ) : ?>
-						<option value="<?php echo esc_url( $target['url'] ); ?>"><?php echo esc_html( $target['title'] ); ?></option>
+						<option value="<?php echo esc_url( $target['url'] ); ?>" data-edit="<?php echo esc_url( $target['edit'] ); ?>"><?php echo esc_html( $target['title'] ); ?></option>
 					<?php endforeach; ?>
 				</select>
 				<button type="submit" class="button button-primary" id="plainly-a11y-run">
