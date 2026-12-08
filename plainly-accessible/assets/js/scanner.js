@@ -181,6 +181,38 @@
 		heading.focus();
 	}
 
+	/*
+	 * Wait until the page has finished building itself: fonts loaded, and
+	 * no changes to the page for a short quiet period (capped), so that
+	 * menus and other script-built parts are included in every check.
+	 */
+	function settle( win, doc ) {
+		var QUIET_MS = 600;
+		var MAX_MS = 5000;
+		var fonts = doc.fonts && doc.fonts.ready ? doc.fonts.ready : Promise.resolve();
+
+		return fonts.catch( function () {} ).then( function () {
+			return new Promise( function ( resolve ) {
+				var quietTimer;
+				var observer = new win.MutationObserver( function () {
+					win.clearTimeout( quietTimer );
+					quietTimer = win.setTimeout( done, QUIET_MS );
+				} );
+				var capTimer = win.setTimeout( done, MAX_MS );
+
+				function done() {
+					observer.disconnect();
+					win.clearTimeout( quietTimer );
+					win.clearTimeout( capTimer );
+					resolve();
+				}
+
+				observer.observe( doc.documentElement, { childList: true, subtree: true, attributes: true } );
+				quietTimer = win.setTimeout( done, QUIET_MS );
+			} );
+		} );
+	}
+
 	function finish( frame, timer ) {
 		window.clearTimeout( timer );
 		frame.remove();
@@ -219,9 +251,11 @@
 				fail( strings.noEngine, frame, timer );
 			};
 			script.onload = function () {
-				win.axe.run( doc, {
+				settle( win, doc ).then( function () {
+					return win.axe.run( doc, {
 					runOnly: { type: 'tag', values: WCAG_TAGS },
 					resultTypes: [ 'violations', 'incomplete' ]
+					} );
 				} ).then( function ( outcome ) {
 					finish( frame, timer );
 					renderResults( outcome );
