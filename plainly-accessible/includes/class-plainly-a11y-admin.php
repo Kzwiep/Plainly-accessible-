@@ -315,7 +315,7 @@ class Plainly_A11y_Admin {
 		?>
 		<div class="plainly-a11y-brand">
 			<div class="plainly-a11y-brand-name">
-				<svg class="plainly-a11y-logo" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#2271b1"></rect><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+				<svg class="plainly-a11y-logo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#1d2327"></rect><path d="M22 50V14h11a10 10 0 0 1 0 20H22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M40 44l4 4 9-10" fill="none" stroke="#72aee6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
 				<span><?php esc_html_e( 'Plainly Accessible', 'plainly-accessible' ); ?></span>
 				<?php if ( '' !== $tag ) : ?>
 					<span class="plainly-a11y-brand-tag"><?php echo esc_html( $tag ); ?></span>
