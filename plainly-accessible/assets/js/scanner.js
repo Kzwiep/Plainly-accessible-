@@ -357,7 +357,10 @@
 				item.appendChild( el( 'p', { 'class': 'plainly-a11y-node-owner' }, strings.whoCanFix + ': ' + ownerText( node.owner ) ) );
 			}
 			if ( node.failureSummary ) {
-				item.appendChild( el( 'p', { 'class': 'plainly-a11y-detail' }, node.failureSummary ) );
+				var detail = el( 'p', { 'class': 'plainly-a11y-detail' } );
+				detail.appendChild( el( 'strong', null, strings.techDetails ) );
+				detail.appendChild( document.createTextNode( '\n' + node.failureSummary ) );
+				item.appendChild( detail );
 			}
 			places.appendChild( item );
 		} );

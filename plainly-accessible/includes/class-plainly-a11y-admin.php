@@ -153,6 +153,7 @@ class Plainly_A11y_Admin {
 				'whoAffected'  => __( 'Who this affects', 'plainly-accessible' ),
 				'howToFix'     => __( 'How to fix it', 'plainly-accessible' ),
 				'whereFound'   => __( 'Where it was found', 'plainly-accessible' ),
+				'techDetails'  => __( 'Technical details for developers:', 'plainly-accessible' ),
 				'fullGuide'    => __( 'Step-by-step fix guide', 'plainly-accessible' ),
 				'opensNewTab'  => __( '(opens in a new tab)', 'plainly-accessible' ),
 				'needsReview'  => __( 'Needs a person to check', 'plainly-accessible' ),
