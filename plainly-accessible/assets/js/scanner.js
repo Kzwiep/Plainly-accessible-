@@ -38,6 +38,10 @@
 		} ).replace( '%s', String( args[ 0 ] ) );
 	}
 
+	function count( n, one, many ) {
+		return format( n === 1 ? one : many, n );
+	}
+
 	function el( tag, attrs, text ) {
 		var node = document.createElement( tag );
 		if ( attrs ) {
@@ -143,7 +147,7 @@
 			return;
 		}
 		var details = el( 'details', { 'class': 'plainly-a11y-review' } );
-		details.appendChild( el( 'summary', null, strings.needsReview + ' — ' + format( strings.reviewCount, incomplete.length ) ) );
+		details.appendChild( el( 'summary', null, strings.needsReview + ' — ' + count( incomplete.length, strings.reviewOne, strings.reviewMany ) ) );
 		var items = el( 'ul' );
 		incomplete.forEach( function ( rule ) {
 			items.appendChild( el( 'li', null, plain( rule ).title + ' (' + rule.nodes.length + ')' ) );
@@ -160,7 +164,11 @@
 
 		list.textContent = '';
 		summary.textContent = violations.length ?
-			format( strings.summary, violations.length, places ) :
+			format(
+				strings.summary,
+				count( violations.length, strings.problemOne, strings.problemMany ),
+				count( places, strings.placeOne, strings.placeMany )
+			) :
 			strings.noProblems;
 
 		violations.forEach( function ( rule ) {

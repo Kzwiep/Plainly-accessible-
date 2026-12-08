@@ -128,10 +128,19 @@ class Plainly_A11y_Admin {
 				'loadFailed'   => __( 'The page could not be loaded for scanning. Check that it is published and on this site.', 'plainly-accessible' ),
 				'timedOut'     => __( 'The scan took too long and was stopped. Try again, or try a smaller page.', 'plainly-accessible' ),
 				'noProblems'   => __( 'No automatically detectable problems found. Automated checks catch only part of all issues, so also work through the manual checklist below.', 'plainly-accessible' ),
-				/* translators: 1: number of problems, 2: number of places on the page */
-				'summary'      => __( '%1$s problems found in %2$s places on this page.', 'plainly-accessible' ),
+				/* translators: 1: "1 problem" or "N problems", 2: "1 place" or "N places" */
+				'summary'      => __( '%1$s found in %2$s on this page.', 'plainly-accessible' ),
+				/* translators: %s: number of problems */
+				'problemOne'   => __( '%s problem', 'plainly-accessible' ),
+				/* translators: %s: number of problems */
+				'problemMany'  => __( '%s problems', 'plainly-accessible' ),
+				/* translators: %s: number of places */
+				'placeOne'     => __( '%s place', 'plainly-accessible' ),
+				/* translators: %s: number of places */
+				'placeMany'    => __( '%s places', 'plainly-accessible' ),
+				'reviewOne'    => __( '1 item needs a person to check it.', 'plainly-accessible' ),
 				/* translators: %s: number of items to check by hand */
-				'reviewCount'  => __( '%s items need a person to check them.', 'plainly-accessible' ),
+				'reviewMany'   => __( '%s items need a person to check them.', 'plainly-accessible' ),
 				'whoAffected'  => __( 'Who this affects', 'plainly-accessible' ),
 				'howToFix'     => __( 'How to fix it', 'plainly-accessible' ),
 				'whereFound'   => __( 'Where it was found', 'plainly-accessible' ),
