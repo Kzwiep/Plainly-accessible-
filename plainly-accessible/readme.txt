@@ -1,5 +1,5 @@
 === Plainly Accessible ===
-Contributors: (your WordPress.org username)
+Contributors: kylezwiep
 Tags: accessibility, wcag, ada, a11y, accessibility checker
 Requires at least: 6.0
 Tested up to: 7.2

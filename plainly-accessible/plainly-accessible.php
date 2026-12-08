@@ -5,7 +5,8 @@
  * Version:           0.3.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            Plainly Accessible
+ * Author:            kylezwiep
+ * Author URI:        https://profiles.wordpress.org/kylezwiep/
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       plainly-accessible
