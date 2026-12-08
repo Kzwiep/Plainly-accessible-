@@ -4,7 +4,7 @@ Tags: accessibility, wcag, ada, a11y, accessibility checker
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,7 @@ Plainly Accessible checks your pages for common accessibility problems and expla
 * Problems are sorted by severity, from critical to minor.
 * Every problem explains who it affects and how to fix it, with a link to a step-by-step guide.
 * "Who can fix this" tells you whether a problem is in your page content, your theme, or another plugin, so you know where to go.
+* When a theme or plugin causes a problem, you get a ready-to-send message for its author, with all the technical details filled in.
 * A short hand-check list covers what automated tools cannot detect.
 * Private by design: scans run in your own browser. No page content is sent anywhere.
 
@@ -40,6 +41,9 @@ No tool can do that alone. Automated checks catch part of all issues; the hand-c
 No. The check runs in your browser on your own site.
 
 == Changelog ==
+
+= 0.3.0 =
+* Problems that come from a theme or plugin now include a ready-to-send message for its author, with a Copy message button and a link to its support forum.
 
 = 0.2.0 =
 * New "Who can fix this" label on every problem: your page content (with an Edit this page link), the Site Editor, your theme, or a named plugin.

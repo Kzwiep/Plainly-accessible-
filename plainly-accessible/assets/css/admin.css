@@ -148,3 +148,34 @@
 	font-weight: 600;
 	margin: 4px 0;
 }
+
+.plainly-a11y-report {
+	margin: 8px 0;
+	padding: 8px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.plainly-a11y-report label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.plainly-a11y-report textarea {
+	width: 100%;
+	font-family: Menlo, Consolas, monospace;
+	font-size: 12px;
+}
+
+.plainly-a11y-report-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+}
+
+.plainly-a11y-copy-status {
+	font-weight: 600;
+}

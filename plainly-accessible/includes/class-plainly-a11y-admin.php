@@ -122,6 +122,12 @@ class Plainly_A11y_Admin {
 			'timeoutMs'     => 30000,
 			'isBlockTheme'  => function_exists( 'wp_is_block_theme' ) && wp_is_block_theme(),
 			'plugins'       => self::active_plugin_list(),
+			'theme'         => array(
+				'name'    => wp_get_theme()->get( 'Name' ),
+				'slug'    => get_stylesheet(),
+				'version' => wp_get_theme()->get( 'Version' ),
+			),
+			'wpVersion'     => get_bloginfo( 'version' ),
 			'strings'       => array(
 				'loading'      => __( 'Loading the page…', 'plainly-accessible' ),
 				'scanning'     => __( 'Checking the page for accessibility problems…', 'plainly-accessible' ),
@@ -157,6 +163,20 @@ class Plainly_A11y_Admin {
 				'ownerPlugin'  => __( 'This comes from the %s plugin. Report it to that plugin\'s author.', 'plainly-accessible' ),
 				'ownerMixed'   => __( 'Different places need different people to fix them. See each place below.', 'plainly-accessible' ),
 				'editPage'     => __( 'Edit this page', 'plainly-accessible' ),
+				/* translators: %s: plugin or theme name */
+				'reportTitle'  => __( 'Message for the %s author', 'plainly-accessible' ),
+				'reportIntro'  => __( 'Copy this message and send it to the author. It explains the problem and includes the technical details they need.', 'plainly-accessible' ),
+				'reportLabel'  => __( 'Message to send', 'plainly-accessible' ),
+				'copy'         => __( 'Copy message', 'plainly-accessible' ),
+				'copied'       => __( 'Message copied.', 'plainly-accessible' ),
+				'copyFailed'   => __( 'Could not copy automatically. Select the text in the box and copy it yourself.', 'plainly-accessible' ),
+				'supportForum' => __( 'Open its support forum on WordPress.org', 'plainly-accessible' ),
+				/* translators: Placeholders in braces are filled in automatically; keep them as they are. */
+				'reportBody'   => __( "Subject: Accessibility problem: {title}\n\nHello,\n\nI use {owner} on my WordPress site, and an accessibility check found a problem that seems to come from it.\n\nProblem: {title}\nWho it affects: {who}\nTechnical details: {help} (axe-core rule \"{rule}\"; {standards})\nPage: {page}\n\nWhere it appears:\n{places}\n\nMy setup: WordPress {wp}; {versions}\n\nCould you look into fixing this in a future update? Thank you for your work on it.", 'plainly-accessible' ),
+				/* translators: 1: plugin name, 2: version */
+				'ownerPluginV' => __( 'the %1$s plugin (version %2$s)', 'plainly-accessible' ),
+				/* translators: 1: theme name, 2: version */
+				'ownerThemeV'  => __( 'the %1$s theme (version %2$s)', 'plainly-accessible' ),
 				'impact'       => array(
 					'critical' => __( 'Critical', 'plainly-accessible' ),
 					'serious'  => __( 'Serious', 'plainly-accessible' ),
@@ -194,8 +214,9 @@ class Plainly_A11y_Admin {
 				$slug = basename( $file, '.php' );
 			}
 			$result[] = array(
-				'slug' => strtolower( $slug ),
-				'name' => $all[ $file ]['Name'],
+				'slug'    => strtolower( $slug ),
+				'name'    => $all[ $file ]['Name'],
+				'version' => $all[ $file ]['Version'],
 			);
 		}
 		return $result;

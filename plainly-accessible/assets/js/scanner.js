@@ -136,7 +136,7 @@
 		}
 		var plugin = pluginFor( element );
 		if ( plugin ) {
-			return { kind: 'plugin', name: plugin.name };
+			return { kind: 'plugin', name: plugin.name, slug: plugin.slug, version: plugin.version };
 		}
 		if ( element.closest( CONTENT_AREAS ) ) {
 			return { kind: 'content' };
@@ -188,11 +188,135 @@
 		return box;
 	}
 
+	/*
+	 * A ready-to-send message for the theme or plugin author, one per
+	 * author, with the details a developer needs to reproduce the problem.
+	 */
+	var MAX_PLACES_IN_REPORT = 3;
+	var REPORT_SNIPPET_LENGTH = 200;
+
+	function authorOf( owner ) {
+		var theme = config.theme || {};
+		if ( owner.kind === 'plugin' ) {
+			return {
+				key: 'plugin:' + owner.slug,
+				name: owner.name,
+				label: format( strings.ownerPluginV, owner.name, owner.version ),
+				forum: 'https://wordpress.org/support/plugin/' + encodeURIComponent( owner.slug ) + '/'
+			};
+		}
+		if ( owner.kind === 'theme' || owner.kind === 'site' ) {
+			return {
+				key: 'theme',
+				name: theme.name,
+				label: format( strings.ownerThemeV, theme.name, theme.version ),
+				forum: 'https://wordpress.org/support/theme/' + encodeURIComponent( theme.slug ) + '/'
+			};
+		}
+		return null;
+	}
+
+	function reportText( rule, author, nodes, pageUrl ) {
+		var text = plain( rule );
+		var standards = rule.tags.filter( function ( tag ) {
+			return /^wcag\d/.test( tag );
+		} ).join( ', ' ) || 'best practice';
+		var places = nodes.slice( 0, MAX_PLACES_IN_REPORT ).map( function ( node, i ) {
+			var code = node.html.length > REPORT_SNIPPET_LENGTH ? node.html.slice( 0, REPORT_SNIPPET_LENGTH ) + '…' : node.html;
+			return ( i + 1 ) + '. ' + code + '\n   Selector: ' + ( node.target || [] ).join( ' ' );
+		} ).join( '\n' );
+		var values = {
+			title: text.title,
+			owner: author.label,
+			who: text.who,
+			help: rule.help,
+			rule: rule.id,
+			standards: standards,
+			page: pageUrl,
+			places: places,
+			wp: config.wpVersion,
+			versions: author.key === 'theme' ? author.label :
+				format( strings.ownerThemeV, ( config.theme || {} ).name, ( config.theme || {} ).version ) + '; ' + author.label
+		};
+		return strings.reportBody.replace( /\{(\w+)\}/g, function ( match, key ) {
+			return Object.prototype.hasOwnProperty.call( values, key ) ? values[ key ] : match;
+		} );
+	}
+
+	var reportCounter = 0;
+
+	function copyFrom( textarea, statusEl ) {
+		function done( ok ) {
+			statusEl.textContent = ok ? strings.copied : strings.copyFailed;
+		}
+		if ( navigator.clipboard && navigator.clipboard.writeText ) {
+			navigator.clipboard.writeText( textarea.value ).then( function () {
+				done( true );
+			}, function () {
+				textarea.select();
+				done( false );
+			} );
+			return;
+		}
+		textarea.select();
+		var ok = false;
+		try {
+			ok = document.execCommand( 'copy' );
+		} catch ( error ) {
+			ok = false;
+		}
+		done( ok );
+	}
+
+	function renderReports( rule, pageUrl ) {
+		var groups = {};
+		var order = [];
+		rule.nodes.forEach( function ( node ) {
+			var author = node.owner ? authorOf( node.owner ) : null;
+			if ( ! author ) {
+				return;
+			}
+			if ( ! groups[ author.key ] ) {
+				groups[ author.key ] = { author: author, nodes: [] };
+				order.push( author.key );
+			}
+			groups[ author.key ].nodes.push( node );
+		} );
+
+		var wrap = el( 'div', { 'class': 'plainly-a11y-reports' } );
+		order.forEach( function ( key ) {
+			var group = groups[ key ];
+			var id = 'plainly-a11y-report-' + ( ++reportCounter );
+			var details = el( 'details', { 'class': 'plainly-a11y-report' } );
+			details.appendChild( el( 'summary', null, format( strings.reportTitle, group.author.name ) ) );
+			details.appendChild( el( 'p', null, strings.reportIntro ) );
+			details.appendChild( el( 'label', { 'for': id }, strings.reportLabel ) );
+			var box = el( 'textarea', { id: id, rows: '12', readonly: 'readonly' } );
+			box.value = reportText( rule, group.author, group.nodes, pageUrl );
+			details.appendChild( box );
+			var actions = el( 'p', { 'class': 'plainly-a11y-report-actions' } );
+			var button = el( 'button', { type: 'button', 'class': 'button' }, strings.copy );
+			var copyStatus = el( 'span', { 'class': 'plainly-a11y-copy-status', role: 'status' } );
+			button.addEventListener( 'click', function () {
+				copyFrom( box, copyStatus );
+			} );
+			actions.appendChild( button );
+			actions.appendChild( document.createTextNode( ' ' ) );
+			var forum = el( 'a', { href: group.author.forum, target: '_blank', rel: 'noopener noreferrer' }, strings.supportForum + ' ' );
+			forum.appendChild( el( 'span', { 'class': 'screen-reader-text' }, strings.opensNewTab ) );
+			actions.appendChild( forum );
+			actions.appendChild( copyStatus );
+			details.appendChild( actions );
+			wrap.appendChild( details );
+		} );
+		return wrap;
+	}
+
 	function byImpact( a, b ) {
 		return IMPACT_ORDER.indexOf( a.impact ) - IMPACT_ORDER.indexOf( b.impact );
 	}
 
-	function renderViolation( rule, editUrl ) {
+	function renderViolation( rule, editUrl, pageUrl ) {
 		var text = plain( rule );
 		var impact = rule.impact || 'minor';
 		var article = el( 'article', { 'class': 'plainly-a11y-issue plainly-a11y-impact-' + impact } );
@@ -211,6 +335,7 @@
 		}
 
 		article.appendChild( renderOwner( rule, editUrl ) );
+		article.appendChild( renderReports( rule, pageUrl ) );
 
 		var link = guideUrl( rule );
 		if ( link ) {
@@ -257,7 +382,7 @@
 		review.appendChild( details );
 	}
 
-	function renderResults( outcome, editUrl ) {
+	function renderResults( outcome, editUrl, pageUrl ) {
 		var violations = outcome.violations.slice().sort( byImpact );
 		var places = violations.reduce( function ( total, rule ) {
 			return total + rule.nodes.length;
@@ -273,7 +398,7 @@
 			strings.noProblems;
 
 		violations.forEach( function ( rule ) {
-			list.appendChild( renderViolation( rule, editUrl ) );
+			list.appendChild( renderViolation( rule, editUrl, pageUrl ) );
 		} );
 		renderReview( outcome.incomplete || [] );
 
@@ -360,7 +485,7 @@
 				} ).then( function ( outcome ) {
 					classify( outcome, doc );
 					finish( frame, timer );
-					renderResults( outcome, editUrl );
+					renderResults( outcome, editUrl, url );
 				} ).catch( function () {
 					fail( strings.loadFailed, frame, timer );
 				} );

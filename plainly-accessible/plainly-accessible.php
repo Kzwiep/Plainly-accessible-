@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Plainly Accessible
  * Description:       Scan your pages for accessibility problems and get plain-English explanations of how to fix them.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Plainly Accessible
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLAINLY_A11Y_VERSION', '0.2.0' );
+define( 'PLAINLY_A11Y_VERSION', '0.3.0' );
 define( 'PLAINLY_A11Y_FILE', __FILE__ );
 define( 'PLAINLY_A11Y_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PLAINLY_A11Y_URL', plugin_dir_url( __FILE__ ) );
