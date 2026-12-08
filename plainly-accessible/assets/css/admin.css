@@ -1,25 +1,98 @@
-/* Plainly Accessible admin screen */
+/* Plainly Accessible admin screens. Stays close to WordPress's own look. */
+
+/* Shared building blocks */
+.plainly-a11y .button,
+.plainly-a11y select {
+	border-radius: 8px;
+}
+
+.plainly-a11y .button {
+	min-height: 40px;
+	padding: 0 16px;
+	line-height: 38px;
+	font-size: 14px;
+}
+
+.plainly-a11y-panel {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 12px;
+	padding: 16px 20px;
+}
+
+/* Branded header */
+.plainly-a11y-brand {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 20px;
+	margin: 0 0 16px;
+	padding: 12px 20px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 12px;
+}
+
+.plainly-a11y-brand-name {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 18px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.plainly-a11y-logo {
+	flex: none;
+}
+
+.plainly-a11y-brand-tag {
+	padding: 1px 8px;
+	border: 1px solid #c3c4c7;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 400;
+	color: #50575e;
+}
+
+.plainly-a11y-brand-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 20px;
+	font-size: 13px;
+}
 
 .plainly-a11y-intro {
 	max-width: 60em;
 	font-size: 14px;
 }
 
+/* Page picker */
 .plainly-a11y-form {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 8px 12px;
-	align-items: center;
+	gap: 12px;
+	align-items: flex-end;
+	max-width: 60em;
 	margin: 16px 0;
 }
 
-.plainly-a11y-form label {
+.plainly-a11y-field {
+	display: flex;
+	flex: 1 1 280px;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.plainly-a11y-field label {
 	font-weight: 600;
 }
 
 .plainly-a11y-form select {
-	max-width: 100%;
-	min-width: 16em;
+	width: 100%;
+	max-width: none;
+	min-height: 40px;
 }
 
 .plainly-a11y-status {
@@ -27,83 +100,299 @@
 	font-weight: 600;
 }
 
+/* Results */
+.plainly-a11y-results {
+	max-width: 60em;
+}
+
+.plainly-a11y-results h2 {
+	margin-bottom: 4px;
+	font-size: 20px;
+}
+
 .plainly-a11y-results h2:focus {
 	outline: 2px solid #2271b1;
 	outline-offset: 2px;
 }
 
-.plainly-a11y-issue {
-	max-width: 60em;
+.plainly-a11y-summary {
 	margin: 0 0 16px;
-	padding: 12px 16px;
-	background: #fff;
-	border: 1px solid #c3c4c7;
-	border-left-width: 6px;
+	font-size: 14px;
+	color: #3c434a;
 }
 
-.plainly-a11y-impact-critical { border-left-color: #b32d2e; }
-.plainly-a11y-impact-serious  { border-left-color: #b26200; }
-.plainly-a11y-impact-moderate { border-left-color: #2271b1; }
-.plainly-a11y-impact-minor    { border-left-color: #646970; }
+.plainly-a11y-counts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 12px;
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.plainly-a11y-count {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 14px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-top: 4px solid #50575e;
+	border-radius: 12px;
+}
+
+.plainly-a11y-count-label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+}
+
+.plainly-a11y-count-number {
+	font-size: 32px;
+	font-weight: 600;
+	line-height: 1.15;
+	color: #1d2327;
+}
+
+.plainly-a11y-count-meaning {
+	font-size: 13px;
+	color: #50575e;
+}
+
+.plainly-a11y-count-none .plainly-a11y-count-number {
+	color: #50575e;
+}
+
+/* Severity colours, always paired with an icon and a word */
+.plainly-a11y-impact-critical { --plainly-impact: #b32d2e; }
+.plainly-a11y-impact-serious  { --plainly-impact: #8a4d00; }
+.plainly-a11y-impact-moderate { --plainly-impact: #135e96; }
+.plainly-a11y-impact-minor    { --plainly-impact: #50575e; }
+
+.plainly-a11y-count {
+	border-top-color: var(--plainly-impact, #50575e);
+}
+
+.plainly-a11y-count-label {
+	color: var(--plainly-impact, #50575e);
+}
+
+.plainly-a11y-issue {
+	margin: 0 0 16px;
+	padding: 18px 20px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid var(--plainly-impact, #50575e);
+	border-radius: 12px;
+}
+
+.plainly-a11y-issue-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+}
 
 .plainly-a11y-issue h3 {
-	margin: 4px 0 8px;
+	margin: 0;
 	font-size: 16px;
+	line-height: 1.5;
+}
+
+.plainly-a11y-issue-places {
+	font-size: 13px;
+	color: #50575e;
+}
+
+.plainly-a11y-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-right: 4px;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: var(--plainly-impact, #50575e);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	vertical-align: 2px;
+}
+
+.plainly-a11y-badge svg {
+	stroke-width: 2.6;
+}
+
+.plainly-a11y-issue-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 4px 24px;
 }
 
 .plainly-a11y-issue h4 {
 	margin: 12px 0 2px;
-	font-size: 13px;
+	font-size: 14px;
 }
 
 .plainly-a11y-issue p {
 	margin: 0 0 8px;
+	color: #3c434a;
 }
 
-.plainly-a11y-badge {
-	display: inline-block;
-	padding: 1px 8px;
-	border-radius: 10px;
-	background: #1d2327;
-	color: #fff;
-	font-size: 12px;
-	font-weight: 600;
-	vertical-align: middle;
+.plainly-a11y-owner {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 12px 0 4px;
+	padding: 8px 12px;
+	background: #f0f6fc;
+	border: 1px solid #c5d9ed;
+	border-radius: 8px;
+	color: #135e96;
 }
 
-.plainly-a11y-impact-critical .plainly-a11y-badge { background: #b32d2e; }
-.plainly-a11y-impact-serious .plainly-a11y-badge  { background: #8a4d00; }
-.plainly-a11y-impact-moderate .plainly-a11y-badge { background: #135e96; }
-.plainly-a11y-impact-minor .plainly-a11y-badge    { background: #50575e; }
+.plainly-a11y-owner svg {
+	flex: none;
+	margin-top: 2px;
+}
+
+.plainly-a11y-owner p {
+	margin: 0;
+	color: #1d2327;
+}
+
+.plainly-a11y-owner-content {
+	background: #edfaef;
+	border-color: #b8e6bf;
+	color: #00691f;
+}
+
+.plainly-a11y-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin: 12px 0 4px;
+}
+
+.plainly-a11y-issue details {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid #dcdcde;
+}
 
 .plainly-a11y-issue details summary,
 .plainly-a11y-review summary {
 	cursor: pointer;
 	font-weight: 600;
 	padding: 4px 0;
+	color: #2271b1;
 }
 
 .plainly-a11y-issue code {
 	display: block;
 	margin: 6px 0 4px;
 	padding: 6px 8px;
+	border-radius: 6px;
 	white-space: pre-wrap;
 	word-break: break-word;
 }
 
 .plainly-a11y-detail {
 	white-space: pre-line;
+}
+
+.plainly-a11y-node-owner {
+	font-weight: 600;
+	margin: 4px 0;
+}
+
+/* No problems found */
+.plainly-a11y-clear {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px 24px;
+	margin: 8px 0 20px;
+	padding: 24px 28px;
+	border-top: 4px solid #00691f;
+}
+
+.plainly-a11y-clear[hidden],
+.plainly-a11y-counts[hidden],
+.plainly-a11y-summary[hidden] {
+	display: none;
+}
+
+.plainly-a11y-clear-icon {
+	flex: none;
+}
+
+.plainly-a11y-clear-text {
+	flex: 1 1 320px;
+}
+
+.plainly-a11y-clear-text p {
+	margin: 0 0 8px;
+	font-size: 14px;
 	color: #3c434a;
 }
 
+.plainly-a11y-clear-text .plainly-a11y-clear-title {
+	margin-bottom: 4px;
+	font-size: 20px;
+	font-weight: 600;
+	color: #00691f;
+}
+
+/* Messages for theme and plugin authors */
+.plainly-a11y-report {
+	margin: 8px 0;
+	padding: 8px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+}
+
+.plainly-a11y-report label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+
+.plainly-a11y-report textarea {
+	width: 100%;
+	border-radius: 8px;
+	font-family: Menlo, Consolas, monospace;
+	font-size: 12px;
+}
+
+.plainly-a11y-report-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+}
+
+.plainly-a11y-copy-status {
+	font-weight: 600;
+}
+
+/* Needs a person, and the hand checklist */
 .plainly-a11y-review {
-	max-width: 60em;
 	margin: 8px 0 24px;
 }
 
 .plainly-a11y-manual {
 	max-width: 60em;
 	margin-top: 32px;
+	box-sizing: border-box;
+}
+
+.plainly-a11y-manual h2 {
+	margin-top: 0;
 }
 
 .plainly-a11y-manual li {
@@ -125,57 +414,4 @@
 		transition: none !important;
 		animation: none !important;
 	}
-}
-
-.plainly-a11y-owner {
-	margin: 12px 0 8px;
-	padding: 8px 12px;
-	background: #f6f7f7;
-	border: 1px solid #dcdcde;
-	border-radius: 4px;
-}
-
-.plainly-a11y-owner h4 {
-	margin-top: 0;
-}
-
-.plainly-a11y-owner-content {
-	background: #edfaef;
-	border-color: #68de7c;
-}
-
-.plainly-a11y-node-owner {
-	font-weight: 600;
-	margin: 4px 0;
-}
-
-.plainly-a11y-report {
-	margin: 8px 0;
-	padding: 8px 12px;
-	border: 1px solid #dcdcde;
-	border-radius: 4px;
-	background: #fff;
-}
-
-.plainly-a11y-report label {
-	display: block;
-	font-weight: 600;
-	margin-bottom: 4px;
-}
-
-.plainly-a11y-report textarea {
-	width: 100%;
-	font-family: Menlo, Consolas, monospace;
-	font-size: 12px;
-}
-
-.plainly-a11y-report-actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px 16px;
-	align-items: center;
-}
-
-.plainly-a11y-copy-status {
-	font-weight: 600;
 }

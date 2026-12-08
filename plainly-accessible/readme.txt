@@ -4,7 +4,7 @@ Tags: accessibility, wcag, ada, a11y, accessibility checker
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,13 @@ No tool can do that alone. Automated checks catch part of all issues; the hand-c
 No. The check runs in your browser on your own site.
 
 == Changelog ==
+
+= 1.2.0 =
+* New look that stays close to WordPress: a small header, rounded cards and buttons.
+* Results open with four summary cards (Critical, Serious, Moderate, Minor), each with its own icon so severity never depends on colour alone.
+* Each problem shows who can fix it in a coloured strip, with "Edit this page" as a button.
+* A clear "No problems found" message when a page passes.
+* New hooks for add-ons: plainly_a11y_scan_buttons, plainly_a11y_header_links, plainly_a11y_header_tag.
 
 = 1.1.0 =
 * Every explained problem now links to its own plain-English fix guide (51 guides).

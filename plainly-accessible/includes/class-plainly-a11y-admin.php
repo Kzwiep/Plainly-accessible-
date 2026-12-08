@@ -95,16 +95,19 @@ class Plainly_A11y_Admin {
 	 * @param string $hook Current admin page hook.
 	 */
 	public static function enqueue_assets( $hook ) {
-		if ( 'toplevel_page_' . self::SLUG !== $hook ) {
-			return;
-		}
-
-		wp_enqueue_style(
+		// Registered on every admin screen so add-ons can reuse the shared look.
+		wp_register_style(
 			'plainly-a11y-admin',
 			PLAINLY_A11Y_URL . 'assets/css/admin.css',
 			array(),
 			PLAINLY_A11Y_VERSION
 		);
+
+		if ( 'toplevel_page_' . self::SLUG !== $hook ) {
+			return;
+		}
+
+		wp_enqueue_style( 'plainly-a11y-admin' );
 
 		wp_enqueue_script(
 			'plainly-a11y-scanner',
@@ -133,10 +136,16 @@ class Plainly_A11y_Admin {
 				'loading'      => __( 'Loading the page…', 'plainly-accessible' ),
 				'scanning'     => __( 'Checking the page for accessibility problems…', 'plainly-accessible' ),
 				'done'         => __( 'Scan finished.', 'plainly-accessible' ),
+				/* translators: %s: page title */
+				'resultsFor'   => __( 'Results for %s', 'plainly-accessible' ),
+				'fixFirst'     => __( 'Fix the critical ones first.', 'plainly-accessible' ),
+				/* translators: %s: number of places on the page */
+				'placesShort'  => __( '%s places', 'plainly-accessible' ),
+				'placeShort'   => __( '1 place', 'plainly-accessible' ),
 				'noEngine'     => __( 'The scanning engine is missing. See the notice at the top of this page.', 'plainly-accessible' ),
 				'loadFailed'   => __( 'The page could not be loaded for scanning. Check that it is published and on this site.', 'plainly-accessible' ),
 				'timedOut'     => __( 'The scan took too long and was stopped. Try again, or try a smaller page.', 'plainly-accessible' ),
-				'noProblems'   => __( 'No automatically detectable problems found. Automated checks catch only part of all issues, so also work through the manual checklist below.', 'plainly-accessible' ),
+				'noProblems'   => __( 'No problems found on this page', 'plainly-accessible' ),
 				/* translators: 1: "1 problem" or "N problems", 2: "1 place" or "N places" */
 				'summary'      => __( '%1$s found in %2$s on this page.', 'plainly-accessible' ),
 				/* translators: %s: number of problems */
@@ -278,6 +287,100 @@ class Plainly_A11y_Admin {
 	}
 
 	/**
+	 * The small branded header shown at the top of every Plainly Accessible
+	 * screen. Add-ons can add links and a tag through filters.
+	 */
+	public static function render_header() {
+		/**
+		 * Links shown on the right of the header.
+		 *
+		 * @param array<int, array{url: string, label: string, external?: bool}> $links Links.
+		 */
+		$links = apply_filters(
+			'plainly_a11y_header_links',
+			array(
+				array(
+					'url'      => preg_replace( '#fix/?$#', '', PLAINLY_A11Y_GUIDE_BASE ),
+					'label'    => __( 'Help', 'plainly-accessible' ),
+					'external' => true,
+				),
+			)
+		);
+		/**
+		 * Short tag shown after the name, such as "Pro". Empty for none.
+		 *
+		 * @param string $tag Tag text.
+		 */
+		$tag = (string) apply_filters( 'plainly_a11y_header_tag', '' );
+		?>
+		<div class="plainly-a11y-brand">
+			<div class="plainly-a11y-brand-name">
+				<svg class="plainly-a11y-logo" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#2271b1"></rect><path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+				<span><?php esc_html_e( 'Plainly Accessible', 'plainly-accessible' ); ?></span>
+				<?php if ( '' !== $tag ) : ?>
+					<span class="plainly-a11y-brand-tag"><?php echo esc_html( $tag ); ?></span>
+				<?php endif; ?>
+			</div>
+			<?php if ( $links ) : ?>
+				<nav class="plainly-a11y-brand-links" aria-label="<?php esc_attr_e( 'Plainly Accessible', 'plainly-accessible' ); ?>">
+					<?php foreach ( $links as $link ) : ?>
+						<?php if ( ! empty( $link['external'] ) ) : ?>
+							<a href="<?php echo esc_url( $link['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $link['label'] ); ?> <span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'plainly-accessible' ); ?></span></a>
+						<?php else : ?>
+							<a href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['label'] ); ?></a>
+						<?php endif; ?>
+					<?php endforeach; ?>
+				</nav>
+			<?php endif; ?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Names and short meanings of the four severity levels.
+	 *
+	 * @return array<string, array{name: string, meaning: string}>
+	 */
+	public static function impact_labels() {
+		return array(
+			'critical' => array(
+				'name'    => __( 'Critical', 'plainly-accessible' ),
+				'meaning' => __( 'Blocks some visitors completely', 'plainly-accessible' ),
+			),
+			'serious'  => array(
+				'name'    => __( 'Serious', 'plainly-accessible' ),
+				'meaning' => __( 'Makes the page very hard to use', 'plainly-accessible' ),
+			),
+			'moderate' => array(
+				'name'    => __( 'Moderate', 'plainly-accessible' ),
+				'meaning' => __( 'Annoying or confusing', 'plainly-accessible' ),
+			),
+			'minor'    => array(
+				'name'    => __( 'Minor', 'plainly-accessible' ),
+				'meaning' => __( 'Small fix, worth doing', 'plainly-accessible' ),
+			),
+		);
+	}
+
+	/**
+	 * Severity icon, shown beside the colour so severity never relies on colour alone.
+	 *
+	 * @param string $impact critical, serious, moderate or minor.
+	 * @param int    $size   Pixel size.
+	 * @return string SVG markup.
+	 */
+	public static function icon_svg( $impact, $size = 20 ) {
+		$paths = array(
+			'critical' => '<path d="M7.9 2h8.2L22 7.9v8.2L16.1 22H7.9L2 16.1V7.9z"/><path d="M15 9l-6 6M9 9l6 6"/>',
+			'serious'  => '<path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+			'moderate' => '<circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/>',
+			'minor'    => '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/>',
+		);
+		$inner = isset( $paths[ $impact ] ) ? $paths[ $impact ] : $paths['minor'];
+		return '<svg width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $inner . '</svg>';
+	}
+
+	/**
 	 * Render the admin screen.
 	 */
 	public static function render_page() {
@@ -287,21 +390,31 @@ class Plainly_A11y_Admin {
 		$targets = self::scan_targets();
 		?>
 		<div class="wrap plainly-a11y">
-			<h1><?php esc_html_e( 'Accessibility check', 'plainly-accessible' ); ?></h1>
+			<?php self::render_header(); ?>
+			<h1><?php esc_html_e( 'Check a page', 'plainly-accessible' ); ?></h1>
+			<hr class="wp-header-end">
 			<p class="plainly-a11y-intro">
 				<?php esc_html_e( 'Pick a page, run the check, and fix what it finds. Each problem comes with a plain-English explanation and the steps to fix it.', 'plainly-accessible' ); ?>
 			</p>
 
-			<form id="plainly-a11y-form" class="plainly-a11y-form">
-				<label for="plainly-a11y-target"><?php esc_html_e( 'Page to check', 'plainly-accessible' ); ?></label>
-				<select id="plainly-a11y-target" name="target">
-					<?php foreach ( $targets as $target ) : ?>
-						<option value="<?php echo esc_url( $target['url'] ); ?>" data-edit="<?php echo esc_url( $target['edit'] ); ?>"><?php echo esc_html( $target['title'] ); ?></option>
-					<?php endforeach; ?>
-				</select>
+			<form id="plainly-a11y-form" class="plainly-a11y-form plainly-a11y-panel">
+				<div class="plainly-a11y-field">
+					<label for="plainly-a11y-target"><?php esc_html_e( 'Page to check', 'plainly-accessible' ); ?></label>
+					<select id="plainly-a11y-target" name="target">
+						<?php foreach ( $targets as $target ) : ?>
+							<option value="<?php echo esc_url( $target['url'] ); ?>" data-edit="<?php echo esc_url( $target['edit'] ); ?>"><?php echo esc_html( $target['title'] ); ?></option>
+						<?php endforeach; ?>
+					</select>
+				</div>
 				<button type="submit" class="button button-primary" id="plainly-a11y-run">
 					<?php esc_html_e( 'Check this page', 'plainly-accessible' ); ?>
 				</button>
+				<?php
+				/**
+				 * Fires beside the "Check this page" button, so add-ons can add buttons.
+				 */
+				do_action( 'plainly_a11y_scan_buttons' );
+				?>
 			</form>
 
 			<?php
@@ -315,12 +428,29 @@ class Plainly_A11y_Admin {
 
 			<section id="plainly-a11y-results" class="plainly-a11y-results" aria-labelledby="plainly-a11y-results-heading" hidden>
 				<h2 id="plainly-a11y-results-heading" tabindex="-1"><?php esc_html_e( 'Results', 'plainly-accessible' ); ?></h2>
-				<p id="plainly-a11y-summary"></p>
+				<p id="plainly-a11y-summary" class="plainly-a11y-summary"></p>
+				<ul id="plainly-a11y-counts" class="plainly-a11y-counts">
+					<?php foreach ( self::impact_labels() as $impact => $label ) : ?>
+						<li class="plainly-a11y-count plainly-a11y-impact-<?php echo esc_attr( $impact ); ?>" data-impact="<?php echo esc_attr( $impact ); ?>">
+							<span class="plainly-a11y-count-label"><?php echo self::icon_svg( $impact ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup built in icon_svg(). ?> <?php echo esc_html( $label['name'] ); ?></span>
+							<span class="plainly-a11y-count-number">0</span>
+							<span class="plainly-a11y-count-meaning"><?php echo esc_html( $label['meaning'] ); ?></span>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+				<div id="plainly-a11y-clear" class="plainly-a11y-clear plainly-a11y-panel" hidden>
+					<svg class="plainly-a11y-clear-icon" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true" focusable="false"><circle cx="36" cy="36" r="36" fill="#edfaef"></circle><circle cx="36" cy="36" r="26" fill="#00691f"></circle><path d="M24 37l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+					<div class="plainly-a11y-clear-text">
+						<p class="plainly-a11y-clear-title"><?php esc_html_e( 'No problems found on this page', 'plainly-accessible' ); ?></p>
+						<p><?php esc_html_e( 'The automatic check passed. Automatic checks catch only part of all accessibility problems, so take a few minutes for the hand checks below.', 'plainly-accessible' ); ?></p>
+						<p><button type="button" class="button button-primary" id="plainly-a11y-again"><?php esc_html_e( 'Check another page', 'plainly-accessible' ); ?></button></p>
+					</div>
+				</div>
 				<div id="plainly-a11y-list"></div>
 				<div id="plainly-a11y-review"></div>
 			</section>
 
-			<section class="plainly-a11y-manual" aria-labelledby="plainly-a11y-manual-heading">
+			<section class="plainly-a11y-manual plainly-a11y-panel" aria-labelledby="plainly-a11y-manual-heading">
 				<h2 id="plainly-a11y-manual-heading"><?php esc_html_e( 'Check by hand', 'plainly-accessible' ); ?></h2>
 				<p><?php esc_html_e( 'Automated checks find only part of all accessibility problems. Go through these on each important page:', 'plainly-accessible' ); ?></p>
 				<ol>

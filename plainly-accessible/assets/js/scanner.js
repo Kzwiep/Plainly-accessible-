@@ -26,6 +26,9 @@
 	var list = document.getElementById( 'plainly-a11y-list' );
 	var review = document.getElementById( 'plainly-a11y-review' );
 	var frameWrap = document.getElementById( 'plainly-a11y-frame-wrap' );
+	var counts = document.getElementById( 'plainly-a11y-counts' );
+	var clear = document.getElementById( 'plainly-a11y-clear' );
+	var againButton = document.getElementById( 'plainly-a11y-again' );
 
 	if ( ! form ) {
 		return;
@@ -53,6 +56,49 @@
 			node.textContent = text;
 		}
 		return node;
+	}
+
+	var SVG_NS = 'http://www.w3.org/2000/svg';
+
+	/*
+	 * Small line icons. Shapes are fixed here; nothing from the page or
+	 * the user is turned into markup.
+	 */
+	var OWNER_ICONS = {
+		person: [ [ 'circle', { cx: '12', cy: '8', r: '4' } ], [ 'path', { d: 'M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6' } ] ],
+		layout: [ [ 'rect', { x: '3', y: '4', width: '18', height: '16', rx: '2' } ], [ 'path', { d: 'M3 9h18' } ] ]
+	};
+
+	function lineIcon( name, size ) {
+		var svg = document.createElementNS( SVG_NS, 'svg' );
+		var attrs = {
+			width: String( size ), height: String( size ), viewBox: '0 0 24 24', fill: 'none',
+			stroke: 'currentColor', 'stroke-width': '2.2', 'stroke-linecap': 'round',
+			'stroke-linejoin': 'round', 'aria-hidden': 'true', focusable: 'false'
+		};
+		Object.keys( attrs ).forEach( function ( key ) {
+			svg.setAttribute( key, attrs[ key ] );
+		} );
+		OWNER_ICONS[ name ].forEach( function ( shape ) {
+			var node = document.createElementNS( SVG_NS, shape[ 0 ] );
+			Object.keys( shape[ 1 ] ).forEach( function ( key ) {
+				node.setAttribute( key, shape[ 1 ][ key ] );
+			} );
+			svg.appendChild( node );
+		} );
+		return svg;
+	}
+
+	// Severity icons are drawn once by the server in the summary cards; reuse them.
+	function impactIcon( impact, size ) {
+		var source = counts && counts.querySelector( '[data-impact="' + impact + '"] svg' );
+		if ( ! source ) {
+			return document.createTextNode( '' );
+		}
+		var icon = source.cloneNode( true );
+		icon.setAttribute( 'width', String( size ) );
+		icon.setAttribute( 'height', String( size ) );
+		return icon;
 	}
 
 	function setStatus( message ) {
@@ -177,13 +223,12 @@
 		var mixed = owners.some( function ( owner ) {
 			return ! sameOwner( owner, first );
 		} );
-		var box = el( 'div', { 'class': 'plainly-a11y-owner plainly-a11y-owner-' + ( mixed ? 'mixed' : first.kind ) } );
-		box.appendChild( el( 'h4', null, strings.whoCanFix ) );
-		var p = el( 'p', null, mixed ? strings.ownerMixed : ownerText( first ) );
-		if ( ! mixed && first.kind === 'content' && editUrl ) {
-			p.appendChild( document.createTextNode( ' ' ) );
-			p.appendChild( el( 'a', { href: editUrl }, strings.editPage ) );
-		}
+		var kind = mixed ? 'mixed' : first.kind;
+		var box = el( 'div', { 'class': 'plainly-a11y-owner plainly-a11y-owner-' + kind } );
+		box.appendChild( lineIcon( kind === 'content' ? 'person' : 'layout', 18 ) );
+		var p = el( 'p' );
+		p.appendChild( el( 'strong', null, strings.whoCanFix + ':' ) );
+		p.appendChild( document.createTextNode( ' ' + ( mixed ? strings.ownerMixed : ownerText( first ) ) ) );
 		box.appendChild( p );
 		return box;
 	}
@@ -316,35 +361,61 @@
 		return IMPACT_ORDER.indexOf( a.impact ) - IMPACT_ORDER.indexOf( b.impact );
 	}
 
+	function hasContentOwner( rule ) {
+		return rule.nodes.some( function ( node ) {
+			return node.owner && node.owner.kind === 'content';
+		} );
+	}
+
 	function renderViolation( rule, editUrl, pageUrl ) {
 		var text = plain( rule );
 		var impact = rule.impact || 'minor';
 		var article = el( 'article', { 'class': 'plainly-a11y-issue plainly-a11y-impact-' + impact } );
 
+		var head = el( 'div', { 'class': 'plainly-a11y-issue-head' } );
 		var title = el( 'h3' );
-		title.appendChild( el( 'span', { 'class': 'plainly-a11y-badge' }, strings.impact[ impact ] || impact ) );
+		var badge = el( 'span', { 'class': 'plainly-a11y-badge' } );
+		badge.appendChild( impactIcon( impact, 14 ) );
+		badge.appendChild( document.createTextNode( strings.impact[ impact ] || impact ) );
+		title.appendChild( badge );
 		title.appendChild( document.createTextNode( ' ' + text.title ) );
-		article.appendChild( title );
-
-		article.appendChild( el( 'h4', null, strings.whoAffected ) );
-		article.appendChild( el( 'p', null, text.who ) );
-
-		if ( text.fix ) {
-			article.appendChild( el( 'h4', null, strings.howToFix ) );
-			article.appendChild( el( 'p', null, text.fix ) );
-		}
+		head.appendChild( title );
+		head.appendChild( el( 'span', { 'class': 'plainly-a11y-issue-places' },
+			rule.nodes.length === 1 ? strings.placeShort : format( strings.placesShort, rule.nodes.length ) ) );
+		article.appendChild( head );
 
 		article.appendChild( renderOwner( rule, editUrl ) );
-		article.appendChild( renderReports( rule, pageUrl ) );
 
+		var grid = el( 'div', { 'class': 'plainly-a11y-issue-grid' } );
+		var who = el( 'div' );
+		who.appendChild( el( 'h4', null, strings.whoAffected ) );
+		who.appendChild( el( 'p', null, text.who ) );
+		grid.appendChild( who );
+		if ( text.fix ) {
+			var how = el( 'div' );
+			how.appendChild( el( 'h4', null, strings.howToFix ) );
+			how.appendChild( el( 'p', null, text.fix ) );
+			grid.appendChild( how );
+		}
+		article.appendChild( grid );
+
+		var actions = el( 'div', { 'class': 'plainly-a11y-actions' } );
+		if ( editUrl && hasContentOwner( rule ) ) {
+			actions.appendChild( el( 'a', { href: editUrl, 'class': 'button button-primary' }, strings.editPage ) );
+		}
+		var extra = ( config.ruleActions || {} )[ rule.id ];
+		if ( extra && extra.url && extra.label ) {
+			actions.appendChild( el( 'a', { href: extra.url, 'class': 'button' }, extra.label ) );
+		}
 		var link = guideUrl( rule );
 		if ( link ) {
 			var guide = el( 'a', { href: link, target: '_blank', rel: 'noopener noreferrer' }, strings.fullGuide + ' ' );
 			guide.appendChild( el( 'span', { 'class': 'screen-reader-text' }, strings.opensNewTab ) );
-			var p = el( 'p' );
-			p.appendChild( guide );
-			article.appendChild( p );
+			actions.appendChild( guide );
 		}
+		article.appendChild( actions );
+
+		article.appendChild( renderReports( rule, pageUrl ) );
 
 		var details = el( 'details' );
 		details.appendChild( el( 'summary', null, strings.whereFound + ' (' + rule.nodes.length + ')' ) );
@@ -385,20 +456,44 @@
 		review.appendChild( details );
 	}
 
-	function renderResults( outcome, editUrl, pageUrl ) {
+	function renderCounts( violations ) {
+		var tally = { critical: 0, serious: 0, moderate: 0, minor: 0 };
+		violations.forEach( function ( rule ) {
+			var impact = rule.impact || 'minor';
+			tally[ impact ] = ( tally[ impact ] || 0 ) + 1;
+		} );
+		Array.prototype.forEach.call( counts.querySelectorAll( '[data-impact]' ), function ( card ) {
+			var n = tally[ card.getAttribute( 'data-impact' ) ] || 0;
+			card.querySelector( '.plainly-a11y-count-number' ).textContent = String( n );
+			card.classList.toggle( 'plainly-a11y-count-none', n === 0 );
+		} );
+		return tally;
+	}
+
+	function renderResults( outcome, editUrl, pageUrl, pageTitle ) {
 		var violations = outcome.violations.slice().sort( byImpact );
 		var places = violations.reduce( function ( total, rule ) {
 			return total + rule.nodes.length;
 		}, 0 );
 
 		list.textContent = '';
-		summary.textContent = violations.length ?
-			format(
+		heading.textContent = pageTitle ? format( strings.resultsFor, pageTitle ) : heading.textContent;
+
+		var found = violations.length > 0;
+		counts.hidden = ! found;
+		clear.hidden = found;
+		summary.hidden = ! found;
+
+		if ( found ) {
+			var tally = renderCounts( violations );
+			summary.textContent = format(
 				strings.summary,
 				count( violations.length, strings.problemOne, strings.problemMany ),
 				count( places, strings.placeOne, strings.placeMany )
-			) :
-			strings.noProblems;
+			) + ( tally.critical ? ' ' + strings.fixFirst : '' );
+		} else {
+			summary.textContent = '';
+		}
 
 		violations.forEach( function ( rule ) {
 			list.appendChild( renderViolation( rule, editUrl, pageUrl ) );
@@ -406,8 +501,14 @@
 		renderReview( outcome.incomplete || [] );
 
 		results.hidden = false;
-		setStatus( strings.done );
+		setStatus( found ? strings.done : strings.done + ' ' + strings.noProblems + '.' );
 		heading.focus();
+	}
+
+	if ( againButton ) {
+		againButton.addEventListener( 'click', function () {
+			select.focus();
+		} );
 	}
 
 	/*
@@ -533,7 +634,9 @@
 	form.addEventListener( 'submit', function ( event ) {
 		event.preventDefault();
 		var url = select.value;
-		var editUrl = select.options[ select.selectedIndex ].getAttribute( 'data-edit' ) || '';
+		var option = select.options[ select.selectedIndex ];
+		var editUrl = option.getAttribute( 'data-edit' ) || '';
+		var pageTitle = option.textContent;
 		results.hidden = true;
 		setBusy( true );
 		setStatus( strings.loading );
@@ -541,7 +644,7 @@
 			setStatus( strings.scanning );
 		} ).then( function ( outcome ) {
 			setBusy( false );
-			renderResults( outcome, editUrl, url );
+			renderResults( outcome, editUrl, url, pageTitle );
 		} ).catch( function ( error ) {
 			setBusy( false );
 			setStatus( error.message );
