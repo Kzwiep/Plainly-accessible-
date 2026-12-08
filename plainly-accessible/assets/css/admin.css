@@ -1,0 +1,128 @@
+/* Plainly Accessible admin screen */
+
+.plainly-a11y-intro {
+	max-width: 60em;
+	font-size: 14px;
+}
+
+.plainly-a11y-form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	align-items: center;
+	margin: 16px 0;
+}
+
+.plainly-a11y-form label {
+	font-weight: 600;
+}
+
+.plainly-a11y-form select {
+	max-width: 100%;
+	min-width: 16em;
+}
+
+.plainly-a11y-status {
+	min-height: 1.5em;
+	font-weight: 600;
+}
+
+.plainly-a11y-results h2:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.plainly-a11y-issue {
+	max-width: 60em;
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left-width: 6px;
+}
+
+.plainly-a11y-impact-critical { border-left-color: #b32d2e; }
+.plainly-a11y-impact-serious  { border-left-color: #b26200; }
+.plainly-a11y-impact-moderate { border-left-color: #2271b1; }
+.plainly-a11y-impact-minor    { border-left-color: #646970; }
+
+.plainly-a11y-issue h3 {
+	margin: 4px 0 8px;
+	font-size: 16px;
+}
+
+.plainly-a11y-issue h4 {
+	margin: 12px 0 2px;
+	font-size: 13px;
+}
+
+.plainly-a11y-issue p {
+	margin: 0 0 8px;
+}
+
+.plainly-a11y-badge {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 10px;
+	background: #1d2327;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+	vertical-align: middle;
+}
+
+.plainly-a11y-impact-critical .plainly-a11y-badge { background: #b32d2e; }
+.plainly-a11y-impact-serious .plainly-a11y-badge  { background: #8a4d00; }
+.plainly-a11y-impact-moderate .plainly-a11y-badge { background: #135e96; }
+.plainly-a11y-impact-minor .plainly-a11y-badge    { background: #50575e; }
+
+.plainly-a11y-issue details summary,
+.plainly-a11y-review summary {
+	cursor: pointer;
+	font-weight: 600;
+	padding: 4px 0;
+}
+
+.plainly-a11y-issue code {
+	display: block;
+	margin: 6px 0 4px;
+	padding: 6px 8px;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.plainly-a11y-detail {
+	white-space: pre-line;
+	color: #3c434a;
+}
+
+.plainly-a11y-review {
+	max-width: 60em;
+	margin: 8px 0 24px;
+}
+
+.plainly-a11y-manual {
+	max-width: 60em;
+	margin-top: 32px;
+}
+
+.plainly-a11y-manual li {
+	margin-bottom: 8px;
+}
+
+/* The scan frame needs real layout for contrast checks, so it is moved off-screen rather than hidden. */
+.plainly-a11y-frame-wrap iframe {
+	position: absolute;
+	left: -99999px;
+	top: 0;
+	width: 1280px;
+	height: 1000px;
+	border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.plainly-a11y * {
+		transition: none !important;
+		animation: none !important;
+	}
+}
