@@ -2,9 +2,9 @@
 Contributors: (your WordPress.org username)
 Tags: accessibility, wcag, ada, a11y, accessibility checker
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,10 @@ No tool can do that alone. Automated checks catch part of all issues; the hand-c
 No. The check runs in your browser on your own site.
 
 == Changelog ==
+
+= 0.1.1 =
+* Plain-English explanations for 19 more problem types, including hidden elements that can still take keyboard focus.
+* Tested with WordPress 7.2.
 
 = 0.1.0 =
 * First version: single-page checks with plain-English explanations.

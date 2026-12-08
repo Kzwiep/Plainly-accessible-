@@ -179,6 +179,101 @@ function plainly_a11y_plain_english_rules() {
 			'who'   => __( 'Visitors with tremors or limited movement, and anyone on a phone.', 'plainly-accessible' ),
 			'fix'   => __( 'Make the tap area at least 24 by 24 pixels, or add more space around it.', 'plainly-accessible' ),
 		),
+		'aria-hidden-focus'            => array(
+			'title' => __( 'Hidden element can still be reached with the keyboard', 'plainly-accessible' ),
+			'who'   => __( 'Keyboard and screen reader users land on a link or button they cannot see or hear, and get lost.', 'plainly-accessible' ),
+			'fix'   => __( 'Either show the element to everyone, or also stop it from taking keyboard focus (add tabindex="-1" to links and buttons inside it). Often caused by a hidden menu or slider; report it to the theme or plugin author.', 'plainly-accessible' ),
+		),
+		'aria-command-name'            => array(
+			'title' => __( 'Clickable control has no readable name', 'plainly-accessible' ),
+			'who'   => __( 'Screen reader and voice-control users cannot tell what this control does.', 'plainly-accessible' ),
+			'fix'   => __( 'Add visible text or an aria-label that says what the control does.', 'plainly-accessible' ),
+		),
+		'aria-input-field-name'        => array(
+			'title' => __( 'Custom input field has no label', 'plainly-accessible' ),
+			'who'   => __( 'Screen reader users do not know what to enter here.', 'plainly-accessible' ),
+			'fix'   => __( 'Give the field a visible label, or an aria-label that names it.', 'plainly-accessible' ),
+		),
+		'aria-toggle-field-name'       => array(
+			'title' => __( 'On/off switch has no label', 'plainly-accessible' ),
+			'who'   => __( 'Screen reader users hear a switch but not what it turns on or off.', 'plainly-accessible' ),
+			'fix'   => __( 'Add a visible label or an aria-label to the switch or checkbox.', 'plainly-accessible' ),
+		),
+		'aria-roles'                   => array(
+			'title' => __( 'Element uses an invalid accessibility role', 'plainly-accessible' ),
+			'who'   => __( 'Screen readers may ignore the element or announce it wrongly.', 'plainly-accessible' ),
+			'fix'   => __( 'Correct or remove the role attribute shown below, or report it to the theme or plugin author.', 'plainly-accessible' ),
+		),
+		'aria-required-children'       => array(
+			'title' => __( 'Menu or list control is missing required parts', 'plainly-accessible' ),
+			'who'   => __( 'Screen readers cannot announce the items inside it correctly.', 'plainly-accessible' ),
+			'fix'   => __( 'Usually a theme or plugin bug in a menu, tabs or list widget. Report it to its author with the code shown below.', 'plainly-accessible' ),
+		),
+		'aria-required-parent'         => array(
+			'title' => __( 'Menu or list item sits outside its container', 'plainly-accessible' ),
+			'who'   => __( 'Screen readers cannot tell which group this item belongs to.', 'plainly-accessible' ),
+			'fix'   => __( 'Usually a theme or plugin bug. Report it to its author with the code shown below.', 'plainly-accessible' ),
+		),
+		'input-button-name'            => array(
+			'title' => __( 'Form button has no text', 'plainly-accessible' ),
+			'who'   => __( 'Screen reader users hear "button" with no idea what it does.', 'plainly-accessible' ),
+			'fix'   => __( 'Give the button a value or label, such as "Send message" or "Subscribe".', 'plainly-accessible' ),
+		),
+		'frame-focusable-content'      => array(
+			'title' => __( 'Embedded content cannot be reached by keyboard', 'plainly-accessible' ),
+			'who'   => __( 'Keyboard users cannot use links or controls inside this embed.', 'plainly-accessible' ),
+			'fix'   => __( 'Remove tabindex="-1" from the iframe, or replace the embed with one that supports keyboard use.', 'plainly-accessible' ),
+		),
+		'object-alt'                   => array(
+			'title' => __( 'Embedded object has no text description', 'plainly-accessible' ),
+			'who'   => __( 'Screen reader users cannot tell what this embedded item is.', 'plainly-accessible' ),
+			'fix'   => __( 'Add a short text description or aria-label to the embedded object.', 'plainly-accessible' ),
+		),
+		'area-alt'                     => array(
+			'title' => __( 'Clickable image area has no text description', 'plainly-accessible' ),
+			'who'   => __( 'Screen reader users cannot tell where each clickable part of the image goes.', 'plainly-accessible' ),
+			'fix'   => __( 'Add alt text to each <area> of the image map.', 'plainly-accessible' ),
+		),
+		'valid-lang'                   => array(
+			'title' => __( 'Part of the page has an invalid language code', 'plainly-accessible' ),
+			'who'   => __( 'Screen readers may mispronounce that section.', 'plainly-accessible' ),
+			'fix'   => __( 'Correct the lang attribute to a standard code such as "es" or "fr".', 'plainly-accessible' ),
+		),
+		'meta-refresh'                 => array(
+			'title' => __( 'Page reloads or redirects on a timer', 'plainly-accessible' ),
+			'who'   => __( 'Visitors who read slowly or use assistive technology lose their place.', 'plainly-accessible' ),
+			'fix'   => __( 'Remove the automatic refresh, or let visitors choose when to move on.', 'plainly-accessible' ),
+		),
+		'td-headers-attr'              => array(
+			'title' => __( 'Table cells point to the wrong headers', 'plainly-accessible' ),
+			'who'   => __( 'Screen reader users hear the wrong column or row name for a cell.', 'plainly-accessible' ),
+			'fix'   => __( 'Rebuild the table with the Table block and turn on its header row.', 'plainly-accessible' ),
+		),
+		'th-has-data-cells'            => array(
+			'title' => __( 'Table header has no cells under it', 'plainly-accessible' ),
+			'who'   => __( 'Screen reader users get confusing information when moving through the table.', 'plainly-accessible' ),
+			'fix'   => __( 'Remove empty header cells, or use the Table block so headers line up with data.', 'plainly-accessible' ),
+		),
+		'definition-list'              => array(
+			'title' => __( 'Definition list is built incorrectly', 'plainly-accessible' ),
+			'who'   => __( 'Screen readers may not announce terms and their meanings together.', 'plainly-accessible' ),
+			'fix'   => __( 'Make sure the list contains only term and description items, or use a regular list instead.', 'plainly-accessible' ),
+		),
+		'no-autoplay-audio'            => array(
+			'title' => __( 'Audio plays by itself', 'plainly-accessible' ),
+			'who'   => __( 'Screen reader users cannot hear their screen reader over the sound.', 'plainly-accessible' ),
+			'fix'   => __( 'Turn off autoplay, or make sure the audio stops within 3 seconds and has a visible pause button.', 'plainly-accessible' ),
+		),
+		'blink'                        => array(
+			'title' => __( 'Text blinks', 'plainly-accessible' ),
+			'who'   => __( 'Visitors with attention or seizure-related conditions, and anyone trying to read it.', 'plainly-accessible' ),
+			'fix'   => __( 'Remove the blinking effect.', 'plainly-accessible' ),
+		),
+		'marquee'                      => array(
+			'title' => __( 'Text scrolls by itself', 'plainly-accessible' ),
+			'who'   => __( 'Visitors who read slowly or have attention difficulties cannot read it.', 'plainly-accessible' ),
+			'fix'   => __( 'Replace the scrolling text with static text.', 'plainly-accessible' ),
+		),
 	);
 
 	/**
