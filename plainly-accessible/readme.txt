@@ -1,0 +1,48 @@
+=== Plainly Accessible ===
+Contributors: (your WordPress.org username)
+Tags: accessibility, wcag, ada, a11y, accessibility checker
+Requires at least: 6.0
+Tested up to: 7.0
+Requires PHP: 7.4
+Stable tag: 0.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Find accessibility problems on your pages and fix them with plain-English, step-by-step guidance.
+
+== Description ==
+
+Plainly Accessible checks your pages for common accessibility problems and explains each one in plain English: what is wrong, who it affects, and exactly how to fix it in WordPress.
+
+* Check any published page or post from your dashboard.
+* Problems are sorted by severity, from critical to minor.
+* Every problem explains who it affects and how to fix it, with a link to a step-by-step guide.
+* A short hand-check list covers what automated tools cannot detect.
+* Private by design: scans run in your own browser. No page content is sent anywhere.
+
+Automated checks find only part of all accessibility problems. This plugin helps you find and fix issues; it does not make a site automatically compliant with the ADA, WCAG or any other standard.
+
+== Installation ==
+
+1. Upload the plugin folder to /wp-content/plugins/, or install it from the Plugins screen.
+2. Activate it.
+3. Open Accessibility in the admin menu, pick a page and select "Check this page".
+
+== Frequently Asked Questions ==
+
+= Does this make my site compliant? =
+
+No tool can do that alone. Automated checks catch part of all issues; the hand-check list on the results screen covers the rest.
+
+= Does it send my content anywhere? =
+
+No. The check runs in your browser on your own site.
+
+== Changelog ==
+
+= 0.1.0 =
+* First version: single-page checks with plain-English explanations.
+
+== Third-party code ==
+
+This plugin bundles axe-core by Deque Systems, Inc., licensed under the Mozilla Public License 2.0 (MPL-2.0). Source: https://github.com/dequelabs/axe-core
