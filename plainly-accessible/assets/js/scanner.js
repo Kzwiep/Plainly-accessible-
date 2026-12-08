@@ -76,7 +76,7 @@
 	}
 
 	function guideUrl( rule ) {
-		if ( config.guideBase ) {
+		if ( config.guideBase && ( config.guides || [] ).indexOf( rule.id ) !== -1 ) {
 			return config.guideBase.replace( /\/?$/, '/' ) + encodeURIComponent( rule.id ) +
 				'/?utm_source=plugin&utm_medium=results&utm_campaign=free';
 		}

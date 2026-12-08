@@ -283,3 +283,17 @@ function plainly_a11y_plain_english_rules() {
 	 */
 	return apply_filters( 'plainly_a11y_plain_english_rules', $rules );
 }
+
+/**
+ * Problem types that have a published step-by-step fix guide.
+ *
+ * @return string[]
+ */
+function plainly_a11y_guide_slugs() {
+	return array(
+		'aria-hidden-focus', 'button-name', 'bypass', 'color-contrast', 'document-title',
+		'empty-heading', 'frame-title', 'heading-order', 'html-has-lang', 'image-alt',
+		'label', 'landmark-one-main', 'link-in-text-block', 'link-name', 'list',
+		'listitem', 'meta-viewport', 'page-has-heading-one', 'region', 'select-name',
+	);
+}

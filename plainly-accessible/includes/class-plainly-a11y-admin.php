@@ -118,6 +118,7 @@ class Plainly_A11y_Admin {
 			'engineUrl'     => self::engine_present() ? PLAINLY_A11Y_URL . 'assets/vendor/axe.min.js' : '',
 			'scanFlag'      => self::SCAN_FLAG,
 			'guideBase'     => PLAINLY_A11Y_GUIDE_BASE,
+			'guides'        => plainly_a11y_guide_slugs(),
 			'rules'         => plainly_a11y_plain_english_rules(),
 			'timeoutMs'     => 30000,
 			'isBlockTheme'  => function_exists( 'wp_is_block_theme' ) && wp_is_block_theme(),

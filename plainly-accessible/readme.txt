@@ -4,7 +4,7 @@ Tags: accessibility, wcag, ada, a11y, accessibility checker
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ No tool can do that alone. Automated checks catch part of all issues; the hand-c
 No. The check runs in your browser on your own site.
 
 == Changelog ==
+
+= 0.3.1 =
+* "Step-by-step fix guide" links now open plain-English guides for the 20 most common problems.
 
 = 0.3.0 =
 * Problems that come from a theme or plugin now include a ready-to-send message for its author, with a Copy message button and a link to its support forum.
