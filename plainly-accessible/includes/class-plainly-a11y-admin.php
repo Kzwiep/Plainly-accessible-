@@ -188,6 +188,13 @@ class Plainly_A11y_Admin {
 			),
 		);
 
+		/**
+		 * Filter the scanner settings passed to the browser.
+		 *
+		 * @param array $config Scanner settings and interface text.
+		 */
+		$config = apply_filters( 'plainly_a11y_scanner_config', $config );
+
 		wp_add_inline_script(
 			'plainly-a11y-scanner',
 			'window.plainlyA11y = ' . wp_json_encode( $config ) . ';',
@@ -296,6 +303,13 @@ class Plainly_A11y_Admin {
 					<?php esc_html_e( 'Check this page', 'plainly-accessible' ); ?>
 				</button>
 			</form>
+
+			<?php
+			/**
+			 * Fires below the page picker, so add-ons can add their own controls.
+			 */
+			do_action( 'plainly_a11y_after_scan_form' );
+			?>
 
 			<p id="plainly-a11y-status" class="plainly-a11y-status" role="status" aria-live="polite"></p>
 

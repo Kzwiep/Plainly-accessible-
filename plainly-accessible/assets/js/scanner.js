@@ -442,73 +442,109 @@
 		} );
 	}
 
-	function finish( frame, timer ) {
-		window.clearTimeout( timer );
-		frame.remove();
-		setBusy( false );
-	}
-
-	function fail( message, frame, timer ) {
-		finish( frame, timer );
-		setStatus( message );
-	}
-
-	function runScan( url, editUrl ) {
-		var frame = el( 'iframe', { title: 'scan', tabindex: '-1' } );
-		var timer = window.setTimeout( function () {
-			fail( strings.timedOut, frame, timer );
-		}, config.timeoutMs );
-
-		frame.addEventListener( 'load', function () {
-			var win, doc;
-			try {
-				win = frame.contentWindow;
-				doc = frame.contentDocument;
-			} catch ( error ) {
-				fail( strings.loadFailed, frame, timer );
+	/*
+	 * Scan one page. Resolves with the engine's outcome (problems already
+	 * tagged with who can fix them), or rejects with a plain-English
+	 * message. Other code, such as the Pro add-on, can call this through
+	 * window.PlainlyA11y.scanPage and listen for the
+	 * "plainly-a11y-scanned" event, which fires after every scan.
+	 */
+	function scanPage( url, onStage ) {
+		return new Promise( function ( resolve, reject ) {
+			if ( ! config.engineUrl ) {
+				reject( new Error( strings.noEngine ) );
 				return;
 			}
-			if ( ! doc || ! doc.documentElement ) {
-				fail( strings.loadFailed, frame, timer );
-				return;
+			var frame = el( 'iframe', { title: 'scan', tabindex: '-1' } );
+			var timer = window.setTimeout( function () {
+				fail( strings.timedOut );
+			}, config.timeoutMs );
+
+			function cleanUp() {
+				window.clearTimeout( timer );
+				frame.remove();
 			}
 
-			setStatus( strings.scanning );
-			var script = doc.createElement( 'script' );
-			script.src = config.engineUrl;
-			script.onerror = function () {
-				fail( strings.noEngine, frame, timer );
-			};
-			script.onload = function () {
-				settle( win, doc ).then( function () {
-					return win.axe.run( doc, {
-					runOnly: { type: 'tag', values: WCAG_TAGS },
-					resultTypes: [ 'violations', 'incomplete' ]
+			function fail( message ) {
+				cleanUp();
+				reject( new Error( message ) );
+			}
+
+			frame.addEventListener( 'load', function () {
+				var win, doc;
+				try {
+					win = frame.contentWindow;
+					doc = frame.contentDocument;
+				} catch ( error ) {
+					fail( strings.loadFailed );
+					return;
+				}
+				if ( ! doc || ! doc.documentElement ) {
+					fail( strings.loadFailed );
+					return;
+				}
+
+				if ( onStage ) {
+					onStage( 'scanning' );
+				}
+				var script = doc.createElement( 'script' );
+				script.src = config.engineUrl;
+				script.onerror = function () {
+					fail( strings.noEngine );
+				};
+				script.onload = function () {
+					settle( win, doc ).then( function () {
+						return win.axe.run( doc, {
+							runOnly: { type: 'tag', values: WCAG_TAGS },
+							resultTypes: [ 'violations', 'incomplete' ]
+						} );
+					} ).then( function ( outcome ) {
+						classify( outcome, doc );
+						cleanUp();
+						document.dispatchEvent( new CustomEvent( 'plainly-a11y-scanned', {
+							detail: { url: url, outcome: outcome }
+						} ) );
+						resolve( outcome );
+					} ).catch( function () {
+						fail( strings.loadFailed );
 					} );
-				} ).then( function ( outcome ) {
-					classify( outcome, doc );
-					finish( frame, timer );
-					renderResults( outcome, editUrl, url );
-				} ).catch( function () {
-					fail( strings.loadFailed, frame, timer );
-				} );
-			};
-			doc.head.appendChild( script );
-		}, { once: true } );
+				};
+				doc.head.appendChild( script );
+			}, { once: true } );
 
-		frame.src = scanUrl( url );
-		frameWrap.appendChild( frame );
+			frame.src = scanUrl( url );
+			frameWrap.appendChild( frame );
+		} );
 	}
+
+	function targets() {
+		return Array.prototype.map.call( select.options, function ( option ) {
+			return { url: option.value, title: option.textContent, edit: option.getAttribute( 'data-edit' ) || '' };
+		} );
+	}
+
+	window.PlainlyA11y = {
+		scanPage: scanPage,
+		targets: targets,
+		setBusy: setBusy,
+		strings: strings
+	};
 
 	form.addEventListener( 'submit', function ( event ) {
 		event.preventDefault();
-		if ( ! config.engineUrl ) {
-			setStatus( strings.noEngine );
-			return;
-		}
+		var url = select.value;
+		var editUrl = select.options[ select.selectedIndex ].getAttribute( 'data-edit' ) || '';
 		results.hidden = true;
 		setBusy( true );
 		setStatus( strings.loading );
-		runScan( select.value, select.options[ select.selectedIndex ].getAttribute( 'data-edit' ) || '' );
+		scanPage( url, function () {
+			setStatus( strings.scanning );
+		} ).then( function ( outcome ) {
+			setBusy( false );
+			renderResults( outcome, editUrl, url );
+		} ).catch( function ( error ) {
+			setBusy( false );
+			setStatus( error.message );
+		} );
 	} );
 }() );

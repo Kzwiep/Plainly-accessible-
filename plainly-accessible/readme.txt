@@ -4,7 +4,7 @@ Tags: accessibility, wcag, ada, a11y, accessibility checker
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,10 @@ No tool can do that alone. Automated checks catch part of all issues; the hand-c
 No. The check runs in your browser on your own site.
 
 == Changelog ==
+
+= 1.1.0 =
+* Every explained problem now links to its own plain-English fix guide (51 guides).
+* Developers: new window.PlainlyA11y.scanPage() API, a plainly-a11y-scanned browser event, and plainly_a11y_after_scan_form and plainly_a11y_scanner_config hooks.
 
 = 1.0.0 =
 * First public release: page checks, plain-English explanations for 51 problem types, "Who can fix this" labels, ready-to-send messages for theme and plugin authors, and step-by-step fix guides.
