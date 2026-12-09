@@ -8,6 +8,8 @@ permalink: /
 
 Step-by-step, plain-English guides for fixing the most common accessibility problems on WordPress sites. Each guide matches a problem the Plainly Accessible plugin can find.
 
+**Want to check your whole site and send clients a PDF report?** [See Plainly Accessible Pro pricing](pricing/).
+
 - [Accessibility setting has an invalid value](fix/aria-valid-attr-value/)
 - [Audio plays by itself](fix/no-autoplay-audio/)
 - [Button has no readable name](fix/button-name/)

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing – Plainly Accessible</title>
+<meta name="description" content="Plainly Accessible Pro: check your whole WordPress site for accessibility problems, keep a history, fix image descriptions and send clients a PDF report. No overlay, no account, no surprise bills.">
+<style>
+:root{--ink:#1d2327;--muted:#50575e;--line:#dcdcde;--bg:#f6f7f7;--blue:#2271b1;--blue-dark:#135e96;--accent:#72aee6;--ok:#00a32a}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--blue)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:9}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+.hero{text-align:center;padding:48px 0 28px}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0 0 12px}
+.hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:19px}
+.promises{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.promises li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+.promises li::before{content:"✓ ";color:var(--ok)}
+.plans{display:grid;align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:32px 0}
+.plan{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 24px;display:flex;flex-direction:column}
+.plan.featured{border:2px solid var(--blue);position:relative}
+.tag{position:absolute;top:-13px;left:24px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.plan h2{margin:0;font-size:22px}
+.sites{color:var(--muted);margin:2px 0 14px}
+.price{font-size:42px;font-weight:800;line-height:1}
+.price small{font-size:16px;font-weight:500;color:var(--muted)}
+.per{color:var(--muted);font-size:15px;margin:6px 0 18px;min-height:24px}
+.plan ul{list-style:none;padding:0;margin:0 0 22px;flex:1}
+.plan li{padding:6px 0 6px 28px;position:relative;border-top:1px solid #f0f0f1}
+.plan li:first-child{border-top:0}
+.plan li::before{content:"";position:absolute;left:2px;top:12px;width:16px;height:16px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:13px 18px;border-radius:8px;font-size:17px}
+.btn:hover{background:var(--blue-dark)}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.btn.ghost:hover{background:#f0f6fc}
+.free{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.free h2{margin:0 0 4px;font-size:20px}
+.free p{margin:0;color:var(--muted)}
+.section{margin:44px 0}
+.section h2{font-size:26px;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-top:1px solid var(--line);font-size:16px}
+thead th{background:#f0f0f1;border-top:0}
+td.c,th.c{text-align:center;width:16%}
+.yes{color:var(--ok);font-weight:800}
+.no{color:#8c8f94}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:10px 0 0;color:var(--muted)}
+.guarantee{background:var(--ink);color:#fff;border-radius:12px;padding:26px;display:flex;gap:18px;align-items:center}
+.guarantee p{margin:4px 0 0;color:#c3c4c7}
+footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var(--muted);font-size:15px;margin-top:48px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){nav a{margin-left:12px;font-size:15px}.table-scroll{overflow-x:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="../">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d2327"/><path d="M22 50V14h11a10 10 0 0 1 0 20H22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 44l4 4 9-10" fill="none" stroke="#72aee6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Plainly Accessible
+    </a>
+    <nav aria-label="Main"><a href="../">Fix guides</a><a href="./" aria-current="page">Pricing</a></nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <h1>Find accessibility problems.<br>Fix them in plain English.</h1>
+    <p>The free plugin checks one page at a time. Pro checks your whole site, keeps a history, and gives you a report you can hand to a client.</p>
+    <ul class="promises" aria-label="Our promises">
+      <li>No overlay</li><li>No account needed</li><li>No surprise bills</li><li>30-day money back</li>
+    </ul>
+  </section>
+
+  <section class="plans" aria-label="Plans">
+    <article class="plan">
+      <h2>Pro</h2>
+      <p class="sites">1 website</p>
+      <p class="price">$129 <small>/ year</small></p>
+      <p class="per">For your own site</p>
+      <ul>
+        <li>Check your whole site in one click</li>
+        <li>Scan history, so you can see progress</li>
+        <li>Fix missing image descriptions in one list</li>
+        <li>PDF report with your logo and notes</li>
+        <li>Email support from a real person</li>
+      </ul>
+      <a class="btn ghost" href="https://checkout.freemius.com/product/48051/plan/84698/">Buy Pro for 1 site<span class="sr"> – $129 a year</span></a>
+    </article>
+
+    <article class="plan featured">
+      <span class="tag">Best value</span>
+      <h2>Pro</h2>
+      <p class="sites">5 websites</p>
+      <p class="price">$279 <small>/ year</small></p>
+      <p class="per">About $56 per site</p>
+      <ul>
+        <li>Everything in Pro</li>
+        <li>Use it on up to 5 sites</li>
+        <li>Move a licence to a new site any time</li>
+        <li>Good for freelancers with a few clients</li>
+      </ul>
+      <a class="btn" href="https://checkout.freemius.com/product/48051/plan/84698/licenses/5/">Buy Pro for 5 sites<span class="sr"> – $279 a year</span></a>
+    </article>
+
+    <article class="plan">
+      <h2>Agency</h2>
+      <p class="sites">25 websites</p>
+      <p class="price">$899 <small>/ year</small></p>
+      <p class="per">About $36 per site</p>
+      <ul>
+        <li>Everything in Pro</li>
+        <li>Use it on up to 25 client sites</li>
+        <li>Remove the “Made with Plainly Accessible” line from reports</li>
+        <li>Your logo, colours and notes on every report</li>
+      </ul>
+      <a class="btn ghost" href="https://checkout.freemius.com/product/48051/plan/84700/licenses/25/">Buy Agency<span class="sr"> – $899 a year</span></a>
+    </article>
+  </section>
+
+  <section class="free" aria-label="Free plugin">
+    <div>
+      <h2>Just want to check a page?</h2>
+      <p>The free plugin finds problems on any page and explains how to fix each one. Free forever, no sign-up.</p>
+    </div>
+    <a class="btn ghost" href="https://github.com/Kzwiep/Plainly-accessible-">Get the free plugin</a>
+  </section>
+
+  <section class="section" aria-labelledby="compare">
+    <h2 id="compare">What’s in each version</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Feature</th><th scope="col" class="c">Free</th><th scope="col" class="c">Pro</th><th scope="col" class="c">Agency</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Check one page at a time</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Plain-English fix for every problem</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Shows which plugin or theme caused it</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Check the whole site in one click</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Scan history</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Image descriptions editor</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">PDF report with your logo, notes and hand checks</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Remove our credit line from reports</th><td class="c no">–<span class="sr"> not included</span></td><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Number of sites</th><td class="c">Any</td><td class="c">1 or 5</td><td class="c">25</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="guarantee" aria-label="Money-back guarantee">
+    <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#72aee6"/><path d="M14 25l7 7 13-15" fill="none" stroke="#1d2327" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <strong style="font-size:20px">30-day money-back guarantee</strong>
+      <p>If Pro isn’t right for you, email us within 30 days and you’ll get a full refund. No forms, no questions.</p>
+    </div>
+  </section>
+
+  <section class="section faq" aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <details><summary>Does it renew automatically?</summary><p>Yes, once a year, so your updates and support keep working. We email you before it renews, and you can cancel in one click from your account. If you cancel, Pro keeps working until the end of the year you paid for.</p></details>
+    <details><summary>Is this an overlay or widget?</summary><p>No. Nothing is added to your visitors’ pages. Plainly Accessible only runs in your WordPress admin, finds real problems in your site’s code, and tells you how to fix them.</p></details>
+    <details><summary>Will it make my site fully compliant?</summary><p>No automated tool can promise that. Automated checks find many common problems, but some things need a person to check. The PDF report includes an optional page for those hand checks.</p></details>
+    <details><summary>Do I need to create an account?</summary><p>No account is needed for the free plugin. When you buy Pro, you get a licence key by email — that’s it.</p></details>
+    <details><summary>Does it send my site’s data anywhere?</summary><p>No. Checks run in your own browser. Your results stay in your WordPress site.</p></details>
+    <details><summary>Can I move my licence to another site?</summary><p>Yes. Deactivate it on the old site and activate it on the new one.</p></details>
+    <details><summary>How do I get help?</summary><p>Email <a href="mailto:plainlyaccessiblesupport@gmail.com">plainlyaccessiblesupport@gmail.com</a>. You’ll get a reply from a real person, usually within a few business days.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Prices in US dollars. Checkout and billing are handled securely by Freemius, our reseller. Sales tax or VAT is added at checkout where required.</div>
+</footer>
+</body>
+</html>
