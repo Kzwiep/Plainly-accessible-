@@ -4,7 +4,7 @@ Tags: accessibility, wcag, ada, a11y, accessibility checker
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ No tool can do that alone. Automated checks catch part of all issues; the hand-c
 No. The check runs in your browser on your own site.
 
 == Changelog ==
+
+= 1.2.1 =
+* Added a small "Get Pro" link in the header and a short note under results. Both are hidden when Pro is installed.
 
 = 1.2.0 =
 * New look that stays close to WordPress: a small header, rounded cards and buttons.

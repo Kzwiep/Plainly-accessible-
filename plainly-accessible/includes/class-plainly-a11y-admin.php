@@ -306,6 +306,13 @@ class Plainly_A11y_Admin {
 				),
 			)
 		);
+		if ( ! self::pro_active() ) {
+			$links[] = array(
+				'url'      => PLAINLY_A11Y_PRO_URL,
+				'label'    => __( 'Get Pro', 'plainly-accessible' ),
+				'external' => true,
+			);
+		}
 		/**
 		 * Short tag shown after the name, such as "Pro". Empty for none.
 		 *
@@ -334,6 +341,15 @@ class Plainly_A11y_Admin {
 			<?php endif; ?>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Whether Plainly Accessible Pro is installed and active.
+	 *
+	 * @return bool
+	 */
+	public static function pro_active() {
+		return defined( 'PLAINLY_PRO_VERSION' );
 	}
 
 	/**
@@ -448,6 +464,12 @@ class Plainly_A11y_Admin {
 				</div>
 				<div id="plainly-a11y-list"></div>
 				<div id="plainly-a11y-review"></div>
+				<?php if ( ! self::pro_active() ) : ?>
+					<p class="plainly-a11y-pro-note">
+						<?php esc_html_e( 'Want to check every page at once, keep a history and give clients a PDF report?', 'plainly-accessible' ); ?>
+						<a href="<?php echo esc_url( PLAINLY_A11Y_PRO_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See Plainly Accessible Pro', 'plainly-accessible' ); ?> <span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'plainly-accessible' ); ?></span></a>
+					</p>
+				<?php endif; ?>
 			</section>
 
 			<section class="plainly-a11y-manual plainly-a11y-panel" aria-labelledby="plainly-a11y-manual-heading">
