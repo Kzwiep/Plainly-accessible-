@@ -1,0 +1,37 @@
+# Publishes Plainly Accessible to WordPress.org.
+#
+# How to release a version:
+#   1. Update "Version" in plainly-accessible/plainly-accessible.php and
+#      "Stable tag" in plainly-accessible/readme.txt (both must match).
+#   2. On GitHub: Releases > Draft a new release > create a tag with that exact
+#      version number (for example 1.2.1, no "v") > Publish release.
+#   This workflow then copies the plugin into the WordPress.org SVN trunk,
+#   creates tags/<version>, and syncs the listing images from .wordpress-org/.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   SVN_USERNAME = your WordPress.org username (kzwiep)
+#   SVN_PASSWORD = the SVN password from your WordPress.org profile
+
+name: Deploy to WordPress.org
+
+on:
+  push:
+    tags:
+      - "*"
+
+jobs:
+  deploy:
+    name: Deploy to WordPress.org
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Deploy plugin to WordPress.org SVN
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: plainly-accessible
+          BUILD_DIR: plainly-accessible
+          ASSETS_DIR: .wordpress-org
