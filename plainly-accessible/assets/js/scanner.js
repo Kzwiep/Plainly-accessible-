@@ -631,6 +631,28 @@
 		strings: strings
 	};
 
+	// Count finished checks so the one-time review note can appear later.
+	if ( config.review ) {
+		document.addEventListener( 'plainly-a11y-scanned', function () {
+			var body = new FormData();
+			body.append( 'action', config.review.action );
+			body.append( '_ajax_nonce', config.review.nonce );
+			window.fetch( config.review.ajaxUrl, { method: 'POST', body: body, credentials: 'same-origin' } ).catch( function () {} );
+		} );
+	}
+
+	// Opening the review link also hides the note for good.
+	var reviewYes = document.getElementById( 'plainly-a11y-review-yes' );
+	if ( reviewYes ) {
+		reviewYes.addEventListener( 'click', function () {
+			window.fetch( reviewYes.getAttribute( 'data-done' ), { credentials: 'same-origin' } ).catch( function () {} );
+			var note = document.getElementById( 'plainly-a11y-review-note' );
+			if ( note ) {
+				note.hidden = true;
+			}
+		} );
+	}
+
 	form.addEventListener( 'submit', function ( event ) {
 		event.preventDefault();
 		var url = select.value;

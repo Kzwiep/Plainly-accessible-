@@ -429,3 +429,22 @@
 	font-weight: 600;
 	margin-left: 4px;
 }
+
+/* One-time review note */
+.plainly-a11y .plainly-a11y-review-note {
+	border-color: #3858e9;
+	background: #f6f7fe;
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	max-width: 760px;
+}
+.plainly-a11y .plainly-a11y-review-note p {
+	margin: 0 0 8px;
+}
+.plainly-a11y .plainly-a11y-review-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 0;
+}

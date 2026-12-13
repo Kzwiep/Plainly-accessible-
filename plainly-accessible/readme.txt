@@ -4,7 +4,7 @@ Tags: accessibility, wcag, ada, a11y, accessibility checker
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,21 +12,44 @@ Find accessibility problems on your pages and fix them with plain-English, step-
 
 == Description ==
 
-Plainly Accessible checks your pages for common accessibility problems and explains each one in plain English: what is wrong, who it affects, and exactly how to fix it in WordPress.
+**For site owners and the people who build their sites.** Plainly Accessible checks your pages for common accessibility problems, the kind that make a site hard to use for people who are blind, have low vision or use a keyboard instead of a mouse. Then it explains each one in plain English: what is wrong, who it affects, and exactly how to fix it in WordPress.
+
+No overlay. No false promise of instant compliance. Just real problems, found and explained, so you can fix them.
+
+= What it does =
 
 * Check any published page or post from your dashboard.
-* Problems are sorted by severity, from critical to minor.
-* Every problem explains who it affects and how to fix it, with a link to a step-by-step guide.
-* "Who can fix this" tells you whether a problem is in your page content, your theme, or another plugin, so you know where to go.
+* Problems are sorted by severity, from critical to minor, with a clear summary at the top.
+* Every problem explains who it affects and how to fix it, with a link to a step-by-step guide. There are guides for 51 problem types.
+* "Who can fix this" tells you whether a problem is in your page content, the Site Editor, your theme or another plugin, so you know where to go.
 * When a theme or plugin causes a problem, you get a ready-to-send message for its author, with all the technical details filled in.
 * A short hand-check list covers what automated tools cannot detect.
-* Private by design: scans run in your own browser. No page content is sent anywhere.
+* Private by design: checks run in your own browser. No page content is sent anywhere.
 
-Automated checks find only part of all accessibility problems. This plugin helps you find and fix issues; it does not make a site automatically compliant with the ADA, WCAG or any other standard.
+= Who it is for =
+
+* **Site owners** who want to know whether their site works for everyone, and what to fix first.
+* **Freelancers and agencies** who build WordPress sites and want to hand clients accessible work.
+* **Nonprofits, schools and churches** that want to welcome every visitor.
+
+= Plainly Accessible Pro =
+
+[Plainly Accessible Pro](https://kzwiep.github.io/Plainly-accessible-/pricing/) is an optional add-on for people who check sites regularly:
+
+* **Whole-site check** with a progress bar: every page in one go.
+* **Scan history**, so you can see whether each page is getting better or worse.
+* **One-click image descriptions**: add missing alt text to images across your site from one screen.
+* **Branded PDF reports** with your logo and colour, a note to your client and an optional hand-checks page.
+
+The free plugin is complete on its own and never stops working.
+
+= An honest note =
+
+Automated checks find only part of all accessibility problems. This plugin helps you find and fix issues; it does not make a site automatically compliant with the ADA, WCAG or any other standard. The hand-check list on the results screen helps you cover the rest.
 
 == Installation ==
 
-1. Upload the plugin folder to /wp-content/plugins/, or install it from the Plugins screen.
+1. In your dashboard, go to Plugins > Add New Plugin and search for "Plainly Accessible", or upload the plugin zip.
 2. Activate it.
 3. Open Accessibility in the admin menu, pick a page and select "Check this page".
 
@@ -34,13 +57,40 @@ Automated checks find only part of all accessibility problems. This plugin helps
 
 = Does this make my site compliant? =
 
-No tool can do that alone. Automated checks catch part of all issues; the hand-check list on the results screen covers the rest.
+No tool can do that alone. Automated checks catch part of all issues; the hand-check list on the results screen covers the rest. Plainly Accessible shows you what to fix and how.
+
+= Is this an accessibility overlay? =
+
+No. Overlays add a widget to your site that tries to patch problems as visitors arrive. Plainly Accessible adds nothing to your public site. It finds the problems so you can fix them at the source, which is what actually helps visitors.
+
+= Does it work with page builders like Elementor or Divi? =
+
+Yes. It checks the published page as visitors see it, whatever built it. "Who can fix this" points you to the page editor, your theme or the plugin responsible.
+
+= How is this different from a free online checker? =
+
+Online checkers list technical rule codes. Plainly Accessible explains each problem in plain English, tells you how to fix it in WordPress, says who can fix it, and writes the message to send a theme or plugin author.
 
 = Does it send my content anywhere? =
 
 No. The check runs in your browser on your own site.
 
+= Which standard does it check against? =
+
+It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues that can be detected automatically, at levels A and AA.
+
+== Screenshots ==
+
+1. Results start with a summary: how many problems were found, sorted from critical to minor.
+2. Each problem explains who it affects, how to fix it, and who can fix it.
+3. When a theme or plugin causes a problem, copy a ready-made message for its author.
+4. A short hand-check list covers what automated checks cannot find.
+
 == Changelog ==
+
+= 1.2.2 =
+* After a few checks, a small, one-time note on the plugin's own screen asks whether you would leave a review. It can be dismissed for good and never appears anywhere else.
+* Clearer plugin description, new FAQ answers and screenshots.
 
 = 1.2.1 =
 * Added a small "Get Pro" link in the header and a short note under results. Both are hidden when Pro is installed.
@@ -50,39 +100,8 @@ No. The check runs in your browser on your own site.
 * Results open with four summary cards (Critical, Serious, Moderate, Minor), each with its own icon so severity never depends on colour alone.
 * Each problem shows who can fix it in a coloured strip, with "Edit this page" as a button.
 * A clear "No problems found" message when a page passes.
-* New hooks for add-ons: plainly_a11y_scan_buttons, plainly_a11y_header_links, plainly_a11y_header_tag.
 
-= 1.1.0 =
-* Every explained problem now links to its own plain-English fix guide (51 guides).
-* Developers: new window.PlainlyA11y.scanPage() API, a plainly-a11y-scanned browser event, and plainly_a11y_after_scan_form and plainly_a11y_scanner_config hooks.
-
-= 1.0.0 =
-* First public release: page checks, plain-English explanations for 51 problem types, "Who can fix this" labels, ready-to-send messages for theme and plugin authors, and step-by-step fix guides.
-
-= 0.3.2 =
-* Technical notes under "Where it was found" are now labeled as details for developers.
-
-= 0.3.1 =
-* "Step-by-step fix guide" links now open plain-English guides for the 20 most common problems.
-
-= 0.3.0 =
-* Problems that come from a theme or plugin now include a ready-to-send message for its author, with a Copy message button and a link to its support forum.
-
-= 0.2.0 =
-* New "Who can fix this" label on every problem: your page content (with an Edit this page link), the Site Editor, your theme, or a named plugin.
-
-= 0.1.3 =
-* Checks now wait for the page to finish loading menus and other script-built parts, so results are the same every time.
-
-= 0.1.2 =
-* Results summary now says "1 problem" and "1 place" instead of "1 problems" and "1 places".
-
-= 0.1.1 =
-* Plain-English explanations for 19 more problem types, including hidden elements that can still take keyboard focus.
-* Tested with WordPress 7.2.
-
-= 0.1.0 =
-* First version: single-page checks with plain-English explanations.
+Earlier versions are listed in changelog.txt.
 
 == Third-party code ==
 

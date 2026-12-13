@@ -412,6 +412,12 @@ class Plainly_A11y_Admin {
 			<p class="plainly-a11y-intro">
 				<?php esc_html_e( 'Pick a page, run the check, and fix what it finds. Each problem comes with a plain-English explanation and the steps to fix it.', 'plainly-accessible' ); ?>
 			</p>
+			<?php
+			/**
+			 * Fires below the introduction on the main screen.
+			 */
+			do_action( 'plainly_a11y_after_header' );
+			?>
 
 			<form id="plainly-a11y-form" class="plainly-a11y-form plainly-a11y-panel">
 				<div class="plainly-a11y-field">
