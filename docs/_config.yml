@@ -6,3 +6,5 @@ baseurl: /Plainly-accessible-
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
+webmaster_verifications:
+  google: YNd8SCpf52tmZ1wSS4Ja9eJq4rrK2kYh69ZQUjRdCLA
