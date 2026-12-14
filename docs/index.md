@@ -8,6 +8,12 @@ permalink: /
 
 Step-by-step, plain-English guides for fixing the most common accessibility problems on WordPress sites. Each guide matches a problem the Plainly Accessible plugin can find.
 
+## Guides
+
+- [How to check your WordPress site for accessibility problems, free](guides/check-your-wordpress-site/)
+
+## Fix guides
+
 **Want to check your whole site and send clients a PDF report?** [See Plainly Accessible Pro pricing](pricing/).
 
 - [Accessibility setting has an invalid value](fix/aria-valid-attr-value/)
