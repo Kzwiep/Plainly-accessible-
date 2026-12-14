@@ -1,10 +1,10 @@
-=== Plainly Accessible ===
+=== Plainly Accessible – Accessibility Checker ===
 Contributors: kzwiep
-Tags: accessibility, wcag, ada, a11y, accessibility checker
+Tags: accessibility, accessibility checker, ada, wcag, alt text
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 4. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.2.5 =
+* Updated the plugin directory title and tags.
 
 = 1.2.4 =
 * Small wording update to the plugin description.

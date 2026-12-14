@@ -1,6 +1,9 @@
 Plainly Accessible changelog
 ============================
 
+= 1.2.5 =
+* Updated the plugin directory title and tags.
+
 = 1.2.4 =
 * Small wording update to the plugin description.
 
