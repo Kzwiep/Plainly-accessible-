@@ -1,6 +1,9 @@
 Plainly Accessible changelog
 ============================
 
+= 1.2.4 =
+* Small wording update to the plugin description.
+
 = 1.2.3 =
 * Wording updates to the plugin description and banner.
 

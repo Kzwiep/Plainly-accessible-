@@ -4,7 +4,7 @@ Tags: accessibility, wcag, ada, a11y, accessibility checker
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.3
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,7 +38,7 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 
 * **Whole-site check** with a progress bar: every page in one go.
 * **Scan history**, so you can see whether each page is getting better or worse.
-* **One-click image descriptions**: add missing alt text to images across your site from one screen.
+* **One-click image descriptions**: add missing alternative text to images across your site from one screen.
 * **Branded PDF reports** with your logo and colour, a note to your client and an optional hand-checks page.
 
 The free plugin is complete on its own and never stops working.
@@ -87,6 +87,9 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 4. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.2.4 =
+* Small wording update to the plugin description.
 
 = 1.2.3 =
 * Wording updates to the plugin description and banner.
