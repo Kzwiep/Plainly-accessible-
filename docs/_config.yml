@@ -1,3 +1,8 @@
 title: Plainly Accessible fix guides
 description: Plain-English fixes for common WordPress accessibility problems
 theme: jekyll-theme-primer
+url: https://kzwiep.github.io
+baseurl: /Plainly-accessible-
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
