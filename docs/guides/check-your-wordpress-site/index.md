@@ -9,21 +9,29 @@ permalink: /guides/check-your-wordpress-site/
 
 [All guides](../../)
 
-You don't need an expensive audit to find out whether your WordPress site works for people with disabilities. With one free plugin and about 20 minutes of checking by hand, you can find most of the common problems yourself and fix them in the editor you already use.
+Want to know if your WordPress site works for people with disabilities? Good news: you don't need to pay for an expensive audit to find out.
 
-This guide walks you through it in four steps.
+With one free plugin and about 20 minutes of clicking around, you can find most of the common problems yourself. Better still, you can fix most of them in the same editor you already use every day.
 
-## Why it's worth 20 minutes
+Let's walk through it together, one step at a time.
 
-About one in four adults in the US lives with a disability. Some are blind and use a screen reader that reads the page aloud. Some can't use a mouse and move around with the keyboard. Some have low vision and zoom in, or find pale grey text impossible to read.
+## First, why bother?
 
-When a site isn't built with them in mind, they can't book, buy or get in touch, so they leave. Accessibility problems are also behind a steady stream of legal complaints against small business websites in the US, and the European Accessibility Act now applies to many businesses that sell to people in the EU.
+About one in four adults in the US has a disability. That's a lot of your visitors.
 
-The good news: most problems on WordPress sites are small and repeat across pages. A missing image description, a button with no name, a form field with no label. Once you can see them, they're quick to fix.
+Some of them are blind and use a screen reader, which reads the page out loud. Some can't use a mouse, so they get around with the keyboard instead. Others have low vision and zoom way in, or simply can't read pale grey text.
 
-## Step 1: Pick the pages that matter most
+If your site isn't built with them in mind, they can't book an appointment, buy something or get in touch with you. So they leave.
 
-Don't try to check everything at once. Start with the five or so pages where people actually do things:
+There's a legal side, too. Small business websites in the US get a steady stream of accessibility complaints. And if you sell to people in the EU, the European Accessibility Act may now apply to you.
+
+Here's the encouraging part: most problems on WordPress sites are small, and they tend to repeat from page to page. Think of a missing image description, a button with no name, or a form field with no label. Once you can see them, they're usually quick to fix.
+
+## Step 1: Start with the pages that matter most
+
+Don't try to check your whole site at once. That's overwhelming, and you don't need to.
+
+Instead, pick the five or so pages where people actually *do* something:
 
 - your home page
 - your contact page, or any page with a form
@@ -31,88 +39,108 @@ Don't try to check everything at once. Start with the five or so pages where peo
 - your shop, booking or checkout page, if you have one
 - your about or services page
 
-Fixing these first helps the most people for the least work. Problems that come from your theme, like the header, menu or footer, usually show up on every page, so fixing them once fixes them everywhere.
+Fixing these first helps the most people for the least amount of work.
 
-## Step 2: Run an automatic check (5 minutes)
+One handy tip: problems in your header, menu or footer usually come from your theme, so they show up on every page. Fix them once, and they're fixed everywhere.
 
-An automatic checker reads the code of your page and flags problems a computer can spot reliably, such as images with no text description, links with no readable text or text that's too faint against its background.
+## Step 2: Let a computer do a quick check (about 5 minutes)
 
-You can do this inside your dashboard with the free [Plainly Accessible plugin](https://wordpress.org/plugins/plainly-accessible/):
+An automatic checker reads the code behind your page and flags the problems a computer can reliably spot. Things like images with no text description, links with no readable text, or text that's too faint to read against its background.
 
-1. In your dashboard, go to **Plugins → Add New**, search for **Plainly Accessible**, then select **Install Now** and **Activate**.
-2. Go to **Accessibility** in the dashboard menu.
-3. Under **Page to check**, pick one of your important pages and select **Check this page**.
-4. You'll see each problem with a plain-English explanation, who it affects, and step-by-step instructions for fixing it. A **Who can fix this** box tells you whether you can fix it in the page editor or whether it comes from your theme or a plugin.
+You can do this right inside your WordPress dashboard with the free [Plainly Accessible plugin](https://wordpress.org/plugins/plainly-accessible/). Here's how:
 
-The check runs on your own site. It doesn't add anything to your pages, and you don't need an account.
+1. In your dashboard, go to **Plugins → Add New**. Search for **Plainly Accessible**, then select **Install Now**, and then **Activate**.
+2. Find **Accessibility** in your dashboard menu and open it.
+3. Under **Page to check**, choose one of your important pages and select **Check this page**.
+4. You'll get a list of problems, each explained in plain English. For every one, you'll see who it affects and step-by-step instructions for fixing it. A **Who can fix this** box tells you whether it's something you can fix in the page editor, or whether it's coming from your theme or a plugin.
 
-Prefer an online tool? Free checkers such as WAVE (wave.webaim.org) do a similar job from your browser, page by page. Any of them is a good start. Just remember the limit below.
+The check runs on your own site. It doesn't add anything to your pages, and you don't need to sign up for an account.
 
-**The important limit:** automatic checkers can only find part of all accessibility problems. A computer can tell that an image has a description, but not whether the description makes sense. That's what the next step is for.
+Rather use an online tool? Free checkers like WAVE (wave.webaim.org) do a similar job from your browser, one page at a time. Either way is a great start. Just keep the next point in mind.
 
-## Step 3: Check by hand (15 minutes)
+**Here's the catch:** automatic checkers can only find part of the problem. A computer can tell whether an image *has* a description, but it can't tell whether that description actually makes sense. That's where you come in.
 
-These checks need a human, and you don't need any special skills. Do them on each of your important pages.
+## Step 3: Check a few things by hand (about 15 minutes)
 
-### Use only your keyboard
+These checks need a human. But don't worry, you don't need any special skills. Just go through each of your important pages and try the following.
 
-Click in your browser's address bar, then put your mouse aside. Press **Tab** to move forward through the page and **Shift + Tab** to move back. Press **Enter** to follow links and **Space** to press buttons.
+### Put your mouse away
 
-Ask yourself:
+Click in your browser's address bar, then set your mouse aside. Now try getting around using only the keyboard:
+
+- **Tab** moves you forward through the page.
+- **Shift + Tab** moves you back.
+- **Enter** follows a link.
+- **Space** presses a button.
+
+As you go, ask yourself:
 
 - Can I reach every link, button, menu item and form field?
-- Can I always see where I am? There should be a visible outline or highlight on the item you're on.
+- Can I always tell where I am? You should see an outline or highlight on whatever you're currently on.
 - Can I open and close menus and pop-ups without getting stuck?
 
-On a Mac using Safari, turn on **Settings → Advanced → Press Tab to highlight each item on a webpage** first, or Tab will skip links.
+Using Safari on a Mac? Turn on **Settings → Advanced → Press Tab to highlight each item on a webpage** first. Otherwise, Tab will skip right over your links.
 
 ### Read your image descriptions
 
-For each image, ask: if I couldn't see this, would the description tell me what I need to know? "Our team at the spring craft fair" helps. "IMG_2041" or "photo" doesn't. Decorative images, like patterns and dividers, should have an empty description so screen readers skip them.
+Look at each image and ask: if I couldn't see this, would the description tell me what I need to know?
 
-### Zoom to 200%
+"Our team at the spring craft fair" is helpful. "IMG_2041" or "photo" isn't.
 
-Press **Command +** (Mac) or **Ctrl +** (Windows) until your browser shows 200%. Is all the text still readable without scrolling sideways? Do any words, buttons or menus get cut off or overlap?
+What about purely decorative images, like patterns or dividers? Those should have an *empty* description, so screen readers know to skip them.
 
-### Listen with a screen reader for two minutes
+### Zoom in to 200%
 
-Every Mac, iPhone and iPad has VoiceOver built in, and Windows has Narrator. On a Mac, press **Command + F5** to turn VoiceOver on and off. On Windows, press **Ctrl + Windows key + Enter** for Narrator.
+Press **Command +** on a Mac, or **Ctrl +** on Windows, until your browser shows 200%.
 
-Listen to the top of your page and move through it. Do headings describe what comes next? Do links make sense on their own, or do you hear "click here" and "read more" over and over? It feels strange at first, and that's the point: you'll quickly notice what's confusing.
+Can you still read everything without scrolling sideways? Are any words, buttons or menus cut off or overlapping?
 
-### Check videos and forms
+### Listen to your page for two minutes
 
-- Do your videos have captions? Does any audio-only content have a transcript?
-- Submit each form with a mistake in it, like a missing email. Is the error message clear, and does it appear next to the field it's about?
+This one sounds intimidating, but it's easy. Every Mac, iPhone and iPad comes with a screen reader called VoiceOver, and Windows has one called Narrator.
+
+- On a Mac, press **Command + F5** to turn VoiceOver on or off.
+- On Windows, press **Ctrl + Windows key + Enter** to turn Narrator on or off.
+
+Listen to the top of your page, then move through it. Do your headings describe what comes next? Do your links make sense on their own, or do you keep hearing "click here" and "read more" over and over?
+
+It'll feel a little strange at first. That's actually the point: you'll notice what's confusing very quickly.
+
+### Check your videos and forms
+
+- Do your videos have captions? If you have audio-only content, like a podcast, is there a transcript?
+- Try submitting each form with a mistake on purpose, like leaving out your email. Is the error message clear? Does it show up next to the field it's talking about?
 
 ## Step 4: Fix the biggest problems first
 
-You'll probably end up with a list. Work through it in this order:
+By now, you probably have a list. That's normal! Here's the order to tackle it in:
 
-1. **Anything that blocks a task.** If someone can't submit your contact form or reach your checkout using the keyboard, fix that before anything else.
-2. **Problems on every page.** These usually come from your theme or a plugin. Fix them once in the theme settings, or ask the theme's author.
-3. **Page-by-page problems.** Image descriptions, link text, headings and colour contrast. These are usually quick fixes in the block editor.
+1. **Anything that stops someone from finishing a task.** If a visitor can't send your contact form or reach your checkout using only the keyboard, fix that before anything else.
+2. **Problems that show up on every page.** These usually come from your theme or a plugin. Fix them once in your theme settings, or ask the theme's author for help.
+3. **Page-by-page problems.** Things like image descriptions, link text, headings and color contrast. These are usually quick fixes in the block editor.
 
-Our [fix guides](../../) explain each common problem in plain English, with steps for the block editor and page builders like Elementor and Divi.
+Not sure how to fix something? Our [fix guides](../../) explain each common problem in plain English, with steps for the block editor and page builders like Elementor and Divi.
 
-When you've made a fix, run the check again on that page. When the problem no longer shows up, it's fixed.
+After you make a fix, run the check on that page again. If the problem doesn't show up anymore, it's fixed.
 
-## A word about "one-click" accessibility tools
+## A quick word about "one-click" accessibility tools
 
-You may have seen tools that add an accessibility button or widget to your site and promise to make it compliant automatically. These are often called overlays. They don't fix the underlying problems in your pages, many disabled users find them get in the way, and in 2025 the US Federal Trade Commission fined one well-known overlay company $1 million for claiming it could make any site compliant.
+You may have seen tools that add an accessibility button or widget to your site and promise to make it compliant instantly. These are often called overlays.
 
-Fixing the real problems, a few at a time, is slower but it's what actually works.
+The trouble is, they don't fix the actual problems in your pages. Many disabled users find they get in the way. And in 2025, the US Federal Trade Commission fined one well-known overlay company $1 million for claiming it could make any site compliant.
+
+Fixing the real problems, a few at a time, takes a bit longer. But it's what actually works.
 
 ## Make it a habit
 
-Accessibility isn't a one-time job. Every new page, image or plugin can add problems. A simple routine keeps it under control:
+Accessibility isn't a one-and-done job. Every new page, image or plugin can bring new problems with it. The good news is that a simple routine keeps things under control:
 
 - Check each new page before you publish it.
-- Re-check your important pages every few months, or after you change your theme or add a plugin.
-- Keep a short list of what you fixed and when. It's useful if anyone ever asks what you've done.
+- Re-check your important pages every few months, and any time you change your theme or add a plugin.
+- Keep a short list of what you fixed and when. It's handy if anyone ever asks what you've done.
 
-If you look after several sites, or want to check every page at once and keep a history, [Plainly Accessible Pro](../../pricing/) adds whole-site checks, saved results and a PDF report you can share with clients.
+Looking after several sites, or want to check every page at once and keep a history? [Plainly Accessible Pro](../../pricing/) adds whole-site checks, saved results and a PDF report you can share with clients.
 
 ---
 
-*This guide gives practical, general information, not legal advice. If you've received a legal complaint about your website, talk to a lawyer.*
+*This guide gives practical, general information, not legal advice. If you've received a legal complaint about your website, please talk to a lawyer.*
