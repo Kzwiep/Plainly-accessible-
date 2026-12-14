@@ -1,6 +1,9 @@
 Plainly Accessible changelog
 ============================
 
+= 1.2.3 =
+* Wording updates to the plugin description and banner.
+
 = 1.2.2 =
 * A small, one-time review note on the plugin's own screen after a few checks. Dismissible for good.
 * Clearer description, new FAQ answers and screenshots.

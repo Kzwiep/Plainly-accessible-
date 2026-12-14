@@ -4,7 +4,7 @@ Tags: accessibility, wcag, ada, a11y, accessibility checker
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Find accessibility problems on your pages and fix them with plain-English, step-
 
 == Description ==
 
-**For site owners and the people who build their sites.** Plainly Accessible checks your pages for common accessibility problems, the kind that make a site hard to use for people who are blind, have low vision or use a keyboard instead of a mouse. Then it explains each one in plain English: what is wrong, who it affects, and exactly how to fix it in WordPress.
+**For site owners and the people who build their sites.** Plainly Accessible checks your pages for common accessibility problems, the kind that make a site hard to use for people who are blind, have low vision, or use a keyboard instead of a mouse, or touchscreen. Then it explains each one in plain English: what is wrong, who it affects, and exactly how to fix it in WordPress.
 
 No overlay. No false promise of instant compliance. Just real problems, found and explained, so you can fix them.
 
@@ -23,7 +23,7 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * Every problem explains who it affects and how to fix it, with a link to a step-by-step guide. There are guides for 51 problem types.
 * "Who can fix this" tells you whether a problem is in your page content, the Site Editor, your theme or another plugin, so you know where to go.
 * When a theme or plugin causes a problem, you get a ready-to-send message for its author, with all the technical details filled in.
-* A short hand-check list covers what automated tools cannot detect.
+* A short hand-checklist that covers what automated tools cannot detect.
 * Private by design: checks run in your own browser. No page content is sent anywhere.
 
 = Who it is for =
@@ -43,7 +43,7 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 
 The free plugin is complete on its own and never stops working.
 
-= An honest note =
+= A quick note about limitations =
 
 Automated checks find only part of all accessibility problems. This plugin helps you find and fix issues; it does not make a site automatically compliant with the ADA, WCAG or any other standard. The hand-check list on the results screen helps you cover the rest.
 
@@ -69,7 +69,7 @@ Yes. It checks the published page as visitors see it, whatever built it. "Who ca
 
 = How is this different from a free online checker? =
 
-Online checkers list technical rule codes. Plainly Accessible explains each problem in plain English, tells you how to fix it in WordPress, says who can fix it, and writes the message to send a theme or plugin author.
+Online checkers list technical rule codes. Plainly Accessible explains each problem in plain English, tells you how to fix it in WordPress, or says who can fix it, and writes the message to send a theme or plugin author.
 
 = Does it send my content anywhere? =
 
@@ -87,6 +87,9 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 4. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.2.3 =
+* Wording updates to the plugin description and banner.
 
 = 1.2.2 =
 * After a few checks, a small, one-time note on the plugin's own screen asks whether you would leave a review. It can be dismissed for good and never appears anywhere else.
