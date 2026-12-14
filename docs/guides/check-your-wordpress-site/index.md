@@ -1,11 +1,11 @@
 ---
 layout: default
-title: "How to check your WordPress site for accessibility problems, free"
+title: "How to check your WordPress site for accessibility problems, for free"
 description: "A plain-English, 20-minute routine for finding accessibility problems on a WordPress site using free tools and a few hand checks. No overlay, no account."
 permalink: /guides/check-your-wordpress-site/
 ---
 
-# How to check your WordPress site for accessibility problems, free
+# How to check your WordPress site for accessibility problems, for free
 
 [All guides](../../)
 

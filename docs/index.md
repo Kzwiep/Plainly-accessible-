@@ -10,7 +10,7 @@ Step-by-step, plain-English guides for fixing the most common accessibility prob
 
 ## Guides
 
-- [How to check your WordPress site for accessibility problems, free](guides/check-your-wordpress-site/)
+- [How to check your WordPress site for accessibility problems, for free](guides/check-your-wordpress-site/)
 
 ## Fix guides
 
