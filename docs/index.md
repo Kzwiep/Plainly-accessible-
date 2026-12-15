@@ -11,6 +11,7 @@ Step-by-step, plain-English guides for fixing the most common accessibility prob
 ## Guides
 
 - [How to check your WordPress site for accessibility problems, for free](guides/check-your-wordpress-site/)
+- [What is WCAG? A plain-English guide for WordPress site owners](guides/what-is-wcag/)
 
 ## Fix guides
 
