@@ -13,7 +13,7 @@ Need a hand? Here's how to get help.
 
 ## Email us
 
-Write to [plainlyaccessiblesupport@gmail.com](mailto:plainlyaccessiblesupport@gmail.com). You'll get a reply from a real person, usually within a few business days. Pro customers get priority.
+Write to [support@plainlyplugins.com](mailto:support@plainlyplugins.com). You'll get a reply from a real person, usually within a few business days. Pro customers get priority.
 
 It helps to include:
 

@@ -30,4 +30,4 @@ If you email us, we use your message and email address only to reply and help yo
 
 ## Questions
 
-Email [plainlyaccessiblesupport@gmail.com](mailto:plainlyaccessiblesupport@gmail.com) with any privacy question, or to ask us to delete anything you've sent us.
+Email [support@plainlyplugins.com](mailto:support@plainlyplugins.com) with any privacy question, or to ask us to delete anything you've sent us.
