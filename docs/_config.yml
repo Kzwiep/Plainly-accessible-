@@ -1,7 +1,7 @@
 title: Plainly Plugins
 description: Website checkups in plain English. Simple tools that find problems on your website and show you how to fix them.
-url: https://kzwiep.github.io
-baseurl: /Plainly-accessible-
+url: https://plainlyplugins.com
+baseurl: ""
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
