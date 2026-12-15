@@ -156,3 +156,17 @@ a.card h3 { color: var(--brand); }
 .limits-note p { margin: 0; font-size: 17px; }
 .limits-note span { font-size: 20px; line-height: 1.4; }
 .site-footer .tagline { max-width: 30ch; }
+
+/* Plainly Readable page */
+.shot-wide { margin: 8px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+.shot-wide img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.shot-wide figcaption { font-size: 16px; color: var(--muted); padding: 12px 4px 2px; }
+.readable-split { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; }
+.shot-tall { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: 0 18px 40px rgba(19, 94, 150, 0.12); }
+.shot-tall img { display: block; width: 100%; height: auto; border-radius: 6px; }
+@media (max-width: 820px) {
+  .readable-split { grid-template-columns: 1fr; gap: 28px; }
+  .shot-tall { max-width: 300px; margin: 0 auto; }
+}
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 820px) { .grid.three { grid-template-columns: 1fr; } }
