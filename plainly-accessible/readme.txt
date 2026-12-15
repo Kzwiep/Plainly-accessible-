@@ -4,7 +4,7 @@ Tags: accessibility, accessibility checker, ada, wcag, alt text
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,7 +34,7 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 
 = Plainly Accessible Pro =
 
-[Plainly Accessible Pro](https://kzwiep.github.io/Plainly-accessible-/pricing/) is an optional add-on for people who check sites regularly:
+[Plainly Accessible Pro](https://plainlyplugins.com/pricing/) is an optional add-on for people who check sites regularly:
 
 * **Whole-site check** with a progress bar: every page in one go.
 * **Scan history**, so you can see whether each page is getting better or worse.
@@ -87,6 +87,10 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 4. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.2.6 =
+* Links now point to our new home, plainlyplugins.com.
+* Plugin name now matches the directory listing.
 
 = 1.2.5 =
 * Updated the plugin directory title and tags.

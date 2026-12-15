@@ -1,6 +1,10 @@
 Plainly Accessible changelog
 ============================
 
+= 1.2.6 =
+* Links now point to our new home, plainlyplugins.com.
+* Plugin name now matches the directory listing.
+
 = 1.2.5 =
 * Updated the plugin directory title and tags.
 
