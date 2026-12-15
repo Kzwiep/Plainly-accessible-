@@ -63,7 +63,7 @@ a:hover { color: var(--brand-dark); }
 .product-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
 .product-head img { width: 52px; height: 52px; border-radius: 12px; }
 .product-head h3 { font-size: 26px; margin: 0; letter-spacing: -0.01em; }
-.product-head .tag { font-size: 13px; font-weight: 700; color: var(--ok); }
+.product-head .tag { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: 3px 12px; }
 .product p { margin: 0 0 14px; }
 .product ul { margin: 0; padding-left: 22px; }
 .product li { margin: 4px 0; }
@@ -151,3 +151,8 @@ a.card h3 { color: var(--brand); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .article .card h3 { margin-top: 0; }
 .article .grid { margin: 14px 0 8px; }
+
+.limits-note { display: flex; gap: 12px; align-items: flex-start; margin: 28px 0 8px; background: #fff8e5; border: 1px solid #f0d58a; border-radius: var(--radius); padding: 16px 20px; }
+.limits-note p { margin: 0; font-size: 17px; }
+.limits-note span { font-size: 20px; line-height: 1.4; }
+.site-footer .tagline { max-width: 30ch; }

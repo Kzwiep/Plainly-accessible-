@@ -15,10 +15,12 @@ Free, plain-English help for making your website work for everyone. Start with t
 
 <div class="grid">
   <a class="card" href="{{ site.baseurl }}/guides/check-your-wordpress-site/">
+    <span class="icon" aria-hidden="true">📖</span>
     <h3>How to check your WordPress site for accessibility problems, for free</h3>
     <p>A 20-minute routine using one free plugin and a few checks by hand.</p>
   </a>
   <a class="card" href="{{ site.baseurl }}/guides/what-is-wcag/">
+    <span class="icon" aria-hidden="true">📋</span>
     <h3>What is WCAG? A plain-English guide</h3>
     <p>What A, AA and AAA mean, which version to follow, and how it ties to the law.</p>
   </a>
@@ -82,4 +84,8 @@ Step-by-step fixes for the 51 problems Plainly Accessible can find, with instruc
   <li><a href="{{ site.baseurl }}/fix/meta-viewport/">Zooming is blocked on phones</a></li>
 </ul>
 
-Automated checks find only part of all accessibility problems. These guides help you fix what a check finds; they don't make a site automatically compliant with any law or standard.
+<div class="limits-note">
+  <span aria-hidden="true">ℹ️</span>
+  <p><strong>A quick note about limitations:</strong> automated checks find only part of all accessibility problems. These guides help you fix what a check finds. They don't make a site automatically compliant with any law or standard.</p>
+</div>
+
