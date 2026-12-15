@@ -6,7 +6,7 @@ permalink: /fix/heading-order/
 
 # Headings skip a level
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

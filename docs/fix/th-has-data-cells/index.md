@@ -6,7 +6,7 @@ permalink: /fix/th-has-data-cells/
 
 # Table header has no cells under it
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

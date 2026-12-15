@@ -6,7 +6,7 @@ permalink: /fix/aria-command-name/
 
 # Clickable control has no readable name
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

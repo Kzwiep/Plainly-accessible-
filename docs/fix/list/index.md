@@ -6,7 +6,7 @@ permalink: /fix/list/
 
 # List is built incorrectly
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

@@ -6,7 +6,7 @@ permalink: /fix/aria-toggle-field-name/
 
 # On/off switch has no label
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

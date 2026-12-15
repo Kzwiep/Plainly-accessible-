@@ -6,7 +6,7 @@ permalink: /fix/video-caption/
 
 # Video has no captions
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

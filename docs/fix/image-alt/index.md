@@ -6,7 +6,7 @@ permalink: /fix/image-alt/
 
 # Image has no text description
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

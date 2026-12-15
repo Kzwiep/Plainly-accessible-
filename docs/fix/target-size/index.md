@@ -6,7 +6,7 @@ permalink: /fix/target-size/
 
 # Button or link is too small to tap
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

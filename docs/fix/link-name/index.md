@@ -6,7 +6,7 @@ permalink: /fix/link-name/
 
 # Link has no readable text
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

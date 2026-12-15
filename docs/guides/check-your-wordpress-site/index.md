@@ -7,7 +7,7 @@ permalink: /guides/check-your-wordpress-site/
 
 # How to check your WordPress site for accessibility problems, for free
 
-[All guides](../../)
+[All guides](../)
 
 Want to know if your WordPress site works for people with disabilities? Good news: you don't need to pay for an expensive audit to find out.
 
@@ -119,7 +119,7 @@ By now, you probably have a list. That's normal! Here's the order to tackle it i
 2. **Problems that show up on every page.** These usually come from your theme or a plugin. Fix them once in your theme settings, or ask the theme's author for help.
 3. **Page-by-page problems.** Things like image descriptions, link text, headings and color contrast. These are usually quick fixes in the block editor.
 
-Not sure how to fix something? Our [fix guides](../../) explain each common problem in plain English, with steps for the block editor and page builders like Elementor and Divi.
+Not sure how to fix something? Our [fix guides](../) explain each common problem in plain English, with steps for the block editor and page builders like Elementor and Divi.
 
 After you make a fix, run the check on that page again. If the problem doesn't show up anymore, it's fixed.
 

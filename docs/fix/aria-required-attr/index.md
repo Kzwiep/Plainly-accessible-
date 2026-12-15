@@ -6,7 +6,7 @@ permalink: /fix/aria-required-attr/
 
 # Element is missing a required accessibility setting
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

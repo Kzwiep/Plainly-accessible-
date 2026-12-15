@@ -6,7 +6,7 @@ permalink: /fix/frame-title/
 
 # Embedded content has no title
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

@@ -6,7 +6,7 @@ permalink: /fix/role-img-alt/
 
 # Graphic has no text description
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

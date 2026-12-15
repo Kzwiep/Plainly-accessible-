@@ -7,7 +7,7 @@ permalink: /guides/what-is-wcag/
 
 # What is WCAG? A plain-English guide for WordPress site owners
 
-[All guides](../../)
+[All guides](../)
 
 If you've spent any time reading about website accessibility, you've bumped into "WCAG". Usually with friends like "AA", "2.1" or "2.2" tagging along. And it's easy to think, "That sounds like something for developers," and quietly close the tab.
 

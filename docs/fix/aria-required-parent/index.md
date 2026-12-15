@@ -6,7 +6,7 @@ permalink: /fix/aria-required-parent/
 
 # Menu or list item sits outside its container
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

@@ -6,7 +6,7 @@ permalink: /fix/nested-interactive/
 
 # Clickable element is inside another clickable element
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

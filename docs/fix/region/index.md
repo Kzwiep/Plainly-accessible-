@@ -6,7 +6,7 @@ permalink: /fix/region/
 
 # Some content sits outside the page's marked areas
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

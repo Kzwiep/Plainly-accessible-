@@ -6,7 +6,7 @@ permalink: /fix/link-in-text-block/
 
 # Link only stands out by its color
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

@@ -6,7 +6,7 @@ permalink: /fix/aria-required-children/
 
 # Menu or list control is missing required parts
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

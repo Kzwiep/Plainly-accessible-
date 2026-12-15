@@ -6,7 +6,7 @@ permalink: /fix/button-name/
 
 # Button has no readable name
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

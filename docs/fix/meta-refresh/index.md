@@ -6,7 +6,7 @@ permalink: /fix/meta-refresh/
 
 # Page reloads or redirects on a timer
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

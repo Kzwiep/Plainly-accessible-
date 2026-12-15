@@ -6,7 +6,7 @@ permalink: /fix/input-image-alt/
 
 # Image button has no text description
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

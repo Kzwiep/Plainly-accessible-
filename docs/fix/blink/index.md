@@ -6,7 +6,7 @@ permalink: /fix/blink/
 
 # Text blinks
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

@@ -6,7 +6,7 @@ permalink: /fix/html-lang-valid/
 
 # Page language code is not valid
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

@@ -6,7 +6,7 @@ permalink: /fix/duplicate-id-aria/
 
 # Two elements share the same ID
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

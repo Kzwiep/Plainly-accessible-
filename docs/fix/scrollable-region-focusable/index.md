@@ -6,7 +6,7 @@ permalink: /fix/scrollable-region-focusable/
 
 # Scrolling area cannot be reached by keyboard
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

@@ -6,7 +6,7 @@ permalink: /fix/aria-valid-attr-value/
 
 # Accessibility setting has an invalid value
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

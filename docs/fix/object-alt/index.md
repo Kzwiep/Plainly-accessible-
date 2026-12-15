@@ -6,7 +6,7 @@ permalink: /fix/object-alt/
 
 # Embedded object has no text description
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

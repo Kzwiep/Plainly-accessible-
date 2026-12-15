@@ -6,7 +6,7 @@ permalink: /fix/bypass/
 
 # No way to skip past the menu
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

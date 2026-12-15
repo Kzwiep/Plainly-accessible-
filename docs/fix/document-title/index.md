@@ -6,7 +6,7 @@ permalink: /fix/document-title/
 
 # Page has no title
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

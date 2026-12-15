@@ -6,7 +6,7 @@ permalink: /fix/html-has-lang/
 
 # Page language is not set
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

@@ -6,7 +6,7 @@ permalink: /fix/aria-roles/
 
 # Element uses an invalid accessibility role
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

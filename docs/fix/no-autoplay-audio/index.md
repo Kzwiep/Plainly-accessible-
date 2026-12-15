@@ -6,7 +6,7 @@ permalink: /fix/no-autoplay-audio/
 
 # Audio plays by itself
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

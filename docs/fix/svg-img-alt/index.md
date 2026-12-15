@@ -6,7 +6,7 @@ permalink: /fix/svg-img-alt/
 
 # Icon or SVG graphic has no text description
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

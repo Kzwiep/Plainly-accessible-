@@ -6,7 +6,7 @@ permalink: /fix/aria-allowed-attr/
 
 # Element has an accessibility setting it does not support
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

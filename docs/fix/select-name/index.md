@@ -6,7 +6,7 @@ permalink: /fix/select-name/
 
 # Dropdown menu has no label
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

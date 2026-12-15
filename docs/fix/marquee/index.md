@@ -6,7 +6,7 @@ permalink: /fix/marquee/
 
 # Text scrolls by itself
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

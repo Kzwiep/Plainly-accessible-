@@ -6,7 +6,7 @@ permalink: /fix/autocomplete-valid/
 
 # Form field has an invalid autofill setting
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

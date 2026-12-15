@@ -6,7 +6,7 @@ permalink: /fix/landmark-one-main/
 
 # Page has no main content area marked
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

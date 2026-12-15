@@ -6,7 +6,7 @@ permalink: /fix/frame-focusable-content/
 
 # Embedded content cannot be reached by keyboard
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

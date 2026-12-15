@@ -6,7 +6,7 @@ permalink: /fix/listitem/
 
 # List item is outside a list
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

@@ -6,7 +6,7 @@ permalink: /fix/td-headers-attr/
 
 # Table cells point to the wrong headers
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

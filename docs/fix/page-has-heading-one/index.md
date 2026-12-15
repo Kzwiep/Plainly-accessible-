@@ -6,7 +6,7 @@ permalink: /fix/page-has-heading-one/
 
 # Page has no main heading
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

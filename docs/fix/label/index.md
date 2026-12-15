@@ -6,7 +6,7 @@ permalink: /fix/label/
 
 # Form field has no label
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

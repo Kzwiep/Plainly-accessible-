@@ -6,7 +6,7 @@ permalink: /fix/aria-hidden-focus/
 
 # Hidden element can still be reached with the keyboard
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

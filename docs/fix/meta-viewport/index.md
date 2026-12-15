@@ -6,7 +6,7 @@ permalink: /fix/meta-viewport/
 
 # Zooming is blocked on phones
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

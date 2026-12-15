@@ -6,7 +6,7 @@ permalink: /fix/input-button-name/
 
 # Form button has no text
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 

@@ -6,7 +6,7 @@ permalink: /fix/empty-heading/
 
 # Heading is empty
 
-[All fix guides](../../)
+[All fix guides](../../guides/)
 
 ## Who this affects
 
