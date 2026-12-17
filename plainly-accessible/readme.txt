@@ -4,15 +4,15 @@ Tags: accessibility, accessibility checker, ada, wcag, alt text
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Find accessibility problems on your pages and fix them with plain-English, step-by-step guidance.
+Check your WordPress site for WCAG and ADA accessibility problems, and fix each one with plain-English, step-by-step guidance. No overlay.
 
 == Description ==
 
-**For site owners and the people who build their sites.** Plainly Accessible checks your pages for common accessibility problems, the kind that make a site hard to use for people who are blind, have low vision, or use a keyboard instead of a mouse, or touchscreen. Then it explains each one in plain English: what is wrong, who it affects, and exactly how to fix it in WordPress.
+**For site owners and the people who build their sites.** Plainly Accessible is a WordPress accessibility checker. It checks your pages against WCAG 2.2 and 2.1 (levels A and AA), the standard behind the ADA and the European Accessibility Act, and finds common accessibility problems, the kind that make a site hard to use for people who are blind, have low vision, or use a keyboard instead of a mouse, or touchscreen. Then it explains each one in plain English: what is wrong, who it affects, and exactly how to fix it in WordPress.
 
 No overlay. No false promise of instant compliance. Just real problems, found and explained, so you can fix them.
 
@@ -25,6 +25,8 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * When a theme or plugin causes a problem, you get a ready-to-send message for its author, with all the technical details filled in.
 * A short hand-checklist that covers what automated tools cannot detect.
 * Private by design: checks run in your own browser. No page content is sent anywhere.
+* Lightweight: nothing is added to your public site, so it cannot slow it down for visitors.
+* Works with any theme and page builder, including the block editor, Elementor, Divi, Beaver Builder and WooCommerce shop pages.
 
 = Who it is for =
 
@@ -40,6 +42,11 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * **Scan history**, so you can see whether each page is getting better or worse.
 * **One-click image descriptions**: add missing alternative text to images across your site from one screen.
 * **Branded PDF reports** with your logo and colour, a note to your client and an optional hand-checks page.
+* **Ignore problems you have reviewed**, with a note and a log of who ignored what and why.
+* **Accessibility column** on your Posts and Pages lists, a 30-day progress chart and CSV export.
+* **Accessibility statement builder** that writes a plain-English statement from your latest checks.
+* **Weekly whole-site check** with an emailed summary.
+* **Choose WCAG 2.2 AA or 2.1 AA**, and turn individual checks on or off.
 
 The free plugin is complete on its own and never stops working.
 
@@ -71,6 +78,18 @@ Yes. It checks the published page as visitors see it, whatever built it. "Who ca
 
 Online checkers list technical rule codes. Plainly Accessible explains each problem in plain English, tells you how to fix it in WordPress, or says who can fix it, and writes the message to send a theme or plugin author.
 
+= Will it slow down my site? =
+
+No. Plainly Accessible adds nothing to the pages your visitors see. Checks only run when you start one from your dashboard.
+
+= Does it help with the ADA, Section 508 or the European Accessibility Act? =
+
+These rules point to WCAG, mostly WCAG 2.1 level AA. Plainly Accessible checks for the WCAG problems that can be found automatically and shows you how to fix them, and the hand-check list helps with the rest. It is a tool for finding and fixing problems, not a legal guarantee, and no plugin can promise compliance on its own.
+
+= Does it check WooCommerce shop and product pages? =
+
+Yes. Pick any published shop, product, cart or checkout page and check it like any other page.
+
 = Does it send my content anywhere? =
 
 No. The check runs in your browser on your own site.
@@ -87,6 +106,9 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 4. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.3.1 =
+* Clearer plugin description and new answers to common questions.
 
 = 1.3.0 =
 * Behind-the-scenes improvements so Plainly Accessible Pro can offer ignoring problems with notes, a choice of WCAG level and turning individual checks off.
