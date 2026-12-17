@@ -3,7 +3,7 @@
  * Plugin Name:       Plainly Accessible – Accessibility Checker
  * Plugin URI:        https://plainlyplugins.com/accessible/
  * Description:       Scan your pages for accessibility problems and get plain-English explanations of how to fix them.
- * Version:           1.3.1
+ * Version:           1.3.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Plainly Plugins
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLAINLY_A11Y_VERSION', '1.3.1' );
+define( 'PLAINLY_A11Y_VERSION', '1.3.2' );
 define( 'PLAINLY_A11Y_PRO_URL', 'https://plainlyplugins.com/pricing/' );
 define( 'PLAINLY_A11Y_FILE', __FILE__ );
 define( 'PLAINLY_A11Y_DIR', plugin_dir_path( __FILE__ ) );

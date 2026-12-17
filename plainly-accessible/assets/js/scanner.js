@@ -678,6 +678,79 @@
 		} );
 	}
 
+	// After a check goes well, ask for a review right there (see class-plainly-a11y-review.php).
+	if ( config.review && config.review.resultAction ) {
+		var asked = false;
+		document.addEventListener( 'plainly-a11y-rendered', function ( event ) {
+			if ( asked || document.getElementById( 'plainly-a11y-review-note' ) ) {
+				return;
+			}
+			var detail = event.detail || {};
+			var problems = detail.outcome && detail.outcome.violations ? detail.outcome.violations.length : 0;
+			var body = new FormData();
+			body.append( 'action', config.review.resultAction );
+			body.append( '_ajax_nonce', config.review.resultNonce );
+			body.append( 'url', detail.url || '' );
+			body.append( 'problems', String( problems ) );
+			window.fetch( config.review.ajaxUrl, { method: 'POST', body: body, credentials: 'same-origin' } )
+				.then( function ( response ) {
+					return response.json();
+				} )
+				.then( function ( answer ) {
+					if ( asked || ! answer || ! answer.success || ! answer.data.show ) {
+						return;
+					}
+					asked = true;
+					showHappyNote( answer.data );
+				} )
+				.catch( function () {} );
+		} );
+	}
+
+	function showHappyNote( data ) {
+		var r = config.review;
+		var rs = r.strings;
+		var lead = 'clear' === data.kind ? rs.clear : count( data.fewer, rs.betterOne, rs.betterMany );
+		var note = el( 'div', { 'class': 'plainly-a11y-review-note plainly-a11y-panel', id: 'plainly-a11y-happy-note', role: 'status' } );
+		note.appendChild( el( 'p', null, lead + ' ' + rs.ask ) );
+		var actions = el( 'p', { 'class': 'plainly-a11y-review-actions' } );
+		var yes = el( 'a', { 'class': 'button button-primary', href: r.reviewUrl, target: '_blank', rel: 'noopener noreferrer' }, rs.yes + ' ' );
+		yes.appendChild( el( 'span', { 'class': 'screen-reader-text' }, rs.newTab ) );
+		var later = el( 'button', { type: 'button', 'class': 'button-link' }, rs.later );
+		var no = el( 'button', { type: 'button', 'class': 'button-link' }, rs.no );
+		actions.appendChild( yes );
+		actions.appendChild( later );
+		actions.appendChild( no );
+		note.appendChild( actions );
+
+		function close( url, message ) {
+			window.fetch( url, { credentials: 'same-origin' } ).catch( function () {} );
+			if ( message ) {
+				note.textContent = '';
+				note.appendChild( el( 'p', null, message ) );
+				window.setTimeout( function () {
+					note.remove();
+				}, 4000 );
+			} else {
+				note.remove();
+				heading.focus();
+			}
+		}
+		yes.addEventListener( 'click', function () {
+			close( r.doneUrl, rs.thanks );
+		} );
+		later.addEventListener( 'click', function () {
+			close( r.laterUrl );
+		} );
+		no.addEventListener( 'click', function () {
+			close( r.doneUrl );
+		} );
+
+		// Right under the result summary, where the good news is.
+		var anchor = clear.hidden ? summary : clear;
+		anchor.parentNode.insertBefore( note, anchor.nextSibling );
+	}
+
 	// Opening the review link also hides the note for good.
 	var reviewYes = document.getElementById( 'plainly-a11y-review-yes' );
 	if ( reviewYes ) {
