@@ -14,7 +14,33 @@
 
 	var strings = config.strings;
 	var IMPACT_ORDER = [ 'critical', 'serious', 'moderate', 'minor' ];
-	var WCAG_TAGS = [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa' ];
+	var WCAG_TAGS = config.wcagTags || [ 'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa' ];
+
+	/*
+	 * Add-ons can adjust each scan's outcome before it is shown and saved,
+	 * for example to leave out problems someone chose to ignore. Each
+	 * filter gets ( outcome, url ) and returns the outcome.
+	 */
+	var outcomeFilters = [];
+
+	function applyFilters( outcome, url ) {
+		return outcomeFilters.reduce( function ( current, filter ) {
+			try {
+				return filter( current, url ) || current;
+			} catch ( error ) {
+				return current;
+			}
+		}, outcome );
+	}
+
+	// Checks someone turned off in the settings.
+	function ruleOptions() {
+		var rules = {};
+		( config.disabledRules || [] ).forEach( function ( id ) {
+			rules[ id ] = { enabled: false };
+		} );
+		return rules;
+	}
 
 	var form = document.getElementById( 'plainly-a11y-form' );
 	var select = document.getElementById( 'plainly-a11y-target' );
@@ -370,7 +396,7 @@
 	function renderViolation( rule, editUrl, pageUrl ) {
 		var text = plain( rule );
 		var impact = rule.impact || 'minor';
-		var article = el( 'article', { 'class': 'plainly-a11y-issue plainly-a11y-impact-' + impact } );
+		var article = el( 'article', { 'class': 'plainly-a11y-issue plainly-a11y-impact-' + impact, 'data-rule': rule.id } );
 
 		var head = el( 'div', { 'class': 'plainly-a11y-issue-head' } );
 		var title = el( 'h3' );
@@ -502,6 +528,9 @@
 
 		results.hidden = false;
 		setStatus( found ? strings.done : strings.done + ' ' + strings.noProblems + '.' );
+		document.dispatchEvent( new CustomEvent( 'plainly-a11y-rendered', {
+			detail: { url: pageUrl, outcome: outcome, list: list }
+		} ) );
 		heading.focus();
 	}
 
@@ -597,10 +626,12 @@
 					settle( win, doc ).then( function () {
 						return win.axe.run( doc, {
 							runOnly: { type: 'tag', values: WCAG_TAGS },
+							rules: ruleOptions(),
 							resultTypes: [ 'violations', 'incomplete' ]
 						} );
 					} ).then( function ( outcome ) {
 						classify( outcome, doc );
+						outcome = applyFilters( outcome, url );
 						cleanUp();
 						document.dispatchEvent( new CustomEvent( 'plainly-a11y-scanned', {
 							detail: { url: url, outcome: outcome }
@@ -628,7 +659,13 @@
 		scanPage: scanPage,
 		targets: targets,
 		setBusy: setBusy,
-		strings: strings
+		strings: strings,
+		addOutcomeFilter: function ( filter ) {
+			if ( typeof filter === 'function' ) {
+				outcomeFilters.push( filter );
+			}
+		},
+		plain: plain
 	};
 
 	// Count finished checks so the one-time review note can appear later.

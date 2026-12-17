@@ -1,6 +1,9 @@
 Plainly Accessible changelog
 ============================
 
+= 1.3.0 =
+* Behind-the-scenes improvements so Plainly Accessible Pro can offer ignoring problems with notes, a choice of WCAG level and turning individual checks off.
+
 = 1.2.6 =
 * Links now point to our new home, plainlyplugins.com.
 * Plugin name now matches the directory listing.
