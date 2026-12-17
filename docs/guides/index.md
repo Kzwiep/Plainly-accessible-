@@ -29,6 +29,11 @@ Free, plain-English help for making your website work for everyone. Start with t
     <h3>ADA website rules: what changed in 2026</h3>
     <p>The new 2027 and 2028 deadlines, what applies to small businesses, and what to do next.</p>
   </a>
+  <a class="card" href="{{ site.baseurl }}/guides/accessibility-overlays/">
+    <span class="icon" aria-hidden="true">🚫</span>
+    <h3>Accessibility overlays: why one-click widgets don't fix your site</h3>
+    <p>What overlays are, what people with disabilities say about them, and what to do instead.</p>
+  </a>
 </div>
 
 ## Fix guides

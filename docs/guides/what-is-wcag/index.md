@@ -99,7 +99,7 @@ You might come across tools promising to make your site "WCAG compliant" in one 
 
 The catch? They don't fix the actual problems in your pages. And in 2025, the US Federal Trade Commission fined one well-known overlay company $1 million over claims like that.
 
-Real accessibility comes from fixing the real content, a little at a time. The nice thing is that most of those fixes are small.
+Real accessibility comes from fixing the real content, a little at a time. (More on this in our guide to [accessibility overlays](../accessibility-overlays/).) The nice thing is that most of those fixes are small.
 
 ## The short version
 

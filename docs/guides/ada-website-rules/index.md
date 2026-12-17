@@ -113,7 +113,7 @@ As deadlines get closer, you'll see more ads promising to make your site "ADA co
 
 Please be careful. Those widgets don't fix the problems in your actual pages. In 2025, the US Federal Trade Commission fined one well-known overlay company $1 million over claims like these, and the Department of Justice itself has said that automated tools can't fix complex content without a human checking it.
 
-The good news is that the real fixes are usually small: an image description here, a label there. You can do most of them yourself, in the editor you already use.
+The good news is that the real fixes are usually small: an image description here, a label there. You can do most of them yourself, in the editor you already use. Our guide to [accessibility overlays](../accessibility-overlays/) explains more.
 
 ## The short version
 
