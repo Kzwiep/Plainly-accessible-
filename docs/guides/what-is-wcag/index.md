@@ -64,7 +64,7 @@ Sort of. WCAG itself isn't a law. But a lot of laws and rules point to it as "he
 - **US businesses.** There isn't a specific technical standard written into the ADA rules for private businesses yet. But when accessibility complaints and settlements come up, WCAG 2.1 Level AA is the benchmark they usually point to.
 - **Selling to people in the EU?** The European Accessibility Act has covered many businesses since 28 June 2025, and its technical standard is based on WCAG 2.1 Level AA.
 
-Long story short: meeting WCAG 2.1 or 2.2 Level AA is your safest bet, wherever you are.
+Long story short: meeting WCAG 2.1 or 2.2 Level AA is your safest bet, wherever you are. For the full picture on US deadlines, see our guide to [ADA website rules and what changed in 2026](../ada-website-rules/).
 
 ## What does this look like on my WordPress site?
 

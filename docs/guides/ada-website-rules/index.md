@@ -124,6 +124,8 @@ The good news is that the real fixes are usually small: an image description her
 
 You don't have to be an expert to make real progress. One page at a time is plenty.
 
+Building sites for a town, school or nonprofit with a deadline coming up? [Plainly Accessible Pro](../../pricing/) adds whole-site checks, weekly check-ins, an accessibility statement builder and a branded PDF report you can share with clients.
+
 ---
 
 *This guide gives practical, general information, not legal advice. Rules change, so check the official sources below. If you've received a legal complaint about your website, please talk to a lawyer.*

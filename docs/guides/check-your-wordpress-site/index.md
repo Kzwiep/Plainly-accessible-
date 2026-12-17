@@ -23,7 +23,7 @@ Some of them are blind and use a screen reader, which reads the page out loud. S
 
 If your site isn't built with them in mind, they can't book an appointment, buy something or get in touch with you. So they leave.
 
-There's a legal side, too. Small business websites in the US get a steady stream of accessibility complaints. And if you sell to people in the EU, the European Accessibility Act may now apply to you.
+There's a legal side, too. Small business websites in the US get a steady stream of accessibility complaints. And if you sell to people in the EU, the European Accessibility Act may now apply to you. (Our guide to [ADA website rules](../ada-website-rules/) explains who has to do what, and by when.)
 
 Here's the encouraging part: most problems on WordPress sites are small, and they tend to repeat from page to page. Think of a missing image description, a button with no name, or a form field with no label. Once you can see them, they're usually quick to fix.
 
