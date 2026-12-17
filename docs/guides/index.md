@@ -9,7 +9,7 @@ no_cta: true
 
 # Guides
 
-Free, plain-English help for making your website work for everyone. Start with the two guides below, then use the fix guides whenever a check finds a problem.
+Free, plain-English help for making your website work for everyone. Start with the guides below, then use the fix guides whenever a check finds a problem.
 
 ## Start here
 
@@ -23,6 +23,11 @@ Free, plain-English help for making your website work for everyone. Start with t
     <span class="icon" aria-hidden="true">📋</span>
     <h3>What is WCAG? A plain-English guide</h3>
     <p>What A, AA and AAA mean, which version to follow, and how it ties to the law.</p>
+  </a>
+  <a class="card" href="{{ site.baseurl }}/guides/ada-website-rules/">
+    <span class="icon" aria-hidden="true">⚖️</span>
+    <h3>ADA website rules: what changed in 2026</h3>
+    <p>The new 2027 and 2028 deadlines, what applies to small businesses, and what to do next.</p>
   </a>
 </div>
 
