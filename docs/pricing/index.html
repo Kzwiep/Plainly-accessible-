@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pricing – Plainly Accessible</title>
-<meta name="description" content="Plainly Accessible Pro: check your whole WordPress site for accessibility problems, keep a history, fix image descriptions and send clients a PDF report. No overlay, no account, no surprise bills.">
+<title>Pricing – Plainly Plugins</title>
+<meta name="description" content="Prices for Plainly Accessible Pro and Plainly Readable Pro. Check your whole WordPress site for accessibility and reading level, track progress and send clients a PDF report. 30-day money back.">
 <style>
 :root{--ink:#1d2327;--muted:#50575e;--line:#dcdcde;--bg:#f6f7f7;--blue:#2271b1;--blue-dark:#135e96;--accent:#72aee6;--ok:#00a32a}
 *{box-sizing:border-box}
@@ -28,7 +28,13 @@ nav a:hover{text-decoration:underline}
 .plan{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 24px;display:flex;flex-direction:column}
 .plan.featured{border:2px solid var(--blue);position:relative}
 .tag{position:absolute;top:-13px;left:24px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
-.plan h2{margin:0;font-size:22px}
+.plan h3{margin:0;font-size:22px}
+.product{margin:56px 0 0;padding-top:8px}
+.product>h2{font-size:30px;margin:0 0 4px}
+.product>p.lede{color:var(--muted);margin:0;max-width:680px}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0}
+.jump a{font-weight:700}
+.save{display:inline-block;background:#edfaef;color:#00691f;font-weight:700;font-size:14px;border-radius:999px;padding:2px 10px;margin:0 0 14px}
 .sites{color:var(--muted);margin:2px 0 14px}
 .price{font-size:42px;font-weight:800;line-height:1}
 .price small{font-size:16px;font-weight:500;color:var(--muted)}
@@ -42,10 +48,10 @@ nav a:hover{text-decoration:underline}
 .btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
 .btn.ghost:hover{background:#f0f6fc}
 .free{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.free h2{margin:0 0 4px;font-size:20px}
+.free h3{margin:0 0 4px;font-size:20px}
 .free p{margin:0;color:var(--muted)}
 .section{margin:44px 0}
-.section h2{font-size:26px;margin:0 0 16px}
+.section h2,.section h3{font-size:24px;margin:0 0 16px}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{padding:12px 14px;text-align:left;border-top:1px solid var(--line);font-size:16px}
 thead th{background:#f0f0f1;border-top:0}
@@ -70,22 +76,78 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var
       <img src="../assets/img/plainly-icon.png" alt="" width="36" height="36" style="border-radius:9px">
       Plainly Plugins
     </a>
-    <nav aria-label="Main"><a href="../accessible/">Plainly Accessible</a><a href="../guides/">Guides</a><a href="./" aria-current="page">Pricing</a><a href="../support/">Support</a></nav>
+    <nav aria-label="Main"><a href="../accessible/">Plainly Accessible</a><a href="../readable/">Plainly Readable</a><a href="../guides/">Guides</a><a href="./" aria-current="page">Pricing</a><a href="../support/">Support</a></nav>
   </div>
 </header>
 
 <main id="main" class="wrap">
   <section class="hero">
-    <h1>Find accessibility problems.<br>Fix them in plain English.</h1>
-    <p>The free plugin checks one page at a time. Pro checks your whole site, keeps a history, and gives you a report you can hand to a client.</p>
+    <h1>Simple yearly plans.<br>Plain-English help.</h1>
+    <p>Every Plainly plugin is free on WordPress.org. Pro adds whole-site checks, progress over time and reports you can hand to a client.</p>
     <ul class="promises" aria-label="Our promises">
       <li>No overlay</li><li>No account needed</li><li>No surprise bills</li><li>30-day money back</li>
     </ul>
+    <p class="jump"><a href="#plainly-pro">Plainly Pro bundle</a> · <a href="#accessible-pro">Plainly Accessible Pro</a> · <a href="#readable-pro">Plainly Readable Pro</a></p>
   </section>
 
-  <section class="plans" aria-label="Plans">
+  <section class="product" id="plainly-pro" aria-labelledby="plainly-pro-title">
+  <h2 id="plainly-pro-title">Plainly Pro bundle</h2>
+  <p class="lede">Both Pro plugins for less. One licence key switches on Plainly Accessible Pro and Plainly Readable Pro, and you get one combined accessibility and readability report.</p>
+
+  <section class="plans" aria-label="Plainly Pro bundle plans">
     <article class="plan">
-      <h2>Pro</h2>
+      <h3>Plainly Pro</h3>
+      <p class="sites">1 website</p>
+      <p class="price">$179 <small>/ year</small></p>
+      <p class="save">Save $29 a year</p>
+      <ul>
+        <li>Plainly Accessible Pro</li>
+        <li>Plainly Readable Pro</li>
+        <li>One combined report for accessibility and readability</li>
+        <li>One licence key for both</li>
+        <li>Email support from a real person</li>
+      </ul>
+      <a class="btn ghost" href="https://checkout.freemius.com/product/49397/plan/87243/">Buy Plainly Pro for 1 site<span class="sr"> – $179 a year</span></a>
+    </article>
+
+    <article class="plan featured">
+      <span class="tag">Best value</span>
+      <h3>Plainly Pro</h3>
+      <p class="sites">5 websites</p>
+      <p class="price">$389 <small>/ year</small></p>
+      <p class="save">Save $49 a year</p>
+      <ul>
+        <li>Everything in the 1-site bundle</li>
+        <li>Use both plugins on up to 5 sites</li>
+        <li>Move a licence to a new site any time</li>
+        <li>Good for freelancers with a few clients</li>
+      </ul>
+      <a class="btn" href="https://checkout.freemius.com/product/49397/plan/87244/licenses/5/">Buy Plainly Pro for 5 sites<span class="sr"> – $389 a year</span></a>
+    </article>
+
+    <article class="plan">
+      <h3>Plainly Pro Agency</h3>
+      <p class="sites">50 websites</p>
+      <p class="price">$1,149 <small>/ year</small></p>
+      <p class="save">Save $249 a year</p>
+      <ul>
+        <li>Both Agency plans</li>
+        <li>Use both plugins on up to 50 client sites</li>
+        <li>Combined report with your agency logo and colours</li>
+        <li>Remove our credit lines from reports</li>
+      </ul>
+      <a class="btn ghost" href="https://checkout.freemius.com/product/49397/plan/87245/licenses/50/">Buy Plainly Pro Agency<span class="sr"> – $1,149 a year</span></a>
+    </article>
+  </section>
+  </section>
+
+  <section class="product" id="accessible-pro" aria-labelledby="accessible-pro-title">
+  <h2 id="accessible-pro-title">Plainly Accessible Pro</h2>
+  <p class="lede">Find accessibility problems across your whole site and fix them in plain English.</p>
+
+  <section class="plans" aria-label="Plainly Accessible Pro plans">
+    <article class="plan">
+      <h3>Pro</h3>
       <p class="sites">1 website</p>
       <p class="price">$129 <small>/ year</small></p>
       <p class="per">For your own site</p>
@@ -101,7 +163,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var
 
     <article class="plan featured">
       <span class="tag">Best value</span>
-      <h2>Pro</h2>
+      <h3>Pro</h3>
       <p class="sites">5 websites</p>
       <p class="price">$279 <small>/ year</small></p>
       <p class="per">About $56 per site</p>
@@ -115,7 +177,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var
     </article>
 
     <article class="plan">
-      <h2>Agency</h2>
+      <h3>Agency</h3>
       <p class="sites">50 websites</p>
       <p class="price">$899 <small>/ year</small></p>
       <p class="per">About $18 per site</p>
@@ -129,16 +191,16 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var
     </article>
   </section>
 
-  <section class="free" aria-label="Free plugin">
+  <section class="free" aria-label="Free Plainly Accessible plugin">
     <div>
-      <h2>Just want to check a page?</h2>
+      <h3>Just want to check a page?</h3>
       <p>The free plugin finds problems on any page and explains how to fix each one. Free forever, no sign-up.</p>
     </div>
     <a class="btn ghost" href="https://wordpress.org/plugins/plainly-accessible/">Get the free plugin</a>
   </section>
 
   <section class="section" aria-labelledby="compare">
-    <h2 id="compare">What’s in each version</h2>
+    <h3 id="compare">What’s in each version of Plainly Accessible</h3>
     <div class="table-scroll">
     <table>
       <thead><tr><th scope="col">Feature</th><th scope="col" class="c">Free</th><th scope="col" class="c">Pro</th><th scope="col" class="c">Agency</th></tr></thead>
@@ -156,22 +218,107 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var
     </table>
     </div>
   </section>
+  </section>
+
+  <section class="product" id="readable-pro" aria-labelledby="readable-pro-title">
+  <h2 id="readable-pro-title">Plainly Readable Pro</h2>
+  <p class="lede">See how easy your whole site is to read, set goals and help every writer hit them.</p>
+
+  <section class="plans" aria-label="Plainly Readable Pro plans">
+    <article class="plan">
+      <h3>Pro</h3>
+      <p class="sites">1 website</p>
+      <p class="price">$79 <small>/ year</small></p>
+      <p class="per">For your own site</p>
+      <ul>
+        <li>Reading report for your whole site</li>
+        <li>Progress chart, so you can see it improve</li>
+        <li>Targets for each content type, with a check before publishing</li>
+        <li>600 plain-word swaps, jargon and acronym checks</li>
+        <li>PDF and spreadsheet reports</li>
+        <li>Email support from a real person</li>
+      </ul>
+      <a class="btn ghost" href="https://checkout.freemius.com/product/49168/plan/86888/">Buy Pro for 1 site<span class="sr"> – $79 a year</span></a>
+    </article>
+
+    <article class="plan featured">
+      <span class="tag">Best value</span>
+      <h3>Pro</h3>
+      <p class="sites">5 websites</p>
+      <p class="price">$159 <small>/ year</small></p>
+      <p class="per">About $32 per site</p>
+      <ul>
+        <li>Everything in Pro</li>
+        <li>Use it on up to 5 sites</li>
+        <li>Move a licence to a new site any time</li>
+        <li>Good for freelancers with a few clients</li>
+      </ul>
+      <a class="btn" href="https://checkout.freemius.com/product/49168/plan/86894/licenses/5/">Buy Pro for 5 sites<span class="sr"> – $159 a year</span></a>
+    </article>
+
+    <article class="plan">
+      <h3>Agency</h3>
+      <p class="sites">50 websites</p>
+      <p class="price">$499 <small>/ year</small></p>
+      <p class="per">About $10 per site</p>
+      <ul>
+        <li>Everything in Pro</li>
+        <li>Use it on up to 50 client sites</li>
+        <li>Remove the “Made with Plainly Readable” line from reports</li>
+        <li>Clean, unbranded reports to hand to clients</li>
+      </ul>
+      <a class="btn ghost" href="https://checkout.freemius.com/product/49168/plan/86899/licenses/50/">Buy Agency<span class="sr"> – $499 a year</span></a>
+    </article>
+  </section>
+
+  <section class="free" aria-label="Free Plainly Readable plugin">
+    <div>
+      <h3>Just want to check one post?</h3>
+      <p>The free plugin shows your reading level as you write and points out what to change. Free forever, no sign-up.</p>
+    </div>
+    <a class="btn ghost" href="../readable/">About the free plugin</a>
+  </section>
+
+  <section class="section" aria-labelledby="compare-readable">
+    <h3 id="compare-readable">What’s in each version of Plainly Readable</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Feature</th><th scope="col" class="c">Free</th><th scope="col" class="c">Pro</th><th scope="col" class="c">Agency</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Reading level as you write</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Long sentences, wordy phrases and passive voice</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Reading level column in your posts list</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Check the whole site in one click</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Progress chart over time</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">PDF and spreadsheet (CSV) reports</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Different targets for each content type</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Reminder (or block) before publishing hard text</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">600 plain-word swaps, plus a jargon and acronym check</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Adjustable rules and five reading-level scores</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Remove our credit line from reports</th><td class="c no">–<span class="sr"> not included</span></td><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Number of sites</th><td class="c">Any</td><td class="c">1 or 5</td><td class="c">50</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+  </section>
 
   <section class="guarantee" aria-label="Money-back guarantee">
     <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#72aee6"/><path d="M14 25l7 7 13-15" fill="none" stroke="#1d2327" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div>
       <strong style="font-size:20px">30-day money-back guarantee</strong>
-      <p>If Pro isn’t right for you, email us within 30 days and you’ll get a full refund. No forms, no questions.</p>
+      <p>If a Pro plugin isn’t right for you, email us within 30 days and you’ll get a full refund. No forms, no questions.</p>
     </div>
   </section>
 
   <section class="section faq" aria-labelledby="faq">
     <h2 id="faq">Questions</h2>
     <details><summary>Does it renew automatically?</summary><p>Yes, once a year, so your updates and support keep working. We email you before it renews, and you can cancel in one click from your account. If you cancel, Pro keeps working until the end of the year you paid for.</p></details>
-    <details><summary>Is this an overlay or widget?</summary><p>No. Nothing is added to your visitors’ pages. Plainly Accessible only runs in your WordPress admin, finds real problems in your site’s code, and tells you how to fix them.</p></details>
-    <details><summary>Will it make my site fully compliant?</summary><p>No automated tool can promise that. Automated checks find many common problems, but some things need a person to check. The PDF report includes an optional page for those hand checks.</p></details>
-    <details><summary>Do I need to create an account?</summary><p>No account is needed for the free plugin. When you buy Pro, you get a licence key by email — that’s it.</p></details>
-    <details><summary>Does it send my site’s data anywhere?</summary><p>No. Checks run in your own browser. Your results stay in your WordPress site.</p></details>
+    <details><summary>Is this an overlay or widget?</summary><p>No. Nothing is added to your visitors’ pages. Both plugins only run in your WordPress dashboard. They find real problems and tell you how to fix them.</p></details>
+    <details><summary>Will Plainly Accessible make my site fully compliant?</summary><p>No automated tool can promise that. Automated checks find many common problems, but some things need a person to check. The PDF report includes an optional page for those hand checks.</p></details>
+    <details><summary>Do I need to create an account?</summary><p>No account is needed for the free plugins. When you buy Pro, you get a licence key by email — that’s it.</p></details>
+    <details><summary>Do the plugins send my site’s content anywhere?</summary><p>No. Checks run in your own browser or on your own site, and your results stay in your WordPress site.</p></details>
+    <details><summary>How does the Plainly Pro bundle work?</summary><p>You get one licence key. Enter it in either Pro plugin and both switch on. The bundle also adds a combined accessibility and readability report you can save as a PDF.</p></details>
     <details><summary>Can I move my licence to another site?</summary><p>Yes. Deactivate it on the old site and activate it on the new one.</p></details>
     <details><summary>How do I get help?</summary><p>Email <a href="mailto:support@plainlyplugins.com">support@plainlyplugins.com</a>. You’ll get a reply from a real person, usually within a few business days.</p></details>
   </section>

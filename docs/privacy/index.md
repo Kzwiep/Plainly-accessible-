@@ -14,11 +14,13 @@ Short version: our plugins check your site inside your own WordPress dashboard, 
 
 ## The free plugins
 
-Plainly Accessible runs its checks in your own browser, inside your WordPress dashboard. Your pages and the results of each check stay in your WordPress site. The free plugin doesn't send your content or results to us or anyone else, and it doesn't need an account.
+Plainly Accessible and Plainly Readable run their checks inside your own WordPress site, in your dashboard and your browser. Your pages and the results of each check stay in your WordPress site. The free plugins don't send your content or results to us or anyone else, and they don't need an account.
+
+The Pro add-ons work the same way. Whole-site reports, history and settings are saved in your own WordPress database.
 
 ## Pro licences and payments
 
-Pro is sold through [Freemius](https://freemius.com/), which acts as our reseller and handles checkout, payments, tax and licences. When you buy Pro, Freemius collects the details it needs for that, such as your name, email address and payment information. When you activate a licence, Freemius receives your site's address and licence details so it can manage the licence and deliver updates. You can read [Freemius's privacy policy](https://freemius.com/privacy/) for more. We see your name, email address and purchase details, which we use only to support you.
+Our Pro add-ons are sold through [Freemius](https://freemius.com/), which acts as our reseller and handles checkout, payments, tax and licences. When you buy a Pro add-on, Freemius collects the details it needs for that, such as your name, email address and payment information. When you activate a licence, Freemius receives your site's address and licence details so it can manage the licence and deliver updates. You can read [Freemius's privacy policy](https://freemius.com/privacy/) for more. We see your name, email address and purchase details, which we use only to support you.
 
 ## This website
 
