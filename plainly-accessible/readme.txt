@@ -4,7 +4,7 @@ Tags: accessibility, accessibility checker, ada, wcag, alt text
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.2
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,9 +23,12 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * Every problem explains who it affects and how to fix it, with a link to a step-by-step guide. There are guides for 51 problem types.
 * "Who can fix this" tells you whether a problem is in your page content, the Site Editor, your theme or another plugin, so you know where to go.
 * When a theme or plugin causes a problem, you get a ready-to-send message for its author, with all the technical details filled in.
+* Contrast fixer: for text that is hard to read, it suggests the nearest text or background colour that passes, in the same colour family.
+* Check before publishing: when you click Publish in the block editor, the draft is checked and any problems in the content are listed with how to fix them.
+* Five optional safe fixes for common theme problems: a "Skip to content" link, a visible keyboard outline, names for the search box and comment fields, pinch-to-zoom on phones and the page language. All are off until you turn them on.
 * A short hand-checklist that covers what automated tools cannot detect.
 * Private by design: checks run in your own browser. No page content is sent anywhere.
-* Lightweight: nothing is added to your public site, so it cannot slow it down for visitors.
+* Lightweight: nothing is added to your public site unless you turn on a safe fix, and those are a few lines of code each.
 * Works with any theme and page builder, including the block editor, Elementor, Divi, Beaver Builder and WooCommerce shop pages.
 
 = Who it is for =
@@ -47,6 +50,13 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * **Accessibility statement builder** that writes a plain-English statement from your latest checks.
 * **Weekly whole-site check** with an emailed summary.
 * **Choose WCAG 2.2 AA or 2.1 AA**, and turn individual checks on or off.
+* **Problems by cause**: every problem across the site, grouped by your content, the theme and each plugin, with one message per author.
+* **Require fixes before publishing**: keep the Publish button locked until critical and serious problems are fixed.
+* **Highlight problems on the live page**, numbered, from the admin bar.
+* **Archives, product categories and the 404 page** in the whole-site check, up to 1,000 pages.
+* **PDF files list**: find PDFs that are missing tags, a title or a language.
+* **Fix plan** in the PDF report, grouped by who fixes each problem.
+* **Client sites overview** (Agency plan) and **WP-CLI commands**.
 
 The free plugin is complete on its own and never stops working.
 
@@ -68,7 +78,7 @@ No tool can do that alone. Automated checks catch part of all issues; the hand-c
 
 = Is this an accessibility overlay? =
 
-No. Overlays add a widget to your site that tries to patch problems as visitors arrive. Plainly Accessible adds nothing to your public site. It finds the problems so you can fix them at the source, which is what actually helps visitors.
+No. Overlays add a widget to your site that tries to patch problems as visitors arrive. Plainly Accessible finds the problems so you can fix them at the source, which is what actually helps visitors. The optional safe fixes are not a widget either: each one corrects a specific piece of your theme's code, and they are all off until you turn them on.
 
 = Does it work with page builders like Elementor or Divi? =
 
@@ -80,7 +90,7 @@ Online checkers list technical rule codes. Plainly Accessible explains each prob
 
 = Will it slow down my site? =
 
-No. Plainly Accessible adds nothing to the pages your visitors see. Checks only run when you start one from your dashboard.
+No. Checks only run when you start one from your dashboard or click Publish. Unless you turn on a safe fix, nothing is added to the pages your visitors see; each safe fix adds only a few lines.
 
 = Does it help with the ADA, Section 508 or the European Accessibility Act? =
 
@@ -89,6 +99,10 @@ These rules point to WCAG, mostly WCAG 2.1 level AA. Plainly Accessible checks f
 = Does it check WooCommerce shop and product pages? =
 
 Yes. Pick any published shop, product, cart or checkout page and check it like any other page.
+
+= Can it check a page before I publish it? =
+
+Yes. In the block editor, clicking Publish checks the draft and lists problems in the page content. You can also run the check any time from the Accessibility panel in the editor sidebar, or turn it off in Accessibility > Settings.
 
 = Does it send my content anywhere? =
 
@@ -106,6 +120,11 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 4. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.4.0 =
+* New: contrast fixer. Text that is hard to read gets suggested colours that pass.
+* New: check before publishing. The block editor checks the draft when you click Publish, and from its Accessibility panel any time.
+* New: Settings screen with five optional safe fixes (skip link, keyboard outline, search and comment field names, pinch-to-zoom, page language). All off by default.
 
 = 1.3.2 =
 * The optional review note now appears at a better moment: right after a page passes, or has fewer problems than last time. It also has a "Maybe later" choice.

@@ -1,6 +1,17 @@
 Plainly Accessible changelog
 ============================
 
+= 1.4.0 =
+* New: contrast fixer suggests passing colours.
+* New: check before publishing in the block editor.
+* New: Settings screen with five optional safe fixes, all off by default.
+
+= 1.3.2 =
+* The optional review note appears right after a page passes or improves, with a "Maybe later" choice.
+
+= 1.3.1 =
+* Clearer plugin description and new FAQ answers.
+
 = 1.3.0 =
 * Behind-the-scenes improvements so Plainly Accessible Pro can offer ignoring problems with notes, a choice of WCAG level and turning individual checks off.
 
