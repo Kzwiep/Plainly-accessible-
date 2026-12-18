@@ -383,6 +383,194 @@
 		return wrap;
 	}
 
+	/*
+	 * Contrast fixer: for text that is hard to read, suggest the nearest
+	 * text colour (and background colour) that passes, keeping the same hue
+	 * so the design still looks like itself.
+	 */
+	var MAX_COLOUR_PAIRS = 4;
+	var CONTRAST_MARGIN = 0.1;
+
+	function parseHex( hex ) {
+		var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec( String( hex || '' ).trim() );
+		if ( ! m ) {
+			return null;
+		}
+		var h = m[ 1 ].length === 3 ? m[ 1 ].replace( /./g, '$&$&' ) : m[ 1 ];
+		return [ 0, 2, 4 ].map( function ( i ) {
+			return parseInt( h.slice( i, i + 2 ), 16 );
+		} );
+	}
+
+	function toHex( rgb ) {
+		return '#' + rgb.map( function ( v ) {
+			var s = Math.round( Math.max( 0, Math.min( 255, v ) ) ).toString( 16 );
+			return s.length === 1 ? '0' + s : s;
+		} ).join( '' );
+	}
+
+	function luminance( rgb ) {
+		var c = rgb.map( function ( v ) {
+			v /= 255;
+			return v <= 0.03928 ? v / 12.92 : Math.pow( ( v + 0.055 ) / 1.055, 2.4 );
+		} );
+		return 0.2126 * c[ 0 ] + 0.7152 * c[ 1 ] + 0.0722 * c[ 2 ];
+	}
+
+	function ratio( a, b ) {
+		var la = luminance( a );
+		var lb = luminance( b );
+		return ( Math.max( la, lb ) + 0.05 ) / ( Math.min( la, lb ) + 0.05 );
+	}
+
+	function toHsl( rgb ) {
+		var r = rgb[ 0 ] / 255, g = rgb[ 1 ] / 255, b = rgb[ 2 ] / 255;
+		var max = Math.max( r, g, b ), min = Math.min( r, g, b );
+		var l = ( max + min ) / 2, h = 0, s = 0, d = max - min;
+		if ( d ) {
+			s = l > 0.5 ? d / ( 2 - max - min ) : d / ( max + min );
+			h = max === r ? ( g - b ) / d + ( g < b ? 6 : 0 ) : max === g ? ( b - r ) / d + 2 : ( r - g ) / d + 4;
+			h /= 6;
+		}
+		return [ h, s, l ];
+	}
+
+	function fromHsl( hsl ) {
+		var h = hsl[ 0 ], s = hsl[ 1 ], l = hsl[ 2 ];
+		if ( ! s ) {
+			return [ l * 255, l * 255, l * 255 ];
+		}
+		function hue( p, q, t ) {
+			t = t < 0 ? t + 1 : t > 1 ? t - 1 : t;
+			if ( t < 1 / 6 ) {
+				return p + ( q - p ) * 6 * t;
+			}
+			if ( t < 1 / 2 ) {
+				return q;
+			}
+			return t < 2 / 3 ? p + ( q - p ) * ( 2 / 3 - t ) * 6 : p;
+		}
+		var q = l < 0.5 ? l * ( 1 + s ) : l + s - l * s;
+		var p = 2 * l - q;
+		return [ hue( p, q, h + 1 / 3 ) * 255, hue( p, q, h ) * 255, hue( p, q, h - 1 / 3 ) * 255 ];
+	}
+
+	/*
+	 * Move one colour's lightness (darker or lighter, whichever needs the
+	 * smaller change) until it reaches the target ratio against the other.
+	 * Returns null when no lightness of that hue can get there.
+	 */
+	function nearestPassing( change, fixed, target ) {
+		var hsl = toHsl( change );
+		var best = null;
+		[ 0, 1 ].forEach( function ( end ) {
+			var bound = fromHsl( [ hsl[ 0 ], hsl[ 1 ], end ] );
+			if ( ratio( bound, fixed ) < target ) {
+				return;
+			}
+			var lo = hsl[ 2 ], hi = end;
+			for ( var i = 0; i < 24; i++ ) {
+				var mid = ( lo + hi ) / 2;
+				if ( ratio( fromHsl( [ hsl[ 0 ], hsl[ 1 ], mid ] ), fixed ) >= target ) {
+					hi = mid;
+				} else {
+					lo = mid;
+				}
+			}
+			var colour = fromHsl( [ hsl[ 0 ], hsl[ 1 ], hi ] ).map( Math.round );
+			// Rounding can land a hair short; nudge until it passes.
+			for ( var step = 0; step < 20 && ratio( colour, fixed ) < target; step++ ) {
+				colour = colour.map( function ( v ) {
+					return end ? Math.min( 255, v + 1 ) : Math.max( 0, v - 1 );
+				} );
+			}
+			var distance = Math.abs( hi - hsl[ 2 ] );
+			if ( ! best || distance < best.distance ) {
+				best = { rgb: colour, distance: distance };
+			}
+		} );
+		return best ? best.rgb : null;
+	}
+
+	function contrastPairs( rule ) {
+		var seen = {};
+		var pairs = [];
+		rule.nodes.forEach( function ( node ) {
+			var check = ( node.any || [] ).filter( function ( c ) {
+				return c.id === 'color-contrast' && c.data;
+			} )[ 0 ];
+			if ( ! check ) {
+				return;
+			}
+			var data = check.data;
+			var fg = parseHex( data.fgColor );
+			var bg = parseHex( data.bgColor );
+			var key = String( data.fgColor ) + '|' + String( data.bgColor );
+			if ( seen[ key ] ) {
+				seen[ key ].count++;
+				return;
+			}
+			var needed = parseFloat( data.expectedContrastRatio ) || 4.5;
+			var pair = { fg: fg, bg: bg, needed: needed, count: 1, current: Number( data.contrastRatio ) || ( fg && bg ? ratio( fg, bg ) : 0 ) };
+			if ( fg && bg ) {
+				pair.newFg = nearestPassing( fg, bg, needed + CONTRAST_MARGIN );
+				pair.newBg = nearestPassing( bg, fg, needed + CONTRAST_MARGIN );
+			}
+			seen[ key ] = pair;
+			pairs.push( pair );
+		} );
+		return pairs;
+	}
+
+	function swatch( fg, bg, label ) {
+		var box = el( 'span', { 'class': 'plainly-a11y-swatch', 'aria-hidden': 'true' }, 'Aa' );
+		box.style.color = toHex( fg );
+		box.style.backgroundColor = toHex( bg );
+		var wrap = el( 'span', { 'class': 'plainly-a11y-swatch-wrap' } );
+		wrap.appendChild( box );
+		wrap.appendChild( el( 'span', null, label ) );
+		return wrap;
+	}
+
+	function renderContrastFixer( rule ) {
+		var pairs = contrastPairs( rule );
+		if ( ! pairs.length ) {
+			return null;
+		}
+		var box = el( 'div', { 'class': 'plainly-a11y-contrast' } );
+		box.appendChild( el( 'h4', null, strings.contrastTitle ) );
+		var items = el( 'ul' );
+		pairs.slice( 0, MAX_COLOUR_PAIRS ).forEach( function ( pair ) {
+			var li = el( 'li' );
+			if ( ! pair.fg || ! pair.bg ) {
+				li.appendChild( el( 'p', null, strings.contrastNoBg ) );
+				items.appendChild( li );
+				return;
+			}
+			li.appendChild( swatch( pair.fg, pair.bg, format( strings.contrastNow, toHex( pair.fg ), toHex( pair.bg ), pair.current.toFixed( 2 ), pair.needed ) +
+				( pair.count > 1 ? ' ' + format( strings.contrastPlaces, pair.count ) : '' ) ) );
+			var options = el( 'ul', { 'class': 'plainly-a11y-contrast-options' } );
+			if ( pair.newFg ) {
+				var o1 = el( 'li' );
+				o1.appendChild( swatch( pair.newFg, pair.bg, format( strings.contrastText, toHex( pair.newFg ), ratio( pair.newFg, pair.bg ).toFixed( 2 ) ) ) );
+				options.appendChild( o1 );
+			}
+			if ( pair.newBg ) {
+				var o2 = el( 'li' );
+				o2.appendChild( swatch( pair.fg, pair.newBg, format( strings.contrastBg, toHex( pair.newBg ), ratio( pair.fg, pair.newBg ).toFixed( 2 ) ) ) );
+				options.appendChild( o2 );
+			}
+			if ( ! pair.newFg && ! pair.newBg ) {
+				options.appendChild( el( 'li', null, strings.contrastNone ) );
+			}
+			li.appendChild( options );
+			items.appendChild( li );
+		} );
+		box.appendChild( items );
+		box.appendChild( el( 'p', { 'class': 'description' }, strings.contrastHow ) );
+		return box;
+	}
+
 	function byImpact( a, b ) {
 		return IMPACT_ORDER.indexOf( a.impact ) - IMPACT_ORDER.indexOf( b.impact );
 	}
@@ -424,6 +612,13 @@
 			grid.appendChild( how );
 		}
 		article.appendChild( grid );
+
+		if ( rule.id === 'color-contrast' ) {
+			var fixer = renderContrastFixer( rule );
+			if ( fixer ) {
+				article.appendChild( fixer );
+			}
+		}
 
 		var actions = el( 'div', { 'class': 'plainly-a11y-actions' } );
 		if ( editUrl && hasContentOwner( rule ) ) {

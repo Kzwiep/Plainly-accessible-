@@ -188,6 +188,18 @@ class Plainly_A11y_Admin {
 				'ownerPluginV' => __( 'the %1$s plugin (version %2$s)', 'plainly-accessible' ),
 				/* translators: 1: theme name, 2: version */
 				'ownerThemeV'  => __( 'the %1$s theme (version %2$s)', 'plainly-accessible' ),
+				'contrastTitle'  => __( 'Colours that would pass', 'plainly-accessible' ),
+				/* translators: 1: text colour, 2: background colour, 3: current contrast ratio, 4: needed ratio */
+				'contrastNow'    => __( 'Now: text %1$s on %2$s, contrast %3$s to 1 (needs %4$s to 1).', 'plainly-accessible' ),
+				/* translators: %s: number of places with these colours */
+				'contrastPlaces' => __( 'Used in %s places.', 'plainly-accessible' ),
+				/* translators: 1: suggested text colour, 2: contrast ratio */
+				'contrastText'   => __( 'Change the text colour to %1$s (contrast %2$s to 1)', 'plainly-accessible' ),
+				/* translators: 1: suggested background colour, 2: contrast ratio */
+				'contrastBg'     => __( 'Or change the background to %1$s (contrast %2$s to 1)', 'plainly-accessible' ),
+				'contrastNone'   => __( 'No shade of these colours passes. Pick a much darker or lighter colour.', 'plainly-accessible' ),
+				'contrastNoBg'   => __( 'This text sits on an image or gradient, so the colours could not be measured. Check it by eye, or add a solid background behind the text.', 'plainly-accessible' ),
+				'contrastHow'    => __( 'Each suggestion keeps the same colour family, just darker or lighter. Change it where the colour is set: the block\'s Color settings, Appearance > Editor > Styles, or your theme\'s colour options.', 'plainly-accessible' ),
 				'impact'       => array(
 					'critical' => __( 'Critical', 'plainly-accessible' ),
 					'serious'  => __( 'Serious', 'plainly-accessible' ),
