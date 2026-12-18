@@ -495,3 +495,18 @@
 .plainly-a11y-contrast .description {
 	margin: 4px 0 0;
 }
+
+/* Settings */
+.plainly-a11y-narrow {
+	max-width: 760px;
+}
+.plainly-a11y-fieldset {
+	margin: 8px 0 24px;
+}
+.plainly-a11y-fixes p {
+	margin: 0 0 14px;
+}
+.plainly-a11y-fixes .description {
+	display: inline-block;
+	margin-left: 24px;
+}
