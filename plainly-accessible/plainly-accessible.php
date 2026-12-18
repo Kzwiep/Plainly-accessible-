@@ -38,8 +38,10 @@ require_once PLAINLY_A11Y_DIR . 'includes/class-plainly-a11y-admin.php';
 require_once PLAINLY_A11Y_DIR . 'includes/class-plainly-a11y-review.php';
 require_once PLAINLY_A11Y_DIR . 'includes/class-plainly-a11y-settings.php';
 require_once PLAINLY_A11Y_DIR . 'includes/class-plainly-a11y-fixes.php';
+require_once PLAINLY_A11Y_DIR . 'includes/class-plainly-a11y-prepublish.php';
 
 add_action( 'plugins_loaded', array( 'Plainly_A11y_Admin', 'init' ) );
 add_action( 'plugins_loaded', array( 'Plainly_A11y_Review', 'init' ) );
 add_action( 'plugins_loaded', array( 'Plainly_A11y_Settings', 'init' ) );
 add_action( 'init', array( 'Plainly_A11y_Fixes', 'init' ) );
+add_action( 'plugins_loaded', array( 'Plainly_A11y_Prepublish', 'init' ) );

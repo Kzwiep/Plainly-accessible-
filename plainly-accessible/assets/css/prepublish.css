@@ -1,0 +1,35 @@
+/* Plainly Accessible pre-publish check */
+.plainly-a11y-pp-list {
+	margin: 8px 0;
+	padding: 0;
+	list-style: none;
+}
+.plainly-a11y-pp-list li {
+	margin: 0 0 10px;
+	padding-left: 10px;
+	border-left: 4px solid #8c8f94;
+}
+.plainly-a11y-pp-list .plainly-a11y-pp-critical { border-left-color: #b32d2e; }
+.plainly-a11y-pp-list .plainly-a11y-pp-serious { border-left-color: #8a4d00; }
+.plainly-a11y-pp-list .plainly-a11y-pp-moderate { border-left-color: #2271b1; }
+.plainly-a11y-pp-fix {
+	display: block;
+	margin-top: 4px;
+	color: #3c434a;
+	font-size: 12px;
+}
+.plainly-a11y-pp-locked {
+	color: #b32d2e;
+	font-weight: 600;
+}
+.plainly-a11y-pp-clear {
+	color: #00691f;
+}
+.plainly-a11y-pp-note {
+	font-style: italic;
+}
+.plainly-a11y-pp-busy {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
