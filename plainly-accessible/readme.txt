@@ -4,7 +4,7 @@ Tags: accessibility, accessibility checker, ada, wcag, alt text
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,9 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 4. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.4.1 =
+* The check before publishing now catches images with no description that are not marked decorative, with a button to jump to each one. WordPress saves these in a way no page check can see, but the editor knows.
 
 = 1.4.0 =
 * New: contrast fixer. Text that is hard to read gets suggested colours that pass.

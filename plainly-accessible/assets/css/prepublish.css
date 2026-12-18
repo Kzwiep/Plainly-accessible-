@@ -33,3 +33,9 @@
 	align-items: center;
 	gap: 6px;
 }
+.plainly-a11y-pp-select {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 4px;
+}

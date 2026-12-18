@@ -157,6 +157,55 @@
 		} );
 	}
 
+	/*
+	 * Images with no description that are not marked decorative. WordPress
+	 * prints these as alt="" (the code for "decorative"), so no automatic
+	 * page check can catch them; the editor knows the difference.
+	 */
+	function missingDescriptions() {
+		var found = [];
+		function walk( blocks ) {
+			( blocks || [] ).forEach( function ( block ) {
+				var a = block.attributes || {};
+				if ( block.name === 'core/image' && a.url && ! String( a.alt || '' ).trim() && ! a.isDecorative ) {
+					found.push( block.clientId );
+				}
+				if ( block.name === 'core/media-text' && a.mediaType === 'image' && a.mediaUrl && ! String( a.mediaAlt || '' ).trim() ) {
+					found.push( block.clientId );
+				}
+				walk( block.innerBlocks );
+			} );
+		}
+		walk( wp.data.select( 'core/block-editor' ).getBlocks() );
+		return found;
+	}
+
+	function addEditorProblems( result ) {
+		var ids = missingDescriptions();
+		if ( ! ids.length ) {
+			return result;
+		}
+		var already = result.problems.some( function ( p ) {
+			return p.id === 'image-alt';
+		} );
+		var problem = {
+			id: 'plainly-editor-image-alt',
+			impact: 'critical',
+			title: config.rules[ 'image-alt' ] ? config.rules[ 'image-alt' ].title : s.imageAlt,
+			fix: s.imageAltFix,
+			places: ids.length,
+			blocks: ids
+		};
+		if ( already ) {
+			// The page check found some too; keep one entry, with the editor's buttons.
+			result.problems = result.problems.filter( function ( p ) {
+				return p.id !== 'image-alt';
+			} );
+		}
+		result.problems.unshift( problem );
+		return result;
+	}
+
 	// Save a preview of the current edits (like the Preview button), then check it.
 	function checkDraft() {
 		var editor = wp.data.dispatch( 'core/editor' );
@@ -167,7 +216,7 @@
 				throw new Error( s.noPreview );
 			}
 			return checkUrl( link );
-		} );
+		} ).then( addEditorProblems );
 	}
 
 	/*
@@ -224,7 +273,12 @@
 					el( 'strong', null, ( s.impact[ p.impact ] || p.impact ) + ': ' ),
 					p.title,
 					p.places > 1 ? ' ' + format( s.places, p.places ) : '',
-					p.fix ? el( 'span', { className: 'plainly-a11y-pp-fix' }, p.fix ) : null
+					p.fix ? el( 'span', { className: 'plainly-a11y-pp-fix' }, p.fix ) : null,
+					p.blocks ? el( 'span', { className: 'plainly-a11y-pp-select' }, p.blocks.map( function ( id, i ) {
+						return el( components.Button, { key: id, variant: 'link', onClick: function () {
+							wp.data.dispatch( 'core/block-editor' ).selectBlock( id );
+						} }, format( s.selectImage, i + 1 ) );
+					} ) ) : null
 				);
 			} ) )
 		);

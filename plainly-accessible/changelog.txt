@@ -1,6 +1,9 @@
 Plainly Accessible changelog
 ============================
 
+= 1.4.1 =
+* Check before publishing catches images with no description that are not marked decorative.
+
 = 1.4.0 =
 * New: contrast fixer suggests passing colours.
 * New: check before publishing in the block editor.

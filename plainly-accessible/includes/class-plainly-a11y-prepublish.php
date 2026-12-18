@@ -96,6 +96,10 @@ class Plainly_A11y_Prepublish {
 					'wholePage'  => __( 'The content area could not be found on this page, so problems from the whole page are shown.', 'plainly-accessible' ),
 					'locked'     => __( 'Fix the critical and serious problems before publishing. Your site requires this.', 'plainly-accessible' ),
 					'override'   => __( 'Publish anyway (administrators only)', 'plainly-accessible' ),
+					'imageAlt'    => __( 'Image has no text description', 'plainly-accessible' ),
+					'imageAltFix' => __( 'Select the image, then fill in "Alternative text" in the block settings with what it means on this page. If it is only decoration, tick "Mark as decorative" instead.', 'plainly-accessible' ),
+					/* translators: %s: image number */
+					'selectImage' => __( 'Select image %s', 'plainly-accessible' ),
 					'noPreview'  => __( 'Save the draft first, then check again.', 'plainly-accessible' ),
 					'loadFailed' => __( 'The draft preview could not be checked. Save the draft and try again.', 'plainly-accessible' ),
 					'timedOut'   => __( 'The check took too long and was stopped. Try again.', 'plainly-accessible' ),
