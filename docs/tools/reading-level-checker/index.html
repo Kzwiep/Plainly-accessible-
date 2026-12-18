@@ -1,0 +1,84 @@
+---
+layout: default
+title: "Free reading level checker: what grade is your writing?"
+description: "Paste your text to see its reading grade level, long sentences, passive voice and wordy phrases, with a plainer word for each. Free, and nothing leaves your browser."
+permalink: /tools/reading-level-checker/
+nav: tools
+no_cta: true
+---
+
+<h1>Free reading level checker</h1>
+
+<p><a href="{{ site.baseurl }}/tools/">All free tools</a></p>
+
+<p>Paste in a web page, an email or a blog post. You'll see the school grade someone needs to read it easily, plus the exact sentences and words to make plainer.</p>
+
+<div class="tool" role="group" aria-labelledby="rl-title">
+  <h2 id="rl-title" class="sr">Reading level checker</h2>
+
+  <label for="rl-text" class="tool-label">Your text</label>
+  <textarea id="rl-text" rows="10" aria-describedby="rl-hint"></textarea>
+  <p class="hint" id="rl-hint">Leave a blank line between paragraphs. At least 100 words gives the most reliable score.</p>
+
+  <div class="tool-actions">
+    <div class="select-field">
+      <label for="rl-target">Target</label>
+      <select id="rl-target">
+        <option value="6">6th grade (very plain)</option>
+        <option value="8" selected>8th grade (recommended)</option>
+        <option value="10">10th grade</option>
+        <option value="12">12th grade</option>
+      </select>
+    </div>
+    <button type="button" class="btn" id="rl-check">Check reading level</button>
+    <button type="button" class="btn-plain" id="rl-sample">Try an example</button>
+    <button type="button" class="btn-plain" id="rl-clear">Clear</button>
+  </div>
+
+  <div id="rl-results" class="rl-results" hidden></div>
+  <p class="sr" id="rl-status" role="status" aria-live="polite"></p>
+  <p class="tool-privacy"><span aria-hidden="true">🔒</span> Everything runs in your browser. Your text is never sent or saved anywhere.</p>
+</div>
+
+<h2>What does "reading level" mean?</h2>
+
+<p>It's the US school grade that someone needs to have finished to read your text comfortably. "8th grade" means a typical 13 or 14 year old could follow it.</p>
+
+<p>That's not about talking down to people. Busy, tired, distracted adults read the same way: they skim, and they leave when it gets hard. Plain writing helps everyone, including people with dyslexia or a learning disability, and people reading in their second language.</p>
+
+<h2>What level should you aim for?</h2>
+
+<ul>
+  <li><strong>8th grade or lower</strong> for most websites, emails and product pages. This is the target most plain-language guides recommend.</li>
+  <li><strong>6th grade</strong> for health information, forms and anything people need to act on quickly.</li>
+  <li><strong>10th to 12th grade</strong> is fine for specialist or technical readers, but even experts read faster when you keep things simple.</li>
+</ul>
+
+<p>The accessibility guidelines (<a href="{{ site.baseurl }}/guides/what-is-wcag/">WCAG</a>) also cover this. Success criterion 3.1.5, "Reading Level", asks for a simpler version when text needs more than a lower secondary school level. That's roughly US grades 7 to 9.</p>
+
+<h2>How the score works</h2>
+
+<p>The main score uses the <strong>Flesch-Kincaid grade level</strong>. It looks at two things: how many words are in your sentences, and how many syllables are in your words. Long sentences and long words push the grade up.</p>
+
+<p>Formulas can't tell whether your writing makes sense, so treat the number as a guide, not a grade on your work. The list of things to improve is usually more useful than the score itself.</p>
+
+<h2>Quick ways to bring the level down</h2>
+
+<ul>
+  <li><strong>Split long sentences.</strong> Aim for 15 to 20 words on average. One idea per sentence.</li>
+  <li><strong>Swap long words for short ones.</strong> "Use" instead of "utilize", "help" instead of "facilitate", "buy" instead of "purchase".</li>
+  <li><strong>Say who does what.</strong> "We'll review your form" is clearer than "Your form will be reviewed".</li>
+  <li><strong>Talk to your reader.</strong> Use "you" and "we". It naturally makes sentences shorter and friendlier.</li>
+  <li><strong>Use headings and lists</strong> so people can find their part without reading everything.</li>
+</ul>
+
+<aside class="article-cta" aria-label="Plainly Readable">
+  <img src="{{ site.baseurl }}/assets/img/readable-icon.png" alt="" width="52" height="52">
+  <div>
+    <p><strong>Write plainer posts, right inside WordPress.</strong> Plainly Readable shows this same reading level in the block editor as you type, and points out the sentences to fix.</p>
+    <a href="{{ site.baseurl }}/readable/">Learn about Plainly Readable</a>
+  </div>
+</aside>
+
+<script src="{{ site.baseurl }}/assets/js/readable-analyzer.js" defer></script>
+<script src="{{ site.baseurl }}/assets/js/reading-level.js" defer></script>

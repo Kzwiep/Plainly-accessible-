@@ -1,0 +1,106 @@
+---
+layout: default
+title: "Free color contrast checker (WCAG 2.2 AA and AAA)"
+description: "Check if your text and background colors are easy to read. Get the contrast ratio, a plain-English pass or fail for WCAG AA and AAA, and the closest color that passes."
+permalink: /tools/contrast-checker/
+nav: tools
+---
+
+<h1>Free color contrast checker</h1>
+
+<p><a href="{{ site.baseurl }}/tools/">All free tools</a></p>
+
+<p>Pick a text color and a background color to see if people can read them easily. If they don't pass, you'll get the closest color that does.</p>
+
+<div class="tool" role="group" aria-labelledby="tool-title">
+  <h2 id="tool-title" class="sr">Contrast checker</h2>
+
+  <div class="tool-inputs">
+    <div class="color-field">
+      <label for="fg-text">Text color</label>
+      <div class="color-row">
+        <input type="color" id="fg-pick" value="#767676" aria-label="Pick text color">
+        <input type="text" id="fg-text" value="#767676" spellcheck="false" autocomplete="off" aria-describedby="color-hint fg-error">
+      </div>
+      <p class="field-error" id="fg-error" hidden>Use a hex code like #1d2327, or rgb(29, 35, 39).</p>
+    </div>
+
+    <button type="button" class="btn-plain swap" id="swap"><span aria-hidden="true">⇄</span> Swap</button>
+
+    <div class="color-field">
+      <label for="bg-text">Background color</label>
+      <div class="color-row">
+        <input type="color" id="bg-pick" value="#ffffff" aria-label="Pick background color">
+        <input type="text" id="bg-text" value="#ffffff" spellcheck="false" autocomplete="off" aria-describedby="color-hint bg-error">
+      </div>
+      <p class="field-error" id="bg-error" hidden>Use a hex code like #ffffff, or rgb(255, 255, 255).</p>
+    </div>
+  </div>
+  <p class="hint" id="color-hint">Type a hex code (like #135e96) or rgb(19, 94, 150), or use the color picker.</p>
+
+  <div class="preview" id="preview">
+    <p class="preview-normal">This is normal-size text. Can you read it comfortably?</p>
+    <p class="preview-large">This is large text</p>
+  </div>
+
+  <div class="tool-result">
+    <p class="ratio-label">Contrast ratio</p>
+    <p class="ratio" id="ratio" tabindex="-1">4.54:1</p>
+    <p class="verdict" id="verdict"></p>
+  </div>
+
+  <table class="results">
+    <caption class="sr">WCAG results</caption>
+    <thead>
+      <tr><th scope="col">What it's used for</th><th scope="col">Level AA</th><th scope="col">Level AAA</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Normal text</th><td id="normal-aa"></td><td id="normal-aaa"></td></tr>
+      <tr><th scope="row">Large text <span class="th-note">24px, or 19px bold</span></th><td id="large-aa"></td><td id="large-aaa"></td></tr>
+      <tr><th scope="row">Icons, borders and buttons</th><td id="ui"></td><td class="na">No AAA rule</td></tr>
+    </tbody>
+  </table>
+
+  <div class="fix" id="fix" hidden>
+    <h3>Closest colors that pass for normal text</h3>
+    <p class="fix-row" id="fix-fg"><span class="swatch" aria-hidden="true"></span> <span>Text: <strong class="fix-hex"></strong> (<span class="fix-ratio"></span>)</span> <button type="button" class="btn-plain">Use this text color</button></p>
+    <p class="fix-row" id="fix-bg"><span class="swatch" aria-hidden="true"></span> <span>Background: <strong class="fix-hex"></strong> (<span class="fix-ratio"></span>)</span> <button type="button" class="btn-plain">Use this background</button></p>
+  </div>
+
+  <p class="sr" id="status" role="status" aria-live="polite"></p>
+  <p class="tool-privacy"><span aria-hidden="true">🔒</span> Everything runs in your browser. No colors are sent anywhere.</p>
+</div>
+
+<h2>What is a contrast ratio?</h2>
+
+<p>It's a number that compares how light your text is with how light its background is. It runs from <strong>1:1</strong> (white on white, invisible) to <strong>21:1</strong> (black on white, as clear as it gets).</p>
+
+<p>The higher the number, the easier your words are to read. That matters for people with low vision or color blindness, older readers, and anyone reading a phone outside in bright sunshine.</p>
+
+<h2>The rules, in plain English</h2>
+
+<p>These numbers come from <a href="{{ site.baseurl }}/guides/what-is-wcag/">WCAG</a>, the accessibility guidelines that most laws point to.</p>
+
+<ul>
+  <li><strong>Normal text needs at least 4.5:1</strong> for level AA. This is the one that matters most.</li>
+  <li><strong>Large text needs at least 3:1.</strong> "Large" means about 24px and up, or about 19px and up if it's bold.</li>
+  <li><strong>Icons, input borders and buttons need at least 3:1</strong> against what's around them, so people can tell they're there.</li>
+  <li><strong>Level AAA is stricter:</strong> 7:1 for normal text and 4.5:1 for large text. It's a nice goal, but most sites aim for AA.</li>
+</ul>
+
+<p>Logos and text that's purely decorative don't need to pass.</p>
+
+<h2>Tips for fixing low contrast</h2>
+
+<ul>
+  <li><strong>Make light gray text darker.</strong> Pale gray on white is the most common problem on the web. #767676 is the lightest gray that passes on white.</li>
+  <li><strong>Keep your brand color, just adjust it.</strong> The suggestions above keep the same hue and only make it lighter or darker.</li>
+  <li><strong>Check text on images</strong> by testing it against the lightest part of the picture behind it.</li>
+  <li><strong>Don't forget hover and placeholder text.</strong> Placeholder text in form boxes often fails.</li>
+</ul>
+
+<h2>Check a whole WordPress site</h2>
+
+<p>This tool checks one pair of colors at a time. If you run WordPress, <a href="{{ site.baseurl }}/accessible/">Plainly Accessible</a> finds low-contrast text on your actual pages, shows which plugin or theme it came from, and suggests a color that passes. It's free.</p>
+
+<script src="{{ site.baseurl }}/assets/js/contrast.js" defer></script>
