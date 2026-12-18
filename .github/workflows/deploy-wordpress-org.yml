@@ -5,6 +5,8 @@
 #      "Stable tag" in plainly-accessible/readme.txt (both must match).
 #   2. On GitHub: Releases > Draft a new release > create a tag with that exact
 #      version number (for example 1.2.1, no "v") > Publish release.
+#   Tags that start with a number deploy Plainly Accessible. Plainly Readable
+#   has its own workflow (deploy-readable.yml) for tags like readable-1.0.0.
 #   This workflow then copies the plugin into the WordPress.org SVN trunk,
 #   creates tags/<version>, and syncs the listing images from .wordpress-org/.
 #
@@ -17,7 +19,7 @@ name: Deploy to WordPress.org
 on:
   push:
     tags:
-      - "*"
+      - "[0-9]*"
 
 jobs:
   deploy:

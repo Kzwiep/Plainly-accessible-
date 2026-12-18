@@ -1,0 +1,79 @@
+/* Plainly Readable – editor sidebar */
+
+.pr-panel { font-size: 13px; }
+
+.pr-empty,
+.pr-none { color: #50575e; padding: 0 16px; }
+.pr-empty { padding: 16px; }
+
+.pr-score {
+	margin: 16px;
+	padding: 16px;
+	border-radius: 8px;
+	border-left: 6px solid #00a32a;
+	background: #f0f6f0;
+}
+.pr-score--ok { border-color: #dba617; background: #fcf9e8; }
+.pr-score--hard { border-color: #d63638; background: #fcf0f1; }
+
+.pr-score__main { display: flex; flex-direction: column; gap: 2px; }
+.pr-score__label { text-transform: uppercase; font-size: 11px; letter-spacing: .04em; color: #50575e; }
+.pr-score__grade { font-size: 26px; font-weight: 700; line-height: 1.2; color: #1e1e1e; }
+.pr-score__word { font-weight: 600; color: #1e1e1e; }
+.pr-score__msg { margin: 8px 0 4px; }
+.pr-score__target { margin: 0 0 12px; font-size: 12px; color: #50575e; }
+
+.pr-stats {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 4px 12px;
+	margin: 0;
+}
+.pr-stats dt { color: #50575e; }
+.pr-stats dd { margin: 0; font-weight: 600; text-align: right; }
+
+.pr-count {
+	display: inline-block;
+	min-width: 20px;
+	margin-left: 8px;
+	padding: 0 6px;
+	border-radius: 10px;
+	font-size: 11px;
+	line-height: 18px;
+	text-align: center;
+	color: #fff;
+	background: #00a32a;
+}
+.pr-count--warn { background: #b26200; }
+
+.pr-help { color: #50575e; margin-top: 0; }
+
+.pr-issues { margin: 0; padding: 0; list-style: none; }
+.pr-issues li { margin: 0 0 6px; }
+
+.components-button.pr-issue {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	width: 100%;
+	height: auto;
+	padding: 8px;
+	text-align: left;
+	white-space: normal;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #fff;
+	color: #1e1e1e;
+}
+.components-button.pr-issue:hover { border-color: #3858e9; }
+.pr-issue__text { line-height: 1.4; }
+.pr-issue__meta { font-size: 12px; color: #50575e; }
+
+.pr-footer { padding: 0 16px 16px; }
+
+.pr-issue-row { display: flex; align-items: flex-start; gap: 4px; }
+.pr-issue-row .pr-issue { flex: 1; }
+.pr-ignore { flex: none; margin-top: 8px; font-size: 12px; }
+.pr-formulas { margin: 10px 0 0; }
+.pr-formulas summary { cursor: pointer; color: var(--wp-admin-theme-color, #3858e9); font-size: 13px; }

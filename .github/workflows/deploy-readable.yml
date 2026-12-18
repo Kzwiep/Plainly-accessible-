@@ -1,0 +1,44 @@
+# Publishes Plainly Readable to WordPress.org.
+#
+# How to release a version:
+#   1. Update "Version" in plainly-readable/plainly-readable.php and
+#      "Stable tag" in plainly-readable/readme.txt (both must match).
+#   2. On GitHub: Releases > Draft a new release > create a tag named
+#      readable-<version> (for example readable-1.0.0) > Publish release.
+#   This workflow copies the plugin into the WordPress.org SVN trunk, creates
+#   tags/<version>, and syncs the listing images from .wordpress-org-readable/.
+#
+# Uses the same SVN_USERNAME and SVN_PASSWORD secrets as Plainly Accessible.
+
+name: Deploy Plainly Readable to WordPress.org
+
+on:
+  push:
+    tags:
+      - "readable-*"
+
+jobs:
+  deploy:
+    name: Deploy Plainly Readable to WordPress.org
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Work out the version from the tag
+        run: echo "VERSION=${GITHUB_REF_NAME#readable-}" >> "$GITHUB_ENV"
+
+      - name: Check the version matches the plugin files
+        run: |
+          grep -q "Version:[[:space:]]*${VERSION}$" plainly-readable/plainly-readable.php || { echo "Version in plainly-readable.php does not match ${VERSION}"; exit 1; }
+          grep -q "^Stable tag:[[:space:]]*${VERSION}$" plainly-readable/readme.txt || { echo "Stable tag in readme.txt does not match ${VERSION}"; exit 1; }
+
+      - name: Deploy plugin to WordPress.org SVN
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: plainly-readable
+          VERSION: ${{ env.VERSION }}
+          BUILD_DIR: plainly-readable
+          ASSETS_DIR: .wordpress-org-readable
