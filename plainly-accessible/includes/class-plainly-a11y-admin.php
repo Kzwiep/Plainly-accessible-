@@ -274,7 +274,12 @@ class Plainly_A11y_Admin {
 			array(
 				'post_type'      => array_values( $post_types ),
 				'post_status'    => 'publish',
-				'posts_per_page' => 200,
+				/**
+				 * How many posts and pages to offer for checking.
+				 *
+				 * @param int $limit Number of items.
+				 */
+				'posts_per_page' => (int) apply_filters( 'plainly_a11y_scan_limit', 200 ),
 				'orderby'        => 'title',
 				'order'          => 'ASC',
 				'no_found_rows'  => true,
@@ -295,7 +300,13 @@ class Plainly_A11y_Admin {
 			);
 		}
 
-		return $targets;
+		/**
+		 * Pages offered for checking. Add-ons can add archives and other
+		 * addresses on this site.
+		 *
+		 * @param array<int, array{url: string, title: string, edit: string}> $targets Pages.
+		 */
+		return (array) apply_filters( 'plainly_a11y_scan_targets', $targets );
 	}
 
 	/**
