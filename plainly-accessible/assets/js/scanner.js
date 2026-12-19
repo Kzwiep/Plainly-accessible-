@@ -193,16 +193,46 @@
 		return null;
 	}
 
-	function ownerOf( doc, node ) {
+	function elementFor( doc, node ) {
 		var selector = node.target && node.target[ 0 ];
-		var element = null;
-		if ( typeof selector === 'string' ) {
-			try {
-				element = doc.querySelector( selector );
-			} catch ( error ) {
-				element = null;
+		if ( typeof selector !== 'string' ) {
+			return null;
+		}
+		try {
+			return doc.querySelector( selector );
+		} catch ( error ) {
+			return null;
+		}
+	}
+
+	/*
+	 * Which shared part of the page an element sits in: a menu, the site
+	 * header, the site footer or a sidebar. These usually repeat on every
+	 * page, so one fix there fixes the whole site. Headers and footers
+	 * inside a post (such as a post's own title area) do not count.
+	 */
+	var REGIONS = [
+		[ 'menu', 'nav, [role="navigation"]' ],
+		[ 'header', 'header, [role="banner"], .site-header, #masthead' ],
+		[ 'footer', 'footer, [role="contentinfo"], .site-footer, #colophon' ],
+		[ 'sidebar', 'aside, [role="complementary"], .widget-area, #secondary, .sidebar' ]
+	];
+	var INSIDE_CONTENT = 'main article, [role="main"] article, ' + CONTENT_AREAS;
+
+	function regionOf( element ) {
+		if ( ! element || element.closest( CONTENT_AREAS ) ) {
+			return '';
+		}
+		for ( var i = 0; i < REGIONS.length; i++ ) {
+			var part = element.closest( REGIONS[ i ][ 1 ] );
+			if ( part && ! part.closest( INSIDE_CONTENT ) ) {
+				return REGIONS[ i ][ 0 ];
 			}
 		}
+		return '';
+	}
+
+	function ownerOf( doc, node, element ) {
 		if ( ! element ) {
 			return { kind: 'theme' };
 		}
@@ -219,7 +249,9 @@
 	function classify( outcome, doc ) {
 		outcome.violations.forEach( function ( rule ) {
 			rule.nodes.forEach( function ( node ) {
-				node.owner = ownerOf( doc, node );
+				var element = elementFor( doc, node );
+				node.owner = ownerOf( doc, node, element );
+				node.region = regionOf( element );
 			} );
 		} );
 	}
@@ -255,7 +287,15 @@
 		var p = el( 'p' );
 		p.appendChild( el( 'strong', null, strings.whoCanFix + ':' ) );
 		p.appendChild( document.createTextNode( ' ' + ( mixed ? strings.ownerMixed : ownerText( first ) ) ) );
-		box.appendChild( p );
+		var text = el( 'div' );
+		text.appendChild( p );
+		var shared = rule.nodes.length > 0 && rule.nodes.every( function ( node ) {
+			return node.region;
+		} );
+		if ( shared && strings.sharedNote ) {
+			text.appendChild( el( 'p', { 'class': 'plainly-a11y-shared-note' }, strings.sharedNote ) );
+		}
+		box.appendChild( text );
 		return box;
 	}
 
@@ -647,6 +687,9 @@
 			item.appendChild( el( 'code', null, snippet ) );
 			if ( node.owner && rule.nodes.length > 1 ) {
 				item.appendChild( el( 'p', { 'class': 'plainly-a11y-node-owner' }, strings.whoCanFix + ': ' + ownerText( node.owner ) ) );
+			}
+			if ( node.region && strings.regions && strings.regions[ node.region ] ) {
+				item.appendChild( el( 'p', { 'class': 'plainly-a11y-node-owner' }, strings.foundIn + ': ' + strings.regions[ node.region ] ) );
 			}
 			if ( node.failureSummary ) {
 				var detail = el( 'p', { 'class': 'plainly-a11y-detail' } );

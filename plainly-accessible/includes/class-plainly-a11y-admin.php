@@ -70,7 +70,24 @@ class Plainly_A11y_Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( isset( $_GET[ self::SCAN_FLAG ] ) && current_user_can( self::CAPABILITY ) ) {
 			add_filter( 'show_admin_bar', '__return_false' );
+			add_filter( 'post_password_required', array( __CLASS__, 'open_password_pages' ), 10, 2 );
 		}
+	}
+
+	/**
+	 * Inside the scan frame, show password-protected pages to people who
+	 * can edit them, so the real page is checked instead of the password
+	 * form. Nothing changes for visitors.
+	 *
+	 * @param bool         $required Whether the password form would show.
+	 * @param WP_Post|null $post     The post.
+	 * @return bool
+	 */
+	public static function open_password_pages( $required, $post ) {
+		if ( $required && $post instanceof WP_Post && current_user_can( 'edit_post', $post->ID ) ) {
+			return false;
+		}
+		return $required;
 	}
 
 	/**
@@ -168,6 +185,14 @@ class Plainly_A11y_Admin {
 				'needsReview'  => __( 'Needs a person to check', 'plainly-accessible' ),
 				'whoCanFix'    => __( 'Who can fix this', 'plainly-accessible' ),
 				'ownerContent' => __( 'You can fix this in the page editor.', 'plainly-accessible' ),
+				'foundIn'      => __( 'Found in', 'plainly-accessible' ),
+				'regions'      => array(
+					'menu'    => __( 'a menu, which usually appears on every page', 'plainly-accessible' ),
+					'header'  => __( 'the site header, which usually appears on every page', 'plainly-accessible' ),
+					'footer'  => __( 'the site footer, which usually appears on every page', 'plainly-accessible' ),
+					'sidebar' => __( 'a sidebar or widget area, which often appears on many pages', 'plainly-accessible' ),
+				),
+				'sharedNote'   => __( 'This is in a part of your site that is shared by many pages. Fix it once and it is fixed everywhere.', 'plainly-accessible' ),
 				'ownerSite'    => __( 'You can usually fix this in the Site Editor (Appearance > Editor), where the header, footer and templates live.', 'plainly-accessible' ),
 				'ownerTheme'   => __( 'This comes from your theme. Ask the theme author or your developer to fix it.', 'plainly-accessible' ),
 				/* translators: %s: plugin name */
@@ -273,7 +298,13 @@ class Plainly_A11y_Admin {
 		$posts = get_posts(
 			array(
 				'post_type'      => array_values( $post_types ),
-				'post_status'    => 'publish',
+				/**
+				 * Which post statuses to offer for checking. Add-ons can add
+				 * private posts and pages.
+				 *
+				 * @param string[] $statuses Post statuses.
+				 */
+				'post_status'    => (array) apply_filters( 'plainly_a11y_scan_statuses', array( 'publish' ) ),
 				/**
 				 * How many posts and pages to offer for checking.
 				 *
@@ -293,10 +324,16 @@ class Plainly_A11y_Admin {
 				$title = sprintf( __( '(no title) #%d', 'plainly-accessible' ), $post->ID );
 			}
 			$type_object = get_post_type_object( $post->post_type );
-			$targets[]   = array(
+			$label       = $type_object ? $type_object->labels->singular_name : '';
+			if ( 'private' === $post->post_status ) {
+				$label = '' !== $label ? $label . ', ' . __( 'private', 'plainly-accessible' ) : __( 'private', 'plainly-accessible' );
+			} elseif ( '' !== $post->post_password ) {
+				$label = '' !== $label ? $label . ', ' . __( 'password protected', 'plainly-accessible' ) : __( 'password protected', 'plainly-accessible' );
+			}
+			$targets[] = array(
 				'url'   => get_permalink( $post ),
 				'edit'  => (string) get_edit_post_link( $post, 'raw' ),
-				'title' => $type_object ? $title . ' (' . $type_object->labels->singular_name . ')' : $title,
+				'title' => '' !== $label ? $title . ' (' . $label . ')' : $title,
 			);
 		}
 

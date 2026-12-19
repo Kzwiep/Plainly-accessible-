@@ -263,6 +263,11 @@
 	color: #1d2327;
 }
 
+.plainly-a11y-owner .plainly-a11y-shared-note {
+	margin-top: 4px;
+	color: #3c434a;
+}
+
 .plainly-a11y-owner-content {
 	background: #edfaef;
 	border-color: #b8e6bf;
