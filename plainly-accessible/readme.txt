@@ -4,7 +4,7 @@ Tags: accessibility, accessibility checker, ada, wcag, alt text
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,8 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * Problems are sorted by severity, from critical to minor, with a clear summary at the top.
 * Every problem explains who it affects and how to fix it, with a link to a step-by-step guide. There are guides for 51 problem types.
 * "Who can fix this" tells you whether a problem is in your page content, the Site Editor, your theme or another plugin, so you know where to go.
+* Problems in your menu, header, footer or sidebar are marked as shared, so you know one fix there fixes every page.
+* Password-protected pages are checked properly: you see the real page, not the password form.
 * When a theme or plugin causes a problem, you get a ready-to-send message for its author, with all the technical details filled in.
 * Contrast fixer: for text that is hard to read, it suggests the nearest text or background colour that passes, in the same colour family.
 * Check before publishing: when you click Publish in the block editor, the draft is checked and any problems in the content are listed with how to fix them.
@@ -41,7 +43,8 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 
 [Plainly Accessible Pro](https://plainlyplugins.com/pricing/) is an optional add-on for people who check sites regularly:
 
-* **Whole-site check** with a progress bar: every page in one go.
+* **Whole-site check** with a progress bar: every page in one go, including private and password-protected pages, custom post types and WooCommerce products.
+* **Shared parts of your site**: problems in your menu, header, footer or sidebar, listed once with where to fix them, so one fix clears every page.
 * **Scan history**, so you can see whether each page is getting better or worse.
 * **One-click image descriptions**: add missing alternative text to images across your site from one screen.
 * **Branded PDF reports** with your logo and colour, a note to your client and an optional hand-checks page.
@@ -49,7 +52,7 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * **Accessibility column** on your Posts and Pages lists, a 30-day progress chart and CSV export.
 * **Accessibility statement builder** that writes a plain-English statement from your latest checks.
 * **Weekly whole-site check** with an emailed summary.
-* **Choose WCAG 2.2 AA or 2.1 AA**, and turn individual checks on or off.
+* **Choose WCAG 2.2 AA, WCAG 2.1 AA or Section 508**, and turn individual checks on or off.
 * **Problems by cause**: every problem across the site, grouped by your content, the theme and each plugin, with one message per author.
 * **Require fixes before publishing**: keep the Publish button locked until critical and serious problems are fixed.
 * **Highlight problems on the live page**, numbered, from the admin bar.
@@ -120,6 +123,12 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 4. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.6.0 =
+* Password-protected pages are now checked as the page itself, instead of the password form. Only people who can edit the page see it this way, and only inside the check; visitors still need the password.
+* Problems in a menu, the site header, the site footer or a sidebar are labelled with where they are, and a note explains that one fix there fixes every page.
+* The page list shows which pages are private or password protected.
+* Behind-the-scenes improvements so Plainly Accessible Pro can include private pages and list problems in shared parts of the site.
 
 = 1.5.0 =
 * After a check, a short note under the results explains what Plainly Accessible Pro would add for that page, with a link to try Pro free for 14 days (no card needed). "Not now" hides it for 30 days, it appears only on this plugin's own screen, and it never appears when Pro is installed.
