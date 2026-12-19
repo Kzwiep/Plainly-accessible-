@@ -17,17 +17,18 @@ WP ADA Compliance Check is one of the longest-running accessibility checkers for
 ## The short version
 
 - **Choose Plainly Accessible** if you want plain-English explanations, want to know whether your content, your theme or a plugin caused each problem, want a free version with no page limit, or look after several sites.
-- **Choose WP ADA Compliance Check** if you want the deepest automated scan of theme files, menus, widgets and CSS, Section 508 checks, HTML validation, or automatic corrections.
+- **Choose WP ADA Compliance Check** if you want checks that read your theme files and CSS directly, HTML validation, or automatic corrections.
 
 ## Side by side
 
 | Feature | **Plainly Accessible** | **WP ADA Compliance Check** |
 |---|---|---|
 | **Free version** | Check any published page, one at a time, with no page limit, plus a check when you click Publish | Basic: full scans limited to 15 posts or pages, 52 checks |
-| **Whole-site check** | Pro: posts, pages, archives, product categories and the 404 page, up to 1,000 pages | Pro: 83 checks, including theme files, menus, widgets, custom fields, PDFs and CSS files |
-| **Standards** | WCAG 2.2 or 2.1, levels A and AA | WCAG 2.2, WCAG 2.1 or Section 508 |
+| **Whole-site check** | Pro: every public post type (WooCommerce products included), private and password-protected pages, archives, product categories and the 404 page, up to 1,000 pages. Menus, widgets and everything else on each finished page are checked too | Pro: 83 checks, including theme files, menus, widgets, custom fields, PDFs and CSS files |
+| **Standards** | WCAG 2.2 or 2.1, levels A and AA, or Section 508 (Pro) | WCAG 2.2, WCAG 2.1 or Section 508 |
 | **Explanations** | A plain-English fix for every problem, with a step-by-step guide | Explanations and WCAG references |
 | **Who caused it** | Every problem is labelled: your content, the Site Editor, your theme or a named plugin, with a ready-to-send message for the author | We couldn't find this on their site |
+| **Shared parts** | Problems in your menu, header, footer or sidebar are marked as shared (free), and Pro lists them once with how many pages they affect and where to fix them | We couldn't find this on their site |
 | **Automatic fixes** | 5 optional safe fixes in the free plugin; no visitor toolbar | Pro corrects many issues automatically, offers an optional accessibility toolbar, and sells AI fix credits at $1 each |
 | **Where checks run** | In your own browser. No page content is sent anywhere | On your own server |
 | **Block publishing** | Pro: "Required" mode keeps Publish locked until critical problems are fixed | Pro: can block content that fails |
@@ -55,14 +56,15 @@ WP ADA's multi-site figures are our own sums from their published $179.99 per si
 
 **Written for site owners, not just developers.** Every result explains what's wrong, who it affects and where to click in WordPress to fix it.
 
+**Menus and widgets, fixed once.** Plainly Accessible checks each finished page the way visitors see it, so problems in menus, widgets and template parts are caught wherever they appear. It also marks them as shared, and Pro lists each one once with where to fix it, so a menu problem isn't counted as a hundred separate jobs.
+
 **No toolbar, no guessing.** Plainly Accessible doesn't add a visitor widget or rewrite your pages as they load. It helps you fix the real source, so the fix stays fixed.
 
 ## Where WP ADA Compliance Check is the better fit
 
 WP ADA does some things Plainly Accessible doesn't:
 
-- **A deeper automated scan.** It has 83 checks in Pro and looks inside theme files, menus, widgets, custom fields and CSS.
-- **Section 508** is available as a standard, alongside WCAG.
+- **Reading theme files and CSS directly.** Its Pro version has 83 checks and looks inside theme files, custom fields and CSS files, not just the finished page.
 - **HTML validation** and an accessible forms add-on are sold separately.
 - **Automatic corrections** for people who'd rather not edit things themselves.
 - **A long track record,** with more than 2,000 active installs on WordPress.org. Plainly Accessible is newer.

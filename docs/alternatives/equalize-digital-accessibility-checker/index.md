@@ -16,17 +16,18 @@ Equalize Digital's Accessibility Checker is the best-known accessibility checker
 
 ## The short version
 
-- **Choose Plainly Accessible** if you want every problem explained in plain English, want to know whether your content, your theme or a plugin caused it, want branded PDF reports for clients, or want to cover more sites for less money.
-- **Choose Equalize Digital** if you need a larger, longer-established product, password-protected site scans, 16 one-click fixes, a multisite network add-on, or live consulting calls.
+- **Choose Plainly Accessible** if you want every problem explained in plain English, want to know whether your content, your theme or a plugin caused it, want problems in your menu, header and footer listed once so you fix them once, want branded PDF reports for clients, or want to cover more sites for less money.
+- **Choose Equalize Digital** if you need a larger, longer-established product, 16 one-click fixes, a multisite network add-on, or live consulting calls.
 
 ## Side by side
 
 | Feature | **Plainly Accessible** | **Equalize Digital Accessibility Checker** |
 |---|---|---|
 | **Free version** | Check any page from your dashboard, plus a check when you click Publish | Scans posts and pages, with results on the edit screen |
-| **Whole-site check** | Pro: archives, product categories and the 404 page, up to 1,000 pages | Pro: custom post types, archives, WooCommerce products and password-protected sites |
+| **Whole-site check** | Pro: every public post type (WooCommerce products included), private and password-protected pages, archives, product categories and the 404 page, up to 1,000 pages. Works on sites behind a login, because checks run while you're signed in | Pro: custom post types, archives, WooCommerce products and password-protected sites |
 | **Explanations** | A plain-English fix for every problem, with a step-by-step guide | Guidance with links to the WCAG rules |
 | **Who caused it** | Every problem is labelled: your content, the Site Editor, your theme or a named plugin, with a ready-to-send message for the author | We couldn't find this on their site |
+| **Shared parts** | Problems in your menu, header, footer or sidebar are marked as shared (free), and Pro lists them once with how many pages they affect and where to fix them | We couldn't find this on their site |
 | **One-click fixes** | 5 optional safe fixes in the free plugin (skip link, keyboard outline, field names, pinch-to-zoom, page language) | 12 in the free plugin, 16 in Pro |
 | **Where checks run** | In your own browser. No page content is sent anywhere | On your own site; free email reports need a connection to Equalize's dashboard |
 | **Ignore reviewed problems** | Pro, with a note and a log | Pro, with an ignore log |
@@ -55,6 +56,8 @@ Both have free versions that never stop working. Plainly Accessible Pro has a 14
 
 **Reports you can hand to a client.** The PDF report carries your logo and colours, a note from you, a fix plan grouped by who does what, and an optional hand-checks page. It's built for freelancers and agencies who need to show their work.
 
+**Fix it once, fixed everywhere.** A missing label in your menu shows up on every page, which can make a small site look like it has hundreds of problems. Plainly Accessible spots problems in shared parts like the menu, header, footer and sidebar, and Pro lists each one once, with how many pages it affects and where to fix it.
+
 **Private by design.** Checks run in your browser, inside your own WordPress dashboard. Nothing about your pages is sent to us or anyone else.
 
 ## Where Equalize Digital is the better fit
@@ -62,7 +65,6 @@ Both have free versions that never stop working. Plainly Accessible Pro has a 14
 To be fair to Equalize, here's what it does that Plainly Accessible doesn't:
 
 - **More one-click fixes.** It has 12 free and 16 in Pro, compared with our 5.
-- **Password-protected sites** can be scanned in Pro.
 - **Multisite networks** get a dedicated add-on on the Agency plan.
 - **Live help.** The 5-site plan and up include a consultation and twice-monthly office-hours calls.
 - **A long track record,** with more than 10,000 active installs on WordPress.org. Plainly Accessible is newer.
