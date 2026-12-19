@@ -35,7 +35,7 @@ class Plainly_A11y_Settings {
 	 * @return array<string, array{label: string, help: string}>
 	 */
 	public static function fixes() {
-		return array(
+		$fixes = array(
 			'skip_link' => array(
 				'label' => __( 'Add a "Skip to content" link', 'plainly-accessible' ),
 				'help'  => __( 'Keyboard users can jump past the menu straight to the page content. Only added when your theme does not already have one.', 'plainly-accessible' ),
@@ -56,7 +56,38 @@ class Plainly_A11y_Settings {
 				'label' => __( 'Tell browsers the page language', 'plainly-accessible' ),
 				'help'  => __( 'Adds your site language to pages that are missing it, so screen readers pronounce words correctly.', 'plainly-accessible' ),
 			),
+			'new_tab'   => array(
+				'label' => __( 'Warn before links open a new tab', 'plainly-accessible' ),
+				'help'  => __( 'Adds a hidden "(opens in a new tab)" to links that open a new tab, so screen reader users are not surprised.', 'plainly-accessible' ),
+			),
+			'read_more' => array(
+				'label' => __( 'Say which post "Read more" links go to', 'plainly-accessible' ),
+				'help'  => __( 'Adds the post title, hidden from view, to "Read more" and "Continue reading" links, so each link makes sense on its own.', 'plainly-accessible' ),
+			),
+			'iframe'    => array(
+				'label' => __( 'Name embedded videos and maps', 'plainly-accessible' ),
+				'help'  => __( 'Gives embedded content without a title (videos, maps, forms) a title from where it comes from, such as "Embedded content from youtube.com".', 'plainly-accessible' ),
+			),
+			'social'    => array(
+				'label' => __( 'Name icon-only social links', 'plainly-accessible' ),
+				'help'  => __( 'Social media links that show only an icon get the site\'s name, such as "Facebook", so screen readers can read them out.', 'plainly-accessible' ),
+			),
+			'underline' => array(
+				'label' => __( 'Underline links in your content', 'plainly-accessible' ),
+				'help'  => __( 'Underlines links inside posts and pages, so people who cannot tell colours apart can still spot them. Menus and buttons are left alone.', 'plainly-accessible' ),
+			),
+			'motion'    => array(
+				'label' => __( 'Calm animations for people who ask for less motion', 'plainly-accessible' ),
+				'help'  => __( 'When a visitor has turned on "Reduce motion" on their device, animations and smooth scrolling on your site are switched off for them.', 'plainly-accessible' ),
+			),
 		);
+		/**
+		 * Safe fixes on offer. Add-ons can add their own; each needs a label
+		 * and help text, and is off until turned on.
+		 *
+		 * @param array<string, array{label: string, help: string}> $fixes Fixes.
+		 */
+		return (array) apply_filters( 'plainly_a11y_fixes', $fixes );
 	}
 
 	/**
@@ -180,10 +211,13 @@ class Plainly_A11y_Settings {
 			<?php foreach ( self::fixes() as $key => $fix ) : ?>
 				<?php $id = 'plainly-a11y-fix-' . $key; ?>
 				<p>
-					<label for="<?php echo esc_attr( $id ); ?>"><input type="checkbox" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>[fixes][]" value="<?php echo esc_attr( $key ); ?>" aria-describedby="<?php echo esc_attr( $id ); ?>-help" <?php checked( in_array( $key, $s['fixes'], true ) ); ?>> <strong><?php echo esc_html( $fix['label'] ); ?></strong></label><br>
+					<label for="<?php echo esc_attr( $id ); ?>"><input type="checkbox" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $name ); ?>[fixes][]" value="<?php echo esc_attr( $key ); ?>" aria-describedby="<?php echo esc_attr( $id ); ?>-help" <?php checked( in_array( $key, $s['fixes'], true ) ); ?>> <strong><?php echo esc_html( $fix['label'] ); ?></strong><?php echo ! empty( $fix['pro'] ) ? ' <span class="plainly-a11y-pro-tag">' . esc_html__( 'Pro', 'plainly-accessible' ) . '</span>' : ''; ?></label><br>
 					<span class="description" id="<?php echo esc_attr( $id ); ?>-help"><?php echo esc_html( $fix['help'] ); ?></span>
 				</p>
 			<?php endforeach; ?>
+			<?php if ( ! Plainly_A11y_Admin::pro_active() ) : ?>
+				<p class="description"><?php esc_html_e( 'Plainly Accessible Pro adds seven more safe fixes, including the keyboard order, icon-only menu buttons, sound that plays by itself, and labels in form plugins such as Contact Form 7, WPForms, Gravity Forms and WooCommerce.', 'plainly-accessible' ); ?></p>
+			<?php endif; ?>
 		</fieldset>
 		<?php
 	}
