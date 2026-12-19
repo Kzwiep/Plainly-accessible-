@@ -31,4 +31,4 @@ Many questions are answered in our [free guides](../guides/), including step-by-
 
 ## Billing and refunds
 
-Pro licences are sold through Freemius, our reseller. To change or cancel a subscription, use the link in your purchase email, or email us and we'll help. Every Pro plan has a 30-day money-back guarantee.
+Pro licences are sold through Freemius, our reseller. To change or cancel a subscription, use the link in your purchase email, or email us and we'll help. Every Pro plan has a 30-day money-back guarantee, and you can try Pro free for 14 days first, with no card needed.

@@ -1,0 +1,56 @@
+# Updates the Plainly Accessible listing assets on WordPress.org
+# (banner, icon, screenshots and the Live Preview blueprint) without a release.
+#
+# Runs when anything in .wordpress-org/ changes on main, or by hand from the
+# Actions tab. It only touches the SVN "assets" folder; plugin code is never
+# changed here. Uses the same SVN_USERNAME / SVN_PASSWORD secrets as the
+# release workflow.
+
+name: Update WordPress.org listing assets
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".wordpress-org/**"
+  workflow_dispatch:
+
+jobs:
+  assets:
+    name: Sync listing assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Install Subversion
+        run: sudo apt-get update -q && sudo apt-get install -y -q subversion
+
+      - name: Copy assets into the SVN assets folder
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          set -e
+          SVN_URL="https://plugins.svn.wordpress.org/plainly-accessible/assets"
+          svn checkout --quiet "$SVN_URL" svn-assets
+          rsync -rc .wordpress-org/ svn-assets/
+          cd svn-assets
+          svn add --force --quiet . || true
+          for f in $(svn status | awk '/^A/ {print $2}'); do
+            case "$f" in
+              *.png)  svn propset --quiet svn:mime-type image/png "$f" ;;
+              *.jpg|*.jpeg) svn propset --quiet svn:mime-type image/jpeg "$f" ;;
+              *.gif)  svn propset --quiet svn:mime-type image/gif "$f" ;;
+              *.svg)  svn propset --quiet svn:mime-type image/svg+xml "$f" ;;
+            esac
+          done
+          svn status
+          if [ -z "$(svn status)" ]; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          svn commit --non-interactive --no-auth-cache \
+            --username "$SVN_USERNAME" --password "$SVN_PASSWORD" \
+            -m "Update listing assets from GitHub"
