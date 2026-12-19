@@ -8,6 +8,8 @@ permalink: /fix/image-alt/
 
 [All fix guides](../../guides/)
 
+New to alt text? Our guide on [how to write alt text in WordPress](../../guides/alt-text/) has examples for every kind of image.
+
 ## Who this affects
 
 People who are blind use screen readers, which read the page aloud. Without a text description (called alt text), they hear nothing, or a meaningless file name like "IMG_2041.jpg".
