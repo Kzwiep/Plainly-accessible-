@@ -33,11 +33,48 @@
 		}, outcome );
 	}
 
-	// Checks someone turned off in the settings.
-	function ruleOptions() {
+	/*
+	 * Add-ons can add their own checks that look at the loaded page, such
+	 * as its stylesheets. Each check gets ( doc, win, url ) and returns a
+	 * list of problems (or a promise of one) in the same shape as the
+	 * engine's: { id, impact, tags, help, nodes: [ { html, target,
+	 * failureSummary, owner? } ] }.
+	 */
+	var pageChecks = [];
+
+	function runPageChecks( doc, win, url ) {
+		var off = config.disabledRules || [];
+		return Promise.all( pageChecks.map( function ( check ) {
+			return Promise.resolve().then( function () {
+				return check( doc, win, url );
+			} ).catch( function () {
+				return [];
+			} );
+		} ) ).then( function ( lists ) {
+			return lists.reduce( function ( all, found ) {
+				return all.concat( Array.isArray( found ) ? found : [] );
+			}, [] ).filter( function ( rule ) {
+				return rule && rule.id && rule.nodes && rule.nodes.length && off.indexOf( rule.id ) === -1;
+			} );
+		} );
+	}
+
+	// Checks someone turned off in the settings. Only rules the engine
+	// knows are passed to it; add-on checks are filtered separately.
+	function ruleOptions( win ) {
+		var known = {};
+		try {
+			win.axe.getRules().forEach( function ( rule ) {
+				known[ rule.ruleId ] = true;
+			} );
+		} catch ( error ) {
+			known = null;
+		}
 		var rules = {};
 		( config.disabledRules || [] ).forEach( function ( id ) {
-			rules[ id ] = { enabled: false };
+			if ( ! known || known[ id ] ) {
+				rules[ id ] = { enabled: false };
+			}
 		} );
 		return rules;
 	}
@@ -250,7 +287,9 @@
 		outcome.violations.forEach( function ( rule ) {
 			rule.nodes.forEach( function ( node ) {
 				var element = elementFor( doc, node );
-				node.owner = ownerOf( doc, node, element );
+				if ( ! node.owner ) {
+					node.owner = ownerOf( doc, node, element );
+				}
 				node.region = regionOf( element );
 			} );
 		} );
@@ -864,8 +903,13 @@
 					settle( win, doc ).then( function () {
 						return win.axe.run( doc, {
 							runOnly: { type: 'tag', values: WCAG_TAGS },
-							rules: ruleOptions(),
+							rules: ruleOptions( win ),
 							resultTypes: [ 'violations', 'incomplete' ]
+						} );
+					} ).then( function ( outcome ) {
+						return runPageChecks( doc, win, url ).then( function ( extra ) {
+							outcome.violations = outcome.violations.concat( extra );
+							return outcome;
 						} );
 					} ).then( function ( outcome ) {
 						classify( outcome, doc );
@@ -901,6 +945,11 @@
 		addOutcomeFilter: function ( filter ) {
 			if ( typeof filter === 'function' ) {
 				outcomeFilters.push( filter );
+			}
+		},
+		addPageCheck: function ( check ) {
+			if ( typeof check === 'function' ) {
+				pageChecks.push( check );
 			}
 		},
 		plain: plain

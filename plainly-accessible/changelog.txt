@@ -1,6 +1,11 @@
 Plainly Accessible changelog
 ============================
 
+= 1.7.1 =
+* Six new safe fixes: new-tab warning, "Read more" post titles, embed titles, social icon link names, underlined content links, reduced motion.
+* Pro fixes are tagged in Settings.
+* Hooks so Pro can add safe fixes (plainly_a11y_fixes, plainly_a11y_buffer_fixes, plainly_a11y_fix_page) and page checks (PlainlyA11y.addPageCheck).
+
 = 1.6.0 =
 * Password-protected pages are checked as the page itself, for people who can edit them.
 * Problems in a menu, header, footer or sidebar are labelled as shared, with a note that one fix there fixes every page.

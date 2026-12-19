@@ -4,7 +4,7 @@ Tags: accessibility, accessibility checker, ada, wcag, alt text
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,7 +27,7 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * When a theme or plugin causes a problem, you get a ready-to-send message for its author, with all the technical details filled in.
 * Contrast fixer: for text that is hard to read, it suggests the nearest text or background colour that passes, in the same colour family.
 * Check before publishing: when you click Publish in the block editor, the draft is checked and any problems in the content are listed with how to fix them.
-* Five optional safe fixes for common theme problems: a "Skip to content" link, a visible keyboard outline, names for the search box and comment fields, pinch-to-zoom on phones and the page language. All are off until you turn them on.
+* Eleven optional safe fixes for common theme problems: a "Skip to content" link, a visible keyboard outline, names for the search box and comment fields, pinch-to-zoom on phones, the page language, a warning on links that open a new tab, post titles on "Read more" links, titles for embedded videos and maps, names for icon-only social links, underlined links in your content, and calmer animations for people who ask for less motion. All are off until you turn them on.
 * A short hand-checklist that covers what automated tools cannot detect.
 * Private by design: checks run in your own browser. No page content is sent anywhere.
 * Lightweight: nothing is added to your public site unless you turn on a safe fix, and those are a few lines of code each.
@@ -53,6 +53,8 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * **Accessibility statement builder** that writes a plain-English statement from your latest checks.
 * **Weekly whole-site check** with an emailed summary.
 * **Choose WCAG 2.2 AA, WCAG 2.1 AA or Section 508**, and turn individual checks on or off.
+* **Seven more safe fixes**: keyboard order, empty headings, icon-only menu buttons, sound that plays by itself, contact-field autofill, the main content area, and labels in Contact Form 7, WPForms, Gravity Forms, Ninja Forms and WooCommerce forms.
+* **CSS and HTML checks**: finds stylesheets that hide the keyboard outline or ignore "reduce motion", very small or justified text, repeated IDs, outdated tags, links inside links and tags that do not match. All in your browser.
 * **Problems by cause**: every problem across the site, grouped by your content, the theme and each plugin, with one message per author.
 * **Require fixes before publishing**: keep the Publish button locked until critical and serious problems are fixed.
 * **Highlight problems on the live page**, numbered, from the admin bar.
@@ -123,6 +125,11 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 4. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.7.1 =
+* Six new optional safe fixes: a hidden "(opens in a new tab)" note on links that open a new tab, the post title on "Read more" links, titles for embedded videos and maps, names for icon-only social links, underlined links in your content, and calmer animations for visitors who have turned on "Reduce motion". That makes eleven, all off until you turn them on.
+* Settings show which safe fixes come with Pro.
+* Behind-the-scenes improvements so Plainly Accessible Pro can add its own safe fixes and checks.
 
 = 1.6.0 =
 * Password-protected pages are now checked as the page itself, instead of the password form. Only people who can edit the page see it this way, and only inside the check; visitors still need the password.
