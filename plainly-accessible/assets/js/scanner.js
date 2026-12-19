@@ -863,6 +863,52 @@
 		plain: plain
 	};
 
+	// A short note about Pro under the results (see class-plainly-a11y-upgrade.php).
+	if ( config.upgrade ) {
+		var upgradeBox = document.getElementById( 'plainly-a11y-upgrade' );
+		var IMAGE_RULES = [ 'image-alt', 'role-img-alt', 'input-image-alt', 'svg-img-alt', 'object-alt' ];
+		document.addEventListener( 'plainly-a11y-rendered', function ( event ) {
+			if ( ! upgradeBox || ! config.upgrade ) {
+				return;
+			}
+			var u = config.upgrade;
+			var us = u.strings;
+			var violations = ( event.detail && event.detail.outcome && event.detail.outcome.violations ) || [];
+			var images = violations.reduce( function ( total, rule ) {
+				return IMAGE_RULES.indexOf( rule.id ) > -1 ? total + rule.nodes.length : total;
+			}, 0 );
+			var text = us.general;
+			if ( ! violations.length ) {
+				text = us.clear;
+			} else if ( images >= 2 ) {
+				text = format( us.images, String( images ) );
+			}
+
+			upgradeBox.textContent = '';
+			var note = el( 'div', { 'class': 'plainly-a11y-upgrade-note' } );
+			note.appendChild( el( 'p', { 'class': 'plainly-a11y-upgrade-title' }, us.title ) );
+			note.appendChild( el( 'p', null, text ) );
+			var actions = el( 'p', { 'class': 'plainly-a11y-upgrade-actions' } );
+			var trial = el( 'a', { 'class': 'button', href: u.trialUrl, target: '_blank', rel: 'noopener noreferrer' }, us.trial + ' ' );
+			trial.appendChild( el( 'span', { 'class': 'screen-reader-text' }, us.newTab ) );
+			actions.appendChild( trial );
+			actions.appendChild( el( 'span', { 'class': 'plainly-a11y-upgrade-nocard' }, us.noCard ) );
+			var more = el( 'a', { href: u.proUrl, target: '_blank', rel: 'noopener noreferrer' }, us.more + ' ' );
+			more.appendChild( el( 'span', { 'class': 'screen-reader-text' }, us.newTab ) );
+			actions.appendChild( more );
+			var later = el( 'button', { type: 'button', 'class': 'button-link' }, us.later );
+			later.addEventListener( 'click', function () {
+				window.fetch( u.hideUrl + '&quiet=1', { credentials: 'same-origin' } ).catch( function () {} );
+				config.upgrade = null;
+				upgradeBox.textContent = '';
+				heading.focus();
+			} );
+			actions.appendChild( later );
+			note.appendChild( actions );
+			upgradeBox.appendChild( note );
+		} );
+	}
+
 	// Count finished checks so the one-time review note can appear later.
 	if ( config.review ) {
 		document.addEventListener( 'plainly-a11y-scanned', function () {

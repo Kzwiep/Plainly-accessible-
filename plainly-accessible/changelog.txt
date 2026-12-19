@@ -1,6 +1,10 @@
 Plainly Accessible changelog
 ============================
 
+= 1.5.0 =
+* Note under results about Pro and its free 14-day trial (no card needed), hidden for 30 days with "Not now".
+* "Try Pro free" link on the Plugins screen.
+
 = 1.4.1 =
 * Check before publishing catches images with no description that are not marked decorative.
 

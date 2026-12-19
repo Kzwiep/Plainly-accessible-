@@ -4,7 +4,7 @@ Tags: accessibility, accessibility checker, ada, wcag, alt text
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,7 +58,7 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * **Fix plan** in the PDF report, grouped by who fixes each problem.
 * **Client sites overview** (Agency plan) and **WP-CLI commands**.
 
-The free plugin is complete on its own and never stops working.
+The free plugin is complete on its own and never stops working. You can try Pro free for 14 days, with no card needed.
 
 = A quick note about limitations =
 
@@ -120,6 +120,10 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 4. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.5.0 =
+* After a check, a short note under the results explains what Plainly Accessible Pro would add for that page, with a link to try Pro free for 14 days (no card needed). "Not now" hides it for 30 days, it appears only on this plugin's own screen, and it never appears when Pro is installed.
+* "Try Pro free" link on the Plugins screen (hidden when Pro is installed).
 
 = 1.4.1 =
 * The check before publishing now catches images with no description that are not marked decorative, with a button to jump to each one. WordPress saves these in a way no page check can see, but the editor knows.
