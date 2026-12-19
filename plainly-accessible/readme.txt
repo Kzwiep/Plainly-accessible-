@@ -4,7 +4,7 @@ Tags: accessibility, accessibility checker, ada, wcag, alt text
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -126,7 +126,7 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 
 == Changelog ==
 
-= 1.7.0 =
+= 1.7.1 =
 * Six new optional safe fixes: a hidden "(opens in a new tab)" note on links that open a new tab, the post title on "Read more" links, titles for embedded videos and maps, names for icon-only social links, underlined links in your content, and calmer animations for visitors who have turned on "Reduce motion". That makes eleven, all off until you turn them on.
 * Settings show which safe fixes come with Pro.
 * Behind-the-scenes improvements so Plainly Accessible Pro can add its own safe fixes and checks.

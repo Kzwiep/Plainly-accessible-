@@ -1,7 +1,7 @@
 Plainly Accessible changelog
 ============================
 
-= 1.7.0 =
+= 1.7.1 =
 * Six new safe fixes: new-tab warning, "Read more" post titles, embed titles, social icon link names, underlined content links, reduced motion.
 * Pro fixes are tagged in Settings.
 * Hooks so Pro can add safe fixes (plainly_a11y_fixes, plainly_a11y_buffer_fixes, plainly_a11y_fix_page) and page checks (PlainlyA11y.addPageCheck).
