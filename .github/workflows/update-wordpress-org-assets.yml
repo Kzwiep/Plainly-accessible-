@@ -44,7 +44,6 @@ jobs:
               *.jpg|*.jpeg) svn propset --quiet svn:mime-type image/jpeg "$f" ;;
               *.gif)  svn propset --quiet svn:mime-type image/gif "$f" ;;
               *.svg)  svn propset --quiet svn:mime-type image/svg+xml "$f" ;;
-              *.json) svn propset --quiet svn:mime-type application/json "$f" ;;
             esac
           done
           svn status
