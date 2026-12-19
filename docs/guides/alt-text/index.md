@@ -105,7 +105,7 @@ The Image widget uses the alt text from the Media Library. Click the image in th
 
 ### In Divi
 
-Open the Image module's settings. On the **Content** tab, under **Image**, you'll find a box for the image's alternative text. Fill it in and save.
+Open the Image module's settings and look for the box for the image's alternative text. Fill it in and save.
 
 ### Featured images
 
