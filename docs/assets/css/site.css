@@ -230,3 +230,6 @@ a.card h3 { color: var(--brand); }
   .swap { justify-self: start; }
   .tool .ratio { font-size: 38px; }
 }
+
+.trial-line { margin: 14px 0 0; color: var(--muted); }
+.trial-line a { font-weight: 600; }
