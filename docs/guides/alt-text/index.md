@@ -86,7 +86,7 @@ If you're not sure, ask: "Would someone miss anything if this image vanished?" I
 1. Open your page or post and click the image once to select it.
 2. Look at the settings panel on the right. If you don't see it, click the **Settings** icon (a square split in two) at the top right.
 3. Find the box called **Alternative text** and type your description.
-4. If the image is decoration, newer versions of WordPress have a switch to mark it as **decorative**. If yours doesn't, just leave the box empty.
+4. If the image is just decoration, tick **Mark as decorative** right under the box. Screen readers will then skip it. (Older versions of WordPress don't have this checkbox. If yours doesn't, just leave the box empty.)
 5. Click **Save** or **Update**.
 
 ### In the Media Library
