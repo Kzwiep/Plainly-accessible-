@@ -21,7 +21,7 @@ class Plainly_Readable_Columns {
 		add_action( 'save_post', array( __CLASS__, 'on_save' ), 20, 2 );
 		add_action( 'admin_init', array( __CLASS__, 'register_columns' ) );
 		add_action( 'pre_get_posts', array( __CLASS__, 'sort' ) );
-		add_action( 'admin_head-edit.php', array( __CLASS__, 'styles' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'styles' ) );
 	}
 
 	/**
@@ -145,19 +145,19 @@ class Plainly_Readable_Columns {
 	}
 
 	/**
-	 * Small inline styles for the column.
+	 * Load the column styles on the Posts and Pages list screens only.
+	 *
+	 * @param string $hook Current admin page.
 	 */
-	public static function styles() {
-		?>
-		<style>
-			.column-plainly_readable { width: 9em; }
-			.pr-col { font-weight: 600; white-space: nowrap; }
-			.pr-col-sub { color: #50575e; font-size: 12px; }
-			.pr-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
-			.pr-col--good .pr-dot { background: #00a32a; }
-			.pr-col--ok .pr-dot { background: #dba617; }
-			.pr-col--hard .pr-dot { background: #d63638; }
-		</style>
-		<?php
+	public static function styles( $hook ) {
+		if ( 'edit.php' !== $hook ) {
+			return;
+		}
+		wp_enqueue_style(
+			'plainly-readable-columns',
+			PLAINLY_READABLE_URL . 'assets/css/columns.css',
+			array(),
+			PLAINLY_READABLE_VERSION
+		);
 	}
 }

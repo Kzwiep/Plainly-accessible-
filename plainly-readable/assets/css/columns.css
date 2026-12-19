@@ -1,0 +1,8 @@
+/* Plainly Readable: reading level column on the Posts and Pages lists. */
+.column-plainly_readable { width: 9em; }
+.pr-col { font-weight: 600; white-space: nowrap; }
+.pr-col-sub { color: #50575e; font-size: 12px; }
+.pr-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.pr-col--good .pr-dot { background: #00a32a; }
+.pr-col--ok .pr-dot { background: #dba617; }
+.pr-col--hard .pr-dot { background: #d63638; }
