@@ -7,3 +7,11 @@ plugins:
   - jekyll-seo-tag
 webmaster_verifications:
   google: YNd8SCpf52tmZ1wSS4Ja9eJq4rrK2kYh69ZQUjRdCLA
+twitter:
+  username: plainlyplugins
+  card: summary_large_image
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/social-card.png
