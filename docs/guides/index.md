@@ -39,6 +39,11 @@ Free, plain-English help for making your website work for everyone. Start with t
     <h3>Accessibility overlays: why one-click widgets don't fix your site</h3>
     <p>What overlays are, what people with disabilities say about them, and what to do instead.</p>
   </a>
+  <a class="card" href="{{ site.baseurl }}/alternatives/">
+    <span class="icon" aria-hidden="true">⚖️</span>
+    <h3>Compare accessibility tools</h3>
+    <p>Plainly Accessible side by side with Equalize Digital, WP ADA Compliance Check and overlays like accessiBe.</p>
+  </a>
 </div>
 
 ## Fix guides
