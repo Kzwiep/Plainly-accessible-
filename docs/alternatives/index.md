@@ -11,7 +11,7 @@ nav: guides
 Choosing an accessibility tool is easier when you can see the options side by side. Each comparison below covers features, privacy and yearly prices, and says plainly where the other tool is the better fit.
 
 - **[Equalize Digital Accessibility Checker](equalize-digital-accessibility-checker/)**: the best-known WordPress checker, compared feature by feature and price by price.
-- **[WP ADA Compliance Check](wp-ada-compliance-check/)**: a long-running checker with a deep automated scan, compared on free limits, explanations and cost for several sites.
+- **[WP ADA Compliance Check](wp-ada-compliance-check/)**: a long-running checker with a deep automated scan, compared on free limits, explanations, safe fixes and cost for several sites.
 - **[accessiBe, UserWay and other overlays](accessibility-overlays/)**: how an accessibility widget differs from fixing your pages, and what the FTC said about overlay claims.
 
 *Prices and features were checked on December 19, 2026. If you spot something out of date, [tell us](/support/) and we'll fix it.*

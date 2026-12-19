@@ -27,7 +27,7 @@ If you're looking for an alternative, you've probably started to wonder whether 
 |---|---|---|
 | **What it does** | Checks your pages and explains each fix | Adds a visitor widget and applies automatic changes as pages load |
 | **Changes to your real pages** | Yes, you fix the source, guided step by step | No, the underlying pages stay the same |
-| **Added to your public site** | Nothing, unless you turn on an optional safe fix | A script on every page |
+| **Added to your public site** | Nothing, unless you turn on an optional safe fix. Each one corrects a specific thing in your page code, such as a missing form label, and is the same for every visitor | A script on every page |
 | **Where the work happens** | In your WordPress dashboard; checks run in your browser | Through the vendor's script, loaded from their servers |
 | **Free version** | Yes, and it never stops working | A trial or a limited free widget; paid plans for the full product |
 | **Price per year** | Free, or Pro from **$129** for 1 site, **$279** for 5, **$899** for up to 50 | From **$490** per site, rising with traffic |
@@ -50,7 +50,8 @@ That's what Plainly Accessible is built for:
 - It finds common problems on any page and explains each one in plain English: what's wrong, who it affects and where to click in WordPress to fix it.
 - It tells you whether each problem comes from your content, your theme or a specific plugin, and writes the message to send that plugin's author.
 - It checks drafts when you click Publish, so new problems don't creep back in.
-- Pro checks your whole site, keeps a history so you can see progress, sends a weekly summary, and makes branded PDF reports for clients.
+- For common theme and plugin problems you can't easily edit yourself, it offers optional safe fixes: 11 in the free plugin and 18 with Pro, such as naming icon-only social links and labelling form fields. They change the page code your server sends, so they work for every visitor and every screen reader, with no widget and no script from anyone else.
+- Pro checks your whole site (or every site in a multisite network), keeps a history so you can see progress, sends a weekly summary, and makes branded PDF reports for clients.
 
 We cover the overlay question in more depth in our guide, [Accessibility overlays: why one-click widgets don't fix your site](/guides/accessibility-overlays/).
 

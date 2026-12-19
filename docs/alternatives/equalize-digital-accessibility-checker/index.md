@@ -16,8 +16,8 @@ Equalize Digital's Accessibility Checker is the best-known accessibility checker
 
 ## The short version
 
-- **Choose Plainly Accessible** if you want every problem explained in plain English, want to know whether your content, your theme or a plugin caused it, want problems in your menu, header and footer listed once so you fix them once, want branded PDF reports for clients, or want to cover more sites for less money.
-- **Choose Equalize Digital** if you need a larger, longer-established product, 16 one-click fixes, a multisite network add-on, or live consulting calls.
+- **Choose Plainly Accessible** if you want every problem explained in plain English, want to know whether your content, your theme or a plugin caused it, want problems in your menu, header and footer listed once so you fix them once, want branded PDF reports for clients, want multisite support on every plan, or want to cover more sites for less money.
+- **Choose Equalize Digital** if you want a larger, longer-established product or live consulting calls.
 
 ## Side by side
 
@@ -28,14 +28,16 @@ Equalize Digital's Accessibility Checker is the best-known accessibility checker
 | **Explanations** | A plain-English fix for every problem, with a step-by-step guide | Guidance with links to the WCAG rules |
 | **Who caused it** | Every problem is labelled: your content, the Site Editor, your theme or a named plugin, with a ready-to-send message for the author | We couldn't find this on their site |
 | **Shared parts** | Problems in your menu, header, footer or sidebar are marked as shared (free), and Pro lists them once with how many pages they affect and where to fix them | We couldn't find this on their site |
-| **One-click fixes** | 5 optional safe fixes in the free plugin (skip link, keyboard outline, field names, pinch-to-zoom, page language) | 12 in the free plugin, 16 in Pro |
+| **One-click fixes** | 11 optional safe fixes in the free plugin, 18 with Pro (including labels for Contact Form 7, WPForms, Gravity Forms, Ninja Forms and WooCommerce fields) | 12 in the free plugin, 16 in Pro |
+| **Stylesheet and code checks** | Pro: finds stylesheets that hide the keyboard outline, animations that ignore "reduce motion", tiny and justified text, repeated IDs, outdated tags and broken HTML, each credited to the theme or plugin that caused it | Checks the page with its own set of rules |
 | **Where checks run** | In your own browser. No page content is sent anywhere | On your own site; free email reports need a connection to Equalize's dashboard |
 | **Ignore reviewed problems** | Pro, with a note and a log | Pro, with an ignore log |
 | **Email reports** | Pro: weekly whole-site check with an emailed summary | Basic email reports free; enhanced reports in Pro |
 | **Client reports** | Pro: branded PDF with your logo, colour, a note, a fix plan and an optional hand-checks page | CSV export, on the 5-site plan and up |
 | **History** | Pro, on every plan, with a 30-day chart | Audit History, on the 5-site plan and up |
 | **Accessibility statement** | Pro: written from your latest checks | Included |
-| **For agencies** | Client sites overview and WP-CLI (Agency plan); no "Plainly" credit line on reports | Multisite add-on, WP-CLI, Agency Partner Program |
+| **Multisite** | Pro, on every plan: network-activate it and get one overview of every site in the network. Each site counts as one site on your licence | A multisite add-on on the Agency plan |
+| **For agencies** | Client sites overview and WP-CLI (Agency plan); no "Plainly" credit line on reports | WP-CLI, Agency Partner Program |
 
 ## Prices per year
 
@@ -58,14 +60,16 @@ Both have free versions that never stop working. Plainly Accessible Pro has a 14
 
 **Fix it once, fixed everywhere.** A missing label in your menu shows up on every page, which can make a small site look like it has hundreds of problems. Plainly Accessible spots problems in shared parts like the menu, header, footer and sidebar, and Pro lists each one once, with how many pages it affects and where to fix it.
 
+**More safe fixes, including your forms.** The free plugin has 11 optional safe fixes, such as naming icon-only social links and embedded videos, warning before links open a new tab and calming animations for people who ask for less motion. Pro adds 7 more, including labels for the fields in the most popular form plugins. Every fix is off until you turn it on, and none of them is an overlay.
+
+**It checks the code behind the page, too.** Pro looks through your stylesheets and HTML for problems a normal scan misses, such as a theme that hides the keyboard outline on every link, and tells you which theme or plugin the problem comes from.
+
 **Private by design.** Checks run in your browser, inside your own WordPress dashboard. Nothing about your pages is sent to us or anyone else.
 
 ## Where Equalize Digital is the better fit
 
 To be fair to Equalize, here's what it does that Plainly Accessible doesn't:
 
-- **More one-click fixes.** It has 12 free and 16 in Pro, compared with our 5.
-- **Multisite networks** get a dedicated add-on on the Agency plan.
 - **Live help.** The 5-site plan and up include a consultation and twice-monthly office-hours calls.
 - **A long track record,** with more than 10,000 active installs on WordPress.org. Plainly Accessible is newer.
 

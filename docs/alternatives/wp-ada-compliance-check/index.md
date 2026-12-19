@@ -16,8 +16,8 @@ WP ADA Compliance Check is one of the longest-running accessibility checkers for
 
 ## The short version
 
-- **Choose Plainly Accessible** if you want plain-English explanations, want to know whether your content, your theme or a plugin caused each problem, want a free version with no page limit, or look after several sites.
-- **Choose WP ADA Compliance Check** if you want checks that read your theme files and CSS directly, HTML validation, or automatic corrections.
+- **Choose Plainly Accessible** if you want plain-English explanations, want to know whether your content, your theme or a plugin caused each problem, want a free version with no page limit, want safe fixes for your forms, or look after several sites or a multisite network.
+- **Choose WP ADA Compliance Check** if you want checks that read theme template files and custom fields directly, AI-written fixes, or a visitor toolbar.
 
 ## Side by side
 
@@ -25,11 +25,12 @@ WP ADA Compliance Check is one of the longest-running accessibility checkers for
 |---|---|---|
 | **Free version** | Check any published page, one at a time, with no page limit, plus a check when you click Publish | Basic: full scans limited to 15 posts or pages, 52 checks |
 | **Whole-site check** | Pro: every public post type (WooCommerce products included), private and password-protected pages, archives, product categories and the 404 page, up to 1,000 pages. Menus, widgets and everything else on each finished page are checked too | Pro: 83 checks, including theme files, menus, widgets, custom fields, PDFs and CSS files |
+| **Stylesheet and code checks** | Pro: finds stylesheets that hide the keyboard outline, animations that ignore "reduce motion", tiny and justified text, repeated IDs, outdated tags and broken HTML, each credited to the theme or plugin that caused it | Pro: reads CSS files; HTML validation is sold separately |
 | **Standards** | WCAG 2.2 or 2.1, levels A and AA, or Section 508 (Pro) | WCAG 2.2, WCAG 2.1 or Section 508 |
 | **Explanations** | A plain-English fix for every problem, with a step-by-step guide | Explanations and WCAG references |
 | **Who caused it** | Every problem is labelled: your content, the Site Editor, your theme or a named plugin, with a ready-to-send message for the author | We couldn't find this on their site |
 | **Shared parts** | Problems in your menu, header, footer or sidebar are marked as shared (free), and Pro lists them once with how many pages they affect and where to fix them | We couldn't find this on their site |
-| **Automatic fixes** | 5 optional safe fixes in the free plugin; no visitor toolbar | Pro corrects many issues automatically, offers an optional accessibility toolbar, and sells AI fix credits at $1 each |
+| **Automatic fixes** | 11 optional safe fixes in the free plugin, 18 with Pro, including labels for Contact Form 7, WPForms, Gravity Forms, Ninja Forms and WooCommerce fields; no visitor toolbar | Pro corrects many issues automatically, offers an optional accessibility toolbar, and sells AI fix credits at $1 each |
 | **Where checks run** | In your own browser. No page content is sent anywhere | On your own server |
 | **Block publishing** | Pro: "Required" mode keeps Publish locked until critical problems are fixed | Pro: can block content that fails |
 | **PDF documents** | Pro: lists PDFs missing tags, a title or a language | Pro: finds untagged PDFs |
@@ -58,15 +59,21 @@ WP ADA's multi-site figures are our own sums from their published $179.99 per si
 
 **Menus and widgets, fixed once.** Plainly Accessible checks each finished page the way visitors see it, so problems in menus, widgets and template parts are caught wherever they appear. It also marks them as shared, and Pro lists each one once with where to fix it, so a menu problem isn't counted as a hundred separate jobs.
 
+**Safe fixes for the usual theme and form problems.** The free plugin has 11 optional fixes, such as naming icon-only social links and embedded videos, and warning before links open a new tab. Pro adds 7 more, including labels for the fields in the most popular form plugins, so you don't need a separate forms add-on. Each one is off until you turn it on.
+
+**The code behind the page, credited to its source.** Pro checks your stylesheets and HTML for problems like a hidden keyboard outline, repeated IDs and outdated tags, and says which theme or plugin each one comes from.
+
+**Ready for multisite.** Network-activate Pro and the network admin gets one overview of every site, with each site's latest results. It's included on every plan.
+
 **No toolbar, no guessing.** Plainly Accessible doesn't add a visitor widget or rewrite your pages as they load. It helps you fix the real source, so the fix stays fixed.
 
 ## Where WP ADA Compliance Check is the better fit
 
 WP ADA does some things Plainly Accessible doesn't:
 
-- **Reading theme files and CSS directly.** Its Pro version has 83 checks and looks inside theme files, custom fields and CSS files, not just the finished page.
-- **HTML validation** and an accessible forms add-on are sold separately.
-- **Automatic corrections** for people who'd rather not edit things themselves.
+- **Reading theme files directly.** Its Pro version has 83 checks and looks inside theme template files and custom fields. Plainly Accessible checks the finished page and the stylesheets and HTML your visitors actually get.
+- **Wider automatic corrections,** including AI-written fixes sold as credits, for people who'd rather not edit things themselves.
+- **An optional visitor toolbar,** if you want one. We've chosen not to offer one (see [our page on overlays](../accessibility-overlays/)).
 - **A long track record,** with more than 2,000 active installs on WordPress.org. Plainly Accessible is newer.
 
 If you're a developer who wants the widest automated sweep, WP ADA is worth a look.
