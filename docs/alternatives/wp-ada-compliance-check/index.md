@@ -10,7 +10,7 @@ nav: guides
 
 [All comparisons](../)
 
-WP ADA Compliance Check is one of the longest-running accessibility checkers for WordPress, with a free Basic version and a paid Pro version packed with checks. If you're weighing it against something easier to read or less expensive for several sites, this page lays the two out side by side, including the places where WP ADA comes out ahead.
+This page compares Plainly Accessible with WP ADA Compliance Check, two accessibility checkers for WordPress. WP ADA is one of the longest-running options, with a free Basic version and a paid Pro version packed with checks. Plainly Accessible focuses on clear, plain-English help and fair prices when you look after several sites. Below you'll find the two side by side, including the places where WP ADA comes out ahead, so you can choose with confidence.
 
 *Prices and features checked on December 19, 2026, from each company's own website and WordPress.org listing. If anything here is out of date, [tell us](/support/) and we'll fix it.*
 

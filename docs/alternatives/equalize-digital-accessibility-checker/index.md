@@ -10,7 +10,7 @@ nav: guides
 
 [All comparisons](../)
 
-Equalize Digital's Accessibility Checker is the best-known accessibility checker for WordPress, and it's a good plugin. If you're reading this, you're probably comparing it with something simpler or less expensive. This page sets the two side by side so you can decide for yourself, including the places where Equalize is the better choice.
+This page compares Plainly Accessible with Equalize Digital's Accessibility Checker, so you can see how the two WordPress plugins stack up. Equalize is the best-known checker for WordPress, and it's a good plugin. Plainly Accessible is built to be simpler to understand and easier on your budget. Below you'll find features, privacy and prices side by side, including the places where Equalize is the better choice, so you can pick the one that fits you best.
 
 *Prices and features checked on December 19, 2026, from each company's own website. If anything here is out of date, [tell us](/support/) and we'll fix it.*
 
