@@ -77,3 +77,9 @@
 .pr-ignore { flex: none; margin-top: 8px; font-size: 12px; }
 .pr-formulas { margin: 10px 0 0; }
 .pr-formulas summary { cursor: pointer; color: var(--wp-admin-theme-color, #3858e9); font-size: 13px; }
+
+/* One-click swaps and the plain-language summary. */
+.pr-actions { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 6px; }
+.pr-actions .pr-ignore { margin-top: 0; min-height: 24px; }
+.pr-summary-note { margin: 8px 0 0; color: #50575e; }
+.pr-swap-all .pr-help { margin: 6px 0 12px; font-size: 12px; }

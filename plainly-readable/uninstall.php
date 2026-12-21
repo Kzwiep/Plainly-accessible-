@@ -12,3 +12,4 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 delete_option( 'plainly_readable_settings' );
 delete_post_meta_by_key( '_plainly_readable_score' );
 delete_post_meta_by_key( '_plainly_readable_grade' );
+delete_post_meta_by_key( '_plainly_readable_summary' );

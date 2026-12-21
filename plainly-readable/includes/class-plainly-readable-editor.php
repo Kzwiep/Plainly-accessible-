@@ -106,6 +106,34 @@ class Plainly_Readable_Editor {
 	}
 
 	/**
+	 * Swaps that depend on the sentence around them. The sidebar offers a
+	 * one-click swap only where it will still read correctly.
+	 *
+	 * @return array<string,string[]>
+	 */
+	public static function swap_rules() {
+		$rules = array(
+			// Always changed by hand.
+			'review'        => array( 'in addition to', 'objective', 'provide assistance' ),
+			// Swapped only where they are clearly verbs ("to request", not "a request").
+			'verbs'         => array( 'request', 'purchase', 'endeavor', 'endeavour' ),
+			// Swapped only at the start of a sentence.
+			'sentenceStart' => array( 'therefore', 'nevertheless' ),
+			// Not swapped after "a", "the", "your" and similar.
+			'noDeterminer'  => array( 'additional', 'sufficient', 'numerous' ),
+			// Not swapped after "a" or "an".
+			'noArticle'     => array( 'optimal' ),
+		);
+
+		/**
+		 * Filter the one-click swap rules. All phrases are lowercase.
+		 *
+		 * @param array<string,string[]> $rules Rules.
+		 */
+		return (array) apply_filters( 'plainly_readable_swap_rules', $rules );
+	}
+
+	/**
 	 * Enqueue sidebar scripts.
 	 */
 	public static function enqueue() {
@@ -124,9 +152,17 @@ class Plainly_Readable_Editor {
 		);
 
 		wp_enqueue_script(
+			'plainly-readable-swaps',
+			PLAINLY_READABLE_URL . 'assets/js/swaps.js',
+			array( 'plainly-readable-analyzer' ),
+			PLAINLY_READABLE_VERSION,
+			true
+		);
+
+		wp_enqueue_script(
 			'plainly-readable-sidebar',
 			PLAINLY_READABLE_URL . 'assets/js/sidebar.js',
-			array( 'plainly-readable-analyzer', 'wp-hooks', 'wp-plugins', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-i18n', 'wp-block-editor', 'wp-compose' ),
+			array( 'plainly-readable-analyzer', 'plainly-readable-swaps', 'wp-a11y', 'wp-rich-text', 'wp-hooks', 'wp-plugins', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-i18n', 'wp-block-editor', 'wp-compose' ),
 			PLAINLY_READABLE_VERSION,
 			true
 		);
@@ -146,6 +182,8 @@ class Plainly_Readable_Editor {
 			'maxSentenceWords'  => (int) $settings['max_sentence_words'],
 			'maxParagraphWords' => (int) $settings['max_paragraph_words'],
 			'wordyPhrases'      => self::wordy_phrases(),
+			'swapRules'         => self::swap_rules(),
+			'summary'           => Plainly_Readable_Summary::supported( $screen->post_type ) ? array( 'place' => Plainly_Readable_Summary::place( 0 ) ) : null,
 			'settingsUrl'       => current_user_can( 'manage_options' ) ? admin_url( 'options-general.php?page=plainly-readable' ) : '',
 		);
 

@@ -14,6 +14,7 @@
 	var Fragment = wp.element.Fragment;
 	var useState = wp.element.useState;
 	var useEffect = wp.element.useEffect;
+	var useRef = wp.element.useRef;
 	var useSelect = wp.data.useSelect;
 	var dispatch = wp.data.dispatch;
 	var __ = wp.i18n.__;
@@ -21,6 +22,7 @@
 	var sprintf = wp.i18n.sprintf;
 	var PanelBody = wp.components.PanelBody;
 	var Button = wp.components.Button;
+	var TextareaControl = wp.components.TextareaControl;
 
 	// WP 6.6+ exposes these on wp.editor; older versions on wp.editPost.
 	var source = ( wp.editor && wp.editor.PluginSidebar ) ? wp.editor : wp.editPost;
@@ -92,8 +94,101 @@
 		dispatch( 'core/block-editor' ).selectBlock( clientId );
 	}
 
+	/**
+	 * Edits for an item's one-click swap, or null when it needs a person.
+	 */
+	function swapPlan( item ) {
+		if ( ! PR.swaps || ! item.suggestion || item.source === undefined ) {
+			return null;
+		}
+		var editor = wp.data.select( 'core/block-editor' );
+		if ( editor.getBlockEditingMode && editor.getBlockEditingMode( item.id ) === 'disabled' ) {
+			return null;
+		}
+		return PR.swaps.plan( item.source, item.index, item.match, item.suggestion, config.swapRules );
+	}
+
+	/**
+	 * Swap phrases in the post, keeping bold, links and other formatting.
+	 * Everything changes in one step, so one Undo puts it all back.
+	 *
+	 * @param {Array} items Items with id, match, suggestion and index.
+	 * @return {number} How many were changed.
+	 */
+	function applySwaps( items ) {
+		var RT = wp.richText;
+		var byBlock = {};
+		var count = 0;
+		items.forEach( function ( item ) {
+			( byBlock[ item.id ] = byBlock[ item.id ] || [] ).push( item );
+		} );
+		var changes = [];
+		Object.keys( byBlock ).forEach( function ( id ) {
+			var block = wp.data.select( 'core/block-editor' ).getBlock( id );
+			var def = block && TEXT_BLOCKS[ block.name ];
+			if ( ! def ) {
+				return;
+			}
+			var original = block.attributes[ def.attr ];
+			var spaces = block.name === 'core/preformatted' || block.name === 'core/verse';
+			var value = RT.create( { html: String( original ), preserveWhiteSpace: spaces } );
+			var changed = 0;
+			// Last one first, so earlier positions stay the same.
+			byBlock[ id ].slice().sort( function ( a, b ) { return b.index - a.index; } ).forEach( function ( item ) {
+				var at = PR.swaps.locate( value.text, item.match, item.index );
+				var edits = at === -1 ? null : PR.swaps.plan( value.text, at, item.match, item.suggestion, config.swapRules );
+				if ( ! edits ) {
+					return;
+				}
+				edits.forEach( function ( e ) {
+					var piece = RT.create( { text: e.insert } );
+					var formats = value.formats[ e.start ];
+					if ( formats ) {
+						for ( var i = 0; i < e.insert.length; i++ ) {
+							piece.formats[ i ] = formats;
+						}
+					}
+					value = RT.insert( value, piece, e.start, e.end );
+				} );
+				changed++;
+			} );
+			if ( changed ) {
+				var html = RT.toHTMLString( { value: value, preserveWhiteSpace: spaces } );
+				var attrs = {};
+				// WP 6.5+ keeps rich text as an object; older versions use a string.
+				attrs[ def.attr ] = typeof original !== 'string' && RT.RichTextData ? RT.RichTextData.fromHTMLString( html, { preserveWhiteSpace: spaces } ) : html;
+				changes.push( { id: id, attrs: attrs } );
+				count += changed;
+			}
+		} );
+		if ( changes.length ) {
+			var attributes = {};
+			changes.forEach( function ( c ) { attributes[ c.id ] = c.attrs; } );
+			dispatch( 'core/block-editor' ).updateBlockAttributes( Object.keys( attributes ), attributes, true );
+		}
+		return count;
+	}
+
+	// Add-ons (such as Pro) can offer to swap several at once.
+	PR.swapPlan = swapPlan;
+
+	function swapOne( item ) {
+		var cut = PR.swaps.isCut( item.suggestion );
+		var done = applySwaps( [ item ] );
+		wp.a11y.speak( ! done
+			? __( 'That text has changed. Please edit it by hand.', 'plainly-readable' )
+			: ( cut
+				/* translators: %s: the phrase that was removed. */
+				? sprintf( __( 'Removed “%s”.', 'plainly-readable' ), item.match )
+				/* translators: 1: old phrase, 2: new phrase. */
+				: sprintf( __( 'Changed “%1$s” to “%2$s”.', 'plainly-readable' ), item.match, item.suggestion ) ) );
+		return done;
+	}
+
 	// Add-ons can let writers dismiss a single warning ("Ignore this one").
 	var IGNORE_META = '_plainly_readable_ignored';
+
+	var SUMMARY_META = '_plainly_readable_summary';
 
 	function issueKey( kind, item ) {
 		return kind + ':' + String( item.match || item.text || item.count ).toLowerCase().replace( /\s+/g, ' ' ).slice( 0, 120 );
@@ -109,23 +204,42 @@
 			props.items.map( function ( item, i ) {
 				return el(
 					'li',
-					{ key: i, className: props.onIgnore ? 'pr-issue-row' : undefined },
+					{ key: i, className: 'pr-issue-row' },
 					el(
 						Button,
 						{ className: 'pr-issue', onClick: function () { goTo( item.id ); } },
 						el( 'span', { className: 'pr-issue__text' }, props.renderText( item ) ),
 						el( 'span', { className: 'pr-issue__meta' }, props.renderMeta( item ) )
 					),
-					props.onIgnore ? el(
-						Button,
-						{
-							variant: 'link',
-							className: 'pr-ignore',
-							onClick: function () { props.onIgnore( item ); },
-							/* translators: %s: the text of the warning. */
-							'aria-label': sprintf( __( 'Ignore: %s', 'plainly-readable' ), truncate( props.renderText( item ), 60 ) )
-						},
-						__( 'Ignore', 'plainly-readable' )
+					swapPlan( item ) || props.onIgnore ? el(
+						'div',
+						{ className: 'pr-actions' },
+						swapPlan( item ) ? el(
+							Button,
+							{
+								variant: 'secondary',
+								size: 'small',
+								className: 'pr-swap',
+								onClick: function () { props.onSwap( item ); },
+								'aria-label': PR.swaps.isCut( item.suggestion )
+									/* translators: %s: the phrase to remove. */
+									? sprintf( __( 'Cut it: remove “%s”', 'plainly-readable' ), item.match )
+									/* translators: 1: old phrase, 2: new phrase. */
+									: sprintf( __( 'Use this: change “%1$s” to “%2$s”', 'plainly-readable' ), item.match, item.suggestion )
+							},
+							PR.swaps.isCut( item.suggestion ) ? __( 'Cut it', 'plainly-readable' ) : __( 'Use this', 'plainly-readable' )
+						) : null,
+						props.onIgnore ? el(
+							Button,
+							{
+								variant: 'link',
+								className: 'pr-ignore',
+								onClick: function () { props.onIgnore( item ); },
+								/* translators: %s: the text of the warning. */
+								'aria-label': sprintf( __( 'Ignore: %s', 'plainly-readable' ), truncate( props.renderText( item ), 60 ) )
+							},
+							__( 'Ignore', 'plainly-readable' )
+						) : null
 					) : null
 				);
 			} )
@@ -134,9 +248,44 @@
 
 	function Section( props ) {
 		var count = props.items.length;
+		var ref = useRef( null );
+		var refocus = useRef( false );
+
+		// The swapped item leaves the list, so move focus to the next one.
+		useEffect( function () {
+			if ( ! refocus.current || ! ref.current ) {
+				return;
+			}
+			refocus.current = false;
+			var next = ref.current.querySelector( '.pr-swap' ) || ref.current.querySelector( '.components-panel__body-toggle' );
+			if ( next ) {
+				next.focus();
+			}
+		}, [ props.items.map( function ( i ) { return i.id + ':' + i.index + ':' + i.match; } ).join( '|' ) ] );
+
+		function onSwap( item ) {
+			// Wait for the list to catch up before taking another click.
+			if ( ! refocus.current ) {
+				refocus.current = swapOne( item ) > 0;
+			}
+		}
+		function swapMany( items ) {
+			if ( refocus.current ) {
+				return;
+			}
+			var done = applySwaps( items );
+			refocus.current = done > 0;
+			/* translators: %d: number of phrases changed. */
+			wp.a11y.speak( sprintf( _n( 'Changed %d phrase.', 'Changed %d phrases.', done, 'plainly-readable' ), done ) );
+		}
+		var actions = ( count && wp.hooks && wp.hooks.applyFilters )
+			? wp.hooks.applyFilters( 'plainlyReadable.sectionActions', null, props.kind, props.items, swapMany )
+			: null;
+
 		return el(
 			PanelBody,
 			{
+				ref: ref,
 				title: el(
 					Fragment,
 					null,
@@ -146,7 +295,8 @@
 				initialOpen: props.initialOpen && count > 0
 			},
 			props.help ? el( 'p', { className: 'pr-help' }, props.help ) : null,
-			el( IssueList, props )
+			actions,
+			el( IssueList, Object.assign( {}, props, { onSwap: onSwap } ) )
 		);
 	}
 
@@ -166,7 +316,7 @@
 				/* translators: %d: target grade level. */
 				__( 'Above your target of grade %d. Try the fixes below.', 'plainly-readable' ),
 				target
-			);
+			) + ( props.suggestSummary ? ' ' + __( 'If the topic has to stay complex, add a plain-language summary.', 'plainly-readable' ) : '' );
 
 		return el(
 			'div',
@@ -231,6 +381,48 @@
 		);
 	}
 
+	/**
+	 * A short, simple version of the page, shown to visitors.
+	 */
+	function SummaryPanel( props ) {
+		var text = props.value;
+		var res = text.trim() ? PR.analyze( [ { id: 'summary', text: text, kind: 'paragraph' } ], config ) : null;
+		var note = '';
+		if ( res && res.words ) {
+			/* translators: %d: number of words. */
+			note = sprintf( _n( '%d word,', '%d words,', res.words, 'plainly-readable' ), res.words ) + ' ' + ( res.grade < 1
+				? __( 'below grade 1.', 'plainly-readable' )
+				/* translators: %s: grade level number. */
+				: sprintf( __( 'grade %s.', 'plainly-readable' ), res.grade.toFixed( 1 ) ) ) + ' ' + ( res.grade <= target
+				? __( 'Easy to read.', 'plainly-readable' )
+				/* translators: %d: target grade level. */
+				: sprintf( __( 'Above your target of grade %d. Try shorter sentences and everyday words.', 'plainly-readable' ), target ) );
+		}
+		var where = {
+			before: __( 'Visitors see this before the content.', 'plainly-readable' ),
+			after: __( 'Visitors see this after the content.', 'plainly-readable' ),
+			off: __( 'Summaries are turned off on this site, so visitors won’t see this.', 'plainly-readable' )
+		}[ config.summary.place ];
+		return el(
+			PanelBody,
+			{ title: __( 'Plain-language summary', 'plainly-readable' ), initialOpen: !! text || props.needed },
+			el( 'p', { className: 'pr-help' }, __( 'For a page that has to stay complex, give readers the main points in a few short sentences.', 'plainly-readable' ) + ' ' + where ),
+			el( TextareaControl, {
+				__nextHasNoMarginBottom: true,
+				label: __( 'Summary', 'plainly-readable' ),
+				rows: 6,
+				value: text,
+				maxLength: 3000,
+				onChange: function ( v ) {
+					var meta = {};
+					meta[ SUMMARY_META ] = v;
+					dispatch( 'core/editor' ).editPost( { meta: meta } );
+				}
+			} ),
+			note ? el( 'p', { className: 'pr-summary-note' }, note ) : null
+		);
+	}
+
 	function ReadabilityPanel() {
 		var blocks = useSelect( function ( select ) {
 			return select( 'core/block-editor' ).getBlocks();
@@ -242,6 +434,14 @@
 			}
 			var meta = select( 'core/editor' ).getEditedPostAttribute( 'meta' ) || {};
 			return meta[ IGNORE_META ] || '';
+		}, [] );
+
+		var summary = useSelect( function ( select ) {
+			if ( ! config.summary ) {
+				return null;
+			}
+			var meta = select( 'core/editor' ).getEditedPostAttribute( 'meta' );
+			return meta && meta[ SUMMARY_META ] !== undefined ? String( meta[ SUMMARY_META ] ) : null;
 		}, [] );
 
 		var state = useState( null );
@@ -328,8 +528,9 @@
 		return el(
 			'div',
 			{ className: 'pr-panel' },
-			el( ScoreCard, { result: result, issueCount: issueCount } ),
+			el( ScoreCard, { result: result, issueCount: issueCount, suggestSummary: summary === '' } ),
 			shown( 'longSentences' ) && el( Section, {
+				kind: 'longSentences',
 				onIgnore: onIgnoreFor( 'longSentences' ),
 				title: __( 'Long sentences', 'plainly-readable' ),
 				items: iss.longSentences,
@@ -347,6 +548,7 @@
 				}
 			} ),
 			shown( 'wordy' ) && el( Section, {
+				kind: 'wordy',
 				onIgnore: onIgnoreFor( 'wordy' ),
 				title: __( 'Wordy phrases', 'plainly-readable' ),
 				items: iss.wordy,
@@ -360,6 +562,7 @@
 				}
 			} ),
 			shown( 'passive' ) && el( Section, {
+				kind: 'passive',
 				onIgnore: onIgnoreFor( 'passive' ),
 				title: __( 'Passive voice', 'plainly-readable' ),
 				items: iss.passive,
@@ -369,6 +572,7 @@
 				renderMeta: function ( i ) { return '“' + i.match + '”'; }
 			} ),
 			shown( 'longParagraphs' ) && el( Section, {
+				kind: 'longParagraphs',
 				onIgnore: onIgnoreFor( 'longParagraphs' ),
 				title: __( 'Long paragraphs', 'plainly-readable' ),
 				items: iss.longParagraphs,
@@ -381,6 +585,7 @@
 				}
 			} ),
 			shown( 'headings' ) && el( Section, {
+				kind: 'headings',
 				onIgnore: onIgnoreFor( 'headings' ),
 				title: __( 'Missing headings', 'plainly-readable' ),
 				items: iss.headings,
@@ -399,6 +604,7 @@
 			extraChecks.map( function ( x ) {
 				return el( Section, {
 					key: x.check.kind,
+					kind: x.check.kind,
 					onIgnore: onIgnoreFor( x.check.kind ),
 					title: x.check.title,
 					items: x.items,
@@ -409,6 +615,7 @@
 					renderMeta: function ( i ) { return i.meta || ''; }
 				} );
 			} ),
+			summary !== null ? el( SummaryPanel, { value: summary, needed: result.grade > target } ) : null,
 			ignored.length ? el(
 				'p',
 				{ className: 'pr-footer' },

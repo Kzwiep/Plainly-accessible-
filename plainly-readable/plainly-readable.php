@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Plainly Readable
- * Description:       Plain-language checks in the block editor: reading level, long sentences, passive voice and wordy phrases, with simpler alternatives.
- * Version:           1.0.0
+ * Description:       Plain-language checks in the block editor: reading level, long sentences, passive voice and wordy phrases, with one-click swaps and a plain-language summary for harder pages.
+ * Version:           1.1.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            kzwiep
@@ -18,9 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLAINLY_READABLE_VERSION', '1.0.0' );
+define( 'PLAINLY_READABLE_VERSION', '1.1.0' );
 // Version of the hooks add-ons (such as Pro) rely on.
-define( 'PLAINLY_READABLE_API', 3 );
+define( 'PLAINLY_READABLE_API', 4 );
 define( 'PLAINLY_READABLE_FILE', __FILE__ );
 define( 'PLAINLY_READABLE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PLAINLY_READABLE_URL', plugin_dir_url( __FILE__ ) );
@@ -29,6 +29,7 @@ require_once PLAINLY_READABLE_DIR . 'includes/class-plainly-readable-analyzer.ph
 require_once PLAINLY_READABLE_DIR . 'includes/class-plainly-readable-settings.php';
 require_once PLAINLY_READABLE_DIR . 'includes/class-plainly-readable-editor.php';
 require_once PLAINLY_READABLE_DIR . 'includes/class-plainly-readable-columns.php';
+require_once PLAINLY_READABLE_DIR . 'includes/class-plainly-readable-summary.php';
 
 /**
  * Boot the plugin.
@@ -37,6 +38,7 @@ function plainly_readable_init() {
 	Plainly_Readable_Settings::init();
 	Plainly_Readable_Editor::init();
 	Plainly_Readable_Columns::init();
+	Plainly_Readable_Summary::init();
 
 	/**
 	 * Fires after Plainly Readable has loaded. Add-ons (such as Pro) hook in here.

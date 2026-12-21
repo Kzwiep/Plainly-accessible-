@@ -35,6 +35,7 @@ class Plainly_Readable_Settings {
 			'max_sentence_words' => 20,
 			'max_paragraph_words' => 120,
 			'post_types'         => array( 'post', 'page' ),
+			'summary_place'      => 'before',
 		);
 	}
 
@@ -80,6 +81,9 @@ class Plainly_Readable_Settings {
 		$out['target_grade']        = isset( $input['target_grade'] ) ? min( 16, max( 3, absint( $input['target_grade'] ) ) ) : $defaults['target_grade'];
 		$out['max_sentence_words']  = isset( $input['max_sentence_words'] ) ? min( 60, max( 8, absint( $input['max_sentence_words'] ) ) ) : $defaults['max_sentence_words'];
 		$out['max_paragraph_words'] = isset( $input['max_paragraph_words'] ) ? min( 400, max( 40, absint( $input['max_paragraph_words'] ) ) ) : $defaults['max_paragraph_words'];
+
+		$place                = isset( $input['summary_place'] ) ? sanitize_key( $input['summary_place'] ) : '';
+		$out['summary_place'] = array_key_exists( $place, Plainly_Readable_Summary::places() ) ? $place : $defaults['summary_place'];
 
 		$out['post_types'] = array();
 		if ( ! empty( $input['post_types'] ) && is_array( $input['post_types'] ) ) {
@@ -138,6 +142,17 @@ class Plainly_Readable_Settings {
 					<tr>
 						<th scope="row"><label for="pr-max-paragraph"><?php esc_html_e( 'Long paragraph limit (words)', 'plainly-readable' ); ?></label></th>
 						<td><input type="number" min="40" max="400" id="pr-max-paragraph" name="<?php echo esc_attr( $name ); ?>[max_paragraph_words]" value="<?php echo esc_attr( $s['max_paragraph_words'] ); ?>" class="small-text" /></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="pr-summary-place"><?php esc_html_e( 'Plain-language summary', 'plainly-readable' ); ?></label></th>
+						<td>
+							<select id="pr-summary-place" name="<?php echo esc_attr( $name ); ?>[summary_place]" aria-describedby="pr-summary-help">
+								<?php foreach ( Plainly_Readable_Summary::places() as $key => $label ) : ?>
+									<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $s['summary_place'], $key ); ?>><?php echo esc_html( $label ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description" id="pr-summary-help"><?php esc_html_e( 'Where visitors see the summary. It only shows on pages where you have written one, in the Plainly Readable sidebar.', 'plainly-readable' ); ?></p>
+						</td>
 					</tr>
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Check these content types', 'plainly-readable' ); ?></th>

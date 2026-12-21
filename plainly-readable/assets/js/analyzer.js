@@ -158,7 +158,7 @@
 					if ( simple[ m[ 0 ].toLowerCase() ] ) {
 						continue;
 					}
-					issues.wordy.push( { id: seg.id, match: m[ 0 ], suggestion: phrases[ m[ 0 ].toLowerCase() ] || '' } );
+					issues.wordy.push( { id: seg.id, match: m[ 0 ], suggestion: phrases[ m[ 0 ].toLowerCase() ] || '', source: text, index: m.index } );
 				}
 			}
 

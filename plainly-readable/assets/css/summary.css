@@ -1,0 +1,12 @@
+/* Plainly Readable – plain-language summary on the page. Uses the theme's own colors. */
+.plainly-readable-summary {
+	box-sizing: border-box;
+	margin-block: 1.5em;
+	padding: 1em 1.25em;
+	border: 1px solid currentColor;
+	border-inline-start-width: 6px;
+	border-radius: 4px;
+}
+.plainly-readable-summary__title { margin: 0 0 .5em; font-size: 1.25em; line-height: 1.3; }
+.plainly-readable-summary p { margin: 0 0 .75em; }
+.plainly-readable-summary p:last-child { margin-bottom: 0; }
