@@ -13,7 +13,7 @@
   dialog.setAttribute('aria-label', 'Screenshot, full size');
   dialog.innerHTML =
     '<button type="button" class="zoom-close">Close<span aria-hidden="true"> \u00d7</span></button>' +
-    '<figure><img alt=""><figcaption></figcaption></figure>';
+    '<figure><figcaption></figcaption><img alt=""></figure>';
   document.body.appendChild(dialog);
   var big = dialog.querySelector('img');
   var caption = dialog.querySelector('figcaption');
