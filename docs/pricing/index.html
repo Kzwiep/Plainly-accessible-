@@ -33,7 +33,8 @@ nav a:hover{text-decoration:underline}
 .product>h2{font-size:30px;margin:0 0 4px}
 .product>p.lede{color:var(--muted);margin:0;max-width:680px}
 .jump{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0}
-.jump a{font-weight:700}
+.jump a{font-weight:700;border:2px solid var(--blue,#2271b1);border-radius:999px;padding:8px 16px;text-decoration:none}
+.jump a:hover,.jump a:focus-visible{text-decoration:underline}
 .save{display:inline-block;background:#edfaef;color:#00691f;font-weight:700;font-size:14px;border-radius:999px;padding:2px 10px;margin:0 0 14px}
 .sites{color:var(--muted);margin:2px 0 14px}
 .price{font-size:42px;font-weight:800;line-height:1}
@@ -89,7 +90,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var
     <ul class="promises" aria-label="Our promises">
       <li>14-day free trial</li><li>No overlay</li><li>No surprise bills</li><li>30-day money back</li>
     </ul>
-    <p class="jump"><a href="#plainly-pro">Plainly Pro bundle</a> · <a href="#accessible-pro">Plainly Accessible Pro</a> · <a href="#readable-pro">Plainly Readable Pro</a></p>
+    <nav class="jump" aria-label="Jump to a plan"><a href="#plainly-pro">Plainly Pro bundle</a> <a href="#accessible-pro">Plainly Accessible Pro</a> <a href="#readable-pro">Plainly Readable Pro</a> <a href="#compare-all">Compare free and Pro</a></nav>
   </section>
 
   <section class="product" id="plainly-pro" aria-labelledby="plainly-pro-title">
@@ -199,45 +200,6 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var
     </article>
   </section>
 
-  <section class="free" aria-label="Free Plainly Accessible plugin">
-    <div>
-      <h3>Just want to check a page?</h3>
-      <p>The free plugin finds problems on any page and explains how to fix each one. Free forever, no sign-up.</p>
-    </div>
-    <a class="btn ghost" href="https://wordpress.org/plugins/plainly-accessible/">Get the free plugin</a>
-  </section>
-
-  <section class="section" aria-labelledby="compare">
-    <h3 id="compare">What’s in each version of Plainly Accessible</h3>
-    <div class="table-scroll">
-    <table>
-      <thead><tr><th scope="col">Feature</th><th scope="col" class="c">Free</th><th scope="col" class="c">Pro</th><th scope="col" class="c">Agency</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Check one page at a time</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Plain-English fix for every problem</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Shows which plugin or theme caused it</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Contrast fixer: suggests colours that pass</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Check before publishing (warns about problems)</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Five optional safe fixes for common theme problems</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Check the whole site in one click, including archives and the 404 page</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Scan history and a 30-day progress chart</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Problems by cause, with messages for theme and plugin authors</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Require fixes before publishing</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Highlight problems on the live page</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Image descriptions editor</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">PDF files check (tags, title, language)</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Ignore problems with notes and a log</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Accessibility statement builder</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Weekly check with an emailed summary</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">PDF report with your logo, notes, fix plan and hand checks</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">CSV download and WP-CLI commands</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Client sites overview</th><td class="c no">–<span class="sr"> not included</span></td><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Remove our credit line from reports</th><td class="c no">–<span class="sr"> not included</span></td><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
-        <tr><th scope="row">Number of sites</th><td class="c">Any</td><td class="c">1 or 5</td><td class="c">50</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </section>
   </section>
 
   <section class="product" id="readable-pro" aria-labelledby="readable-pro-title">
@@ -291,9 +253,57 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var
     </article>
   </section>
 
+  </section>
+
+  <section class="product" id="compare-all" aria-labelledby="compare-all-title">
+  <h2 id="compare-all-title">Free or Pro: what's in each version</h2>
+  <section class="free" aria-label="Free Plainly Accessible plugin">
+    <div>
+      <h3>Plainly Accessible: just want to check a page?</h3>
+      <p>The free plugin finds problems on any page and explains how to fix each one. Free forever, no sign-up.</p>
+    </div>
+    <a class="btn ghost" href="https://wordpress.org/plugins/plainly-accessible/">Get the free plugin</a>
+  </section>
+
+  <section class="section" aria-labelledby="compare">
+    <h3 id="compare">What’s in each version of Plainly Accessible</h3>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Feature</th><th scope="col" class="c">Free</th><th scope="col" class="c">Pro</th><th scope="col" class="c">Agency</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Check one page at a time</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Plain-English fix for every problem</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Shows which plugin or theme caused it</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Contrast fixer: suggests colours that pass</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Check before publishing (warns about problems)</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Optional safe fixes for common theme problems (11 free, 7 more in Pro)</th><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Check the whole site in one click, including archives and the 404 page</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Seven extra safe fixes, including labels for form plugins</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Stylesheet and HTML code checks</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Section 508 as well as WCAG 2.2 and 2.1</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Multisite: one overview of every site in your network</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Scan history and a 30-day progress chart</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Problems by cause, with messages for theme and plugin authors</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Require fixes before publishing</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Highlight problems on the live page</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Image descriptions editor</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">PDF files check (tags, title, language)</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Ignore problems with notes and a log</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Accessibility statement builder</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Weekly check with an emailed summary</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">PDF report with your logo, notes, fix plan and hand checks</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">CSV download and WP-CLI commands</th><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Client sites overview</th><td class="c no">–<span class="sr"> not included</span></td><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Remove our credit line from reports</th><td class="c no">–<span class="sr"> not included</span></td><td class="c no">–<span class="sr"> not included</span></td><td class="c yes">✓<span class="sr"> included</span></td></tr>
+        <tr><th scope="row">Number of sites</th><td class="c">Any</td><td class="c">1 or 5</td><td class="c">50</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
   <section class="free" aria-label="Free Plainly Readable plugin">
     <div>
-      <h3>Just want to check one post?</h3>
+      <h3>Plainly Readable: just want to check one post?</h3>
       <p>The free plugin shows your reading level as you write and points out what to change. Free forever, no sign-up.</p>
     </div>
     <a class="btn ghost" href="https://wordpress.org/plugins/plainly-readable/">Get the free plugin</a>
