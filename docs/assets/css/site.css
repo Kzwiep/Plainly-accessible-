@@ -90,7 +90,7 @@ a.card h3 { color: var(--brand); }
 .shots { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
 .shots figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
 .shots img { border-radius: 8px; display: block; }
-.shots figcaption { font-size: 16px; color: var(--muted); padding: 12px 4px 2px; }
+.shots figcaption { font-size: 16px; color: var(--muted); padding: 2px 4px 12px; text-align: center; }
 
 .compare { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 17px; }
 .compare th, .compare td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -160,7 +160,7 @@ a.card h3 { color: var(--brand); }
 /* Plainly Readable page */
 .shot-wide { margin: 8px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
 .shot-wide img { display: block; width: 100%; height: auto; border-radius: 8px; }
-.shot-wide figcaption { font-size: 16px; color: var(--muted); padding: 12px 4px 2px; }
+.shot-wide figcaption { font-size: 16px; color: var(--muted); padding: 2px 4px 12px; text-align: center; }
 .readable-split { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; }
 .shot-tall { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; box-shadow: 0 18px 40px rgba(19, 94, 150, 0.12); }
 .shot-tall img { display: block; width: 100%; height: auto; border-radius: 6px; }
@@ -233,3 +233,21 @@ a.card h3 { color: var(--brand); }
 
 .trial-line { margin: 14px 0 0; color: var(--muted); }
 .trial-line a { font-weight: 600; }
+
+/* Screenshots open full size */
+.zoom-btn { display: block; position: relative; width: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: inherit; font: inherit; text-align: inherit; }
+.zoom-btn img { display: block; }
+.zoom-hint { position: absolute; right: 10px; bottom: 10px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; line-height: 1; padding: 8px 11px; border-radius: 999px; opacity: 0.88; }
+.zoom-btn:hover .zoom-hint, .zoom-btn:focus-visible .zoom-hint { opacity: 1; background: var(--brand); }
+.zoom-dialog { width: min(96vw, 1500px); max-width: none; max-height: 94vh; padding: 0; border: 0; border-radius: var(--radius); background: var(--card); color: var(--ink); overflow: auto; }
+.zoom-dialog::backdrop { background: rgba(10, 16, 22, 0.82); }
+.zoom-dialog figure { margin: 0; padding: 56px 18px 18px; }
+.zoom-dialog img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.zoom-dialog figcaption { font-size: 16px; color: var(--muted); padding: 0 2px 12px; text-align: center; }
+.zoom-close { position: sticky; top: 10px; float: right; margin: 10px 10px -46px 0; z-index: 1; background: var(--ink); color: #fff; border: 0; border-radius: 999px; padding: 9px 16px; font: 700 16px/1 var(--font); cursor: pointer; }
+.zoom-close:hover { background: var(--brand); }
+.zoom-open { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .zoom-dialog[open] { animation: zoom-in 0.18s ease-out; }
+  @keyframes zoom-in { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: none; } }
+}
