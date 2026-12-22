@@ -1,4 +1,4 @@
-=== Plainly Readable ===
+=== Plainly Readable – Readability Checker ===
 Contributors: kzwiep
 Tags: readability, plain language, accessibility, writing, content
 Requires at least: 6.3
@@ -89,6 +89,7 @@ Yes. Developers can use the `plainly_readable_wordy_phrases` filter.
 = 1.1.0 =
 * New: "Use this" buttons swap a wordy phrase for a plainer one, keeping your formatting.
 * New: plain-language summaries for pages that have to stay complex, shown before or after the content.
+* Better: words like "request" are no longer flagged when they name a thing, as in "a request".
 
 = 1.0.0 =
 * First release.

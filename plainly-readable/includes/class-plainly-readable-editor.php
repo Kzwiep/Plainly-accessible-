@@ -123,6 +123,8 @@ class Plainly_Readable_Editor {
 			'noDeterminer'  => array( 'additional', 'sufficient', 'numerous' ),
 			// Not swapped after "a" or "an".
 			'noArticle'     => array( 'optimal' ),
+			// Plain words when they name a thing ("a request"), so not flagged there.
+			'nouns'         => array( 'request', 'purchase' ),
 		);
 
 		/**

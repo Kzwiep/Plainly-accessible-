@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Plainly Readable
+ * Plugin Name:       Plainly Readable – Readability Checker
  * Description:       Plain-language checks in the block editor: reading level, long sentences, passive voice and wordy phrases, with one-click swaps and a plain-language summary for harder pages.
  * Version:           1.1.0
  * Requires at least: 6.3

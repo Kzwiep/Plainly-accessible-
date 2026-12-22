@@ -100,6 +100,8 @@
 		var maxParagraph = options.maxParagraphWords || 120;
 		var headingGap = options.headingGap || 300;
 		var phrases = options.wordyPhrases || {};
+		// Plain nouns after "a", "the", "your" and similar ("a request"), so only flagged as verbs.
+		var nouns = ( options.swapRules && options.swapRules.nouns ) || [];
 		// Words the site treats as plain (brand names, technical terms everyone knows).
 		var simple = {};
 		( options.simpleWords || [] ).forEach( function ( w ) { simple[ String( w ).toLowerCase() ] = true; } );
@@ -156,6 +158,9 @@
 				phraseRe.lastIndex = 0;
 				while ( ( m = phraseRe.exec( text ) ) !== null ) {
 					if ( simple[ m[ 0 ].toLowerCase() ] ) {
+						continue;
+					}
+					if ( nouns.indexOf( m[ 0 ].toLowerCase() ) !== -1 && /(?:^|[^\w-])(?:an?|the|this|that|my|your|our|their|his|her|its|one|each|every|any|no)\s+$/i.test( text.slice( 0, m.index ) ) ) {
 						continue;
 					}
 					issues.wordy.push( { id: seg.id, match: m[ 0 ], suggestion: phrases[ m[ 0 ].toLowerCase() ] || '', source: text, index: m.index } );
