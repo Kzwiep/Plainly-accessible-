@@ -54,7 +54,7 @@
 .plainly-linked-form .plainly-linked-buttons { margin-top: 10px; }
 .plainly-linked .plainly-linked-status { flex: 1 1 100%; max-width: none; margin: 0; padding: 10px 14px; background: #f0f6fc; border-radius: 8px; }
 .plainly-linked .plainly-linked-status.is-error { background: #fcf0f1; }
-.plainly-linked-status .button { margin-left: 10px; }
+.plainly-linked-status .button { margin-left: 10px; vertical-align: middle; }
 .plainly-linked-item-buttons { margin-top: 14px; }
 .plainly-linked-item details { margin-top: 12px; }
 .plainly-linked-item summary { cursor: pointer; color: #2271b1; }
