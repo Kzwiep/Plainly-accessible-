@@ -175,6 +175,7 @@ class Plainly_Readable_Settings {
 				</table>
 				<?php submit_button(); ?>
 			</form>
+			<?php Plainly_Readable_Upgrade::settings_section(); ?>
 		</div>
 		<?php
 	}

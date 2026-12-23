@@ -4,7 +4,7 @@ Tags: accessibility, accessibility checker, ada, wcag, alt text
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Check your WordPress site for WCAG and ADA accessibility problems, and fix each 
 
 == Description ==
 
-**For site owners and the people who build their sites.** Plainly Accessible is a WordPress accessibility checker. It checks your pages against WCAG 2.2 and 2.1 (levels A and AA), the standard behind the ADA and the European Accessibility Act, and finds common accessibility problems, the kind that make a site hard to use for people who are blind, have low vision, or use a keyboard instead of a mouse, or touchscreen. Then it explains each one in plain English: what is wrong, who it affects, and exactly how to fix it in WordPress.
+**For site owners and the people who build their sites.** Plainly Accessible is a WordPress accessibility checker and scanner. It tests your website's pages against WCAG 2.2 and 2.1 (levels A and AA), the standard behind the ADA and the European Accessibility Act (EAA), and finds common accessibility (a11y) problems, the kind that make a site hard to use for people with disabilities, such as people who use a screen reader, have low vision, or use a keyboard instead of a mouse or touchscreen.Then it explains each one in plain English: what is wrong, who it affects, and exactly how to fix it in WordPress.
 
 No overlay. No false promise of instant compliance. Just real problems, found and explained, so you can fix them.
 
@@ -25,13 +25,25 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * Problems in your menu, header, footer or sidebar are marked as shared, so you know one fix there fixes every page.
 * Password-protected pages are checked properly: you see the real page, not the password form.
 * When a theme or plugin causes a problem, you get a ready-to-send message for its author, with all the technical details filled in.
-* Contrast fixer: for text that is hard to read, it suggests the nearest text or background colour that passes, in the same colour family.
+* Contrast fixer: for text that is hard to read, it suggests the nearest text or background color that passes, in the same color family.
 * Check before publishing: when you click Publish in the block editor, the draft is checked and any problems in the content are listed with how to fix them.
 * Eleven optional safe fixes for common theme problems: a "Skip to content" link, a visible keyboard outline, names for the search box and comment fields, pinch-to-zoom on phones, the page language, a warning on links that open a new tab, post titles on "Read more" links, titles for embedded videos and maps, names for icon-only social links, underlined links in your content, and calmer animations for people who ask for less motion. All are off until you turn them on.
 * A short hand-checklist that covers what automated tools cannot detect.
 * Private by design: checks run in your own browser. No page content is sent anywhere.
 * Lightweight: nothing is added to your public site unless you turn on a safe fix, and those are a few lines of code each.
 * Works with any theme and page builder, including the block editor, Elementor, Divi, Beaver Builder and WooCommerce shop pages.
+
+= Problems it finds =
+
+* Missing alt text on images
+* Low color contrast between text and its background
+* Form fields with no label
+* Links and buttons a screen reader can't name, such as icon-only links
+* Lists and tables built in a way screen readers can't follow
+* A missing page title or page language
+* Embedded videos and maps with no title
+* ARIA mistakes in menus, tabs and pop-ups
+* Zoom turned off on phones
 
 = Who it is for =
 
@@ -47,7 +59,7 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * **Shared parts of your site**: problems in your menu, header, footer or sidebar, listed once with where to fix them, so one fix clears every page.
 * **Scan history**, so you can see whether each page is getting better or worse.
 * **One-click image descriptions**: add missing alternative text to images across your site from one screen.
-* **Branded PDF reports** with your logo and colour, a note to your client and an optional hand-checks page.
+* **Branded PDF reports** with your logo and color, a note to your client and an optional hand-checks page.
 * **Ignore problems you have reviewed**, with a note and a log of who ignored what and why.
 * **Accessibility column** on your Posts and Pages lists, a 30-day progress chart and CSV export.
 * **Accessibility statement builder** that writes a plain-English statement from your latest checks.
@@ -81,9 +93,13 @@ Automated checks find only part of all accessibility problems. This plugin helps
 
 No tool can do that alone. Automated checks catch part of all issues; the hand-check list on the results screen covers the rest. Plainly Accessible shows you what to fix and how.
 
+= Can I use it for a website accessibility audit? =
+
+It's a good first step. The results give you a list of what to fix, and the hand-check list covers things no scanner can judge, such as whether a page makes sense in a screen reader. A full audit also needs testing by people.
+
 = Is this an accessibility overlay? =
 
-No. Overlays add a widget to your site that tries to patch problems as visitors arrive. Plainly Accessible finds the problems so you can fix them at the source, which is what actually helps visitors. The optional safe fixes are not a widget either: each one corrects a specific piece of your theme's code, and they are all off until you turn them on.
+No. Overlays add a widget or toolbar to your site that tries to patch problems as visitors arrive. Plainly Accessible finds the problems so you can fix them at the source, which is what actually helps visitors. The optional safe fixes are not a widget either: each one corrects a specific piece of your theme's code, and they are all off until you turn them on.
 
 = Does it work with page builders like Elementor or Divi? =
 
@@ -97,7 +113,7 @@ Online checkers list technical rule codes. Plainly Accessible explains each prob
 
 No. Checks only run when you start one from your dashboard or click Publish. Unless you turn on a safe fix, nothing is added to the pages your visitors see; each safe fix adds only a few lines.
 
-= Does it help with the ADA, Section 508 or the European Accessibility Act? =
+= Does it help with ADA compliance, Section 508 or the European Accessibility Act (EAA)? =
 
 These rules point to WCAG, mostly WCAG 2.1 level AA. Plainly Accessible checks for the WCAG problems that can be found automatically and shows you how to fix them, and the hand-check list helps with the rest. It is a tool for finding and fixing problems, not a legal guarantee, and no plugin can promise compliance on its own.
 
@@ -107,7 +123,7 @@ Yes. Pick any published shop, product, cart or checkout page and check it like a
 
 = Can it check a page before I publish it? =
 
-Yes. In the block editor, clicking Publish checks the draft and lists problems in the page content. You can also run the check any time from the Accessibility panel in the editor sidebar, or turn it off in Accessibility > Settings.
+Yes. In the block editor (Gutenberg), clicking Publish checks the draft and lists problems in the page content. You can also run the check any time from the Accessibility panel in the editor sidebar, or turn it off in Accessibility > Settings.
 
 = Does it send my content anywhere? =
 
@@ -125,6 +141,9 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 4. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.7.2 =
+* Clearer plugin description, a list of the problems it finds, and a new answer to a common question.
 
 = 1.7.1 =
 * Six new optional safe fixes: a hidden "(opens in a new tab)" note on links that open a new tab, the post title on "Read more" links, titles for embedded videos and maps, names for icon-only social links, underlined links in your content, and calmer animations for visitors who have turned on "Reduce motion". That makes eleven, all off until you turn them on.

@@ -423,6 +423,54 @@
 		);
 	}
 
+	/**
+	 * A short note about Pro and its free trial, under the results.
+	 */
+	function UpgradeNote( props ) {
+		var hiddenState = useState( false );
+		if ( hiddenState[ 0 ] || ! config.upgrade ) {
+			return null;
+		}
+		var u = config.upgrade;
+		function newTab() {
+			return el( 'span', { className: 'screen-reader-text' }, ' ' + __( '(opens in a new tab)', 'plainly-readable' ) );
+		}
+		return el(
+			'div',
+			{ className: 'pr-upgrade' },
+			el( 'h2', { className: 'pr-upgrade__title' }, __( 'Check your whole site with Pro', 'plainly-readable' ) ),
+			el( 'p', null, props.hard
+				? __( 'This page is above your target. Pro finds every other page that is too, hardest first, and emails you a weekly summary.', 'plainly-readable' )
+				: __( 'This page is on target. Pro checks every post and page in one click, shows the hardest ones first, and emails you a weekly summary.', 'plainly-readable' ) ),
+			el(
+				'p',
+				null,
+				el( 'a', { className: 'components-button is-secondary', href: u.trialUrl, target: '_blank', rel: 'noopener noreferrer' },
+					/* translators: %d: number of days. */
+					sprintf( __( 'Try Pro free for %d days', 'plainly-readable' ), u.trialDays ), newTab() )
+			),
+			el( 'p', { className: 'pr-help' }, __( 'No card needed.', 'plainly-readable' ) ),
+			el(
+				'p',
+				{ className: 'pr-upgrade__more' },
+				el( 'a', { href: u.proUrl, target: '_blank', rel: 'noopener noreferrer' }, __( 'See what is in Pro', 'plainly-readable' ), newTab() ),
+				el( Button, {
+					variant: 'link',
+					onClick: function () {
+						config.upgrade = null;
+						hiddenState[ 1 ]( true );
+						if ( window.fetch ) {
+							window.fetch( u.hideUrl, { credentials: 'same-origin' } );
+						}
+						if ( wp.a11y && wp.a11y.speak ) {
+							wp.a11y.speak( __( 'Hidden for 30 days.', 'plainly-readable' ) );
+						}
+					}
+				}, __( 'Not now', 'plainly-readable' ) )
+			)
+		);
+	}
+
 	function ReadabilityPanel() {
 		var blocks = useSelect( function ( select ) {
 			return select( 'core/block-editor' ).getBlocks();
@@ -616,6 +664,7 @@
 				} );
 			} ),
 			summary !== null ? el( SummaryPanel, { value: summary, needed: result.grade > target } ) : null,
+			result.tooShort ? null : el( UpgradeNote, { hard: result.grade > target } ),
 			ignored.length ? el(
 				'p',
 				{ className: 'pr-footer' },

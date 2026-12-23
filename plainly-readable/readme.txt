@@ -4,7 +4,7 @@ Tags: readability, plain language, accessibility, writing, content
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Write clearer posts. See your reading level as you type, and get plain-language 
 
 == Description ==
 
-Plainly Readable helps you write content that more people can understand. It adds a sidebar to the block editor that checks your writing as you go.
+Plainly Readable is a readability checker for WordPress. It helps you write content that more people can understand, in plain English. It adds a sidebar to the block editor (Gutenberg) that tests your writing as you go, with no account and no copying text into another tool.
 
 **What it checks**
 
@@ -24,6 +24,8 @@ Plainly Readable helps you write content that more people can understand. It add
 * **Missing headings** – long stretches with no heading.
 
 Click any issue to jump straight to that block.
+
+It also shows your word count, reading time and average sentence length.
 
 **One-click word swaps**
 
@@ -45,6 +47,25 @@ Clear writing helps everyone, including people with cognitive disabilities, peop
 
 Plainly Readable does all its checks inside your own site. It sends nothing to any outside service. It adds nothing to the public side of your site unless you write a plain-language summary.
 
+**Who it is for**
+
+* **Site owners and bloggers** who want visitors to understand a page the first time they read it.
+* **Schools, nonprofits, health and government sites** that write for the general public.
+* **Editors, freelancers and agencies** who look after other people's writing.
+
+**Plainly Readable Pro**
+
+[Plainly Readable Pro](https://plainlyplugins.com/pricing/#readable-pro) is an optional add-on for people who look after a whole site:
+
+* **Whole-site check**: test every post and page in one click, with the hardest to read listed first.
+* **Weekly email** that lists the pages that got harder to read.
+* **PDF and CSV reports**, with a chart of your progress.
+* **Targets for each content type**, with a reminder or a stop before hard text is published.
+* **About 600 plain-word swaps**, plus jargon and acronym checks.
+* **More readability scores**: Gunning Fog, SMOG, Coleman-Liau and ARI.
+
+The free plugin is complete on its own and never stops working. You can try Pro free for 14 days, with no card needed.
+
 **Works well with**
 
 [Plainly Accessible](https://wordpress.org/plugins/plainly-accessible/), our accessibility checker.
@@ -61,6 +82,14 @@ Plainly Readable does all its checks inside your own site. It sends nothing to a
 = What reading level should I aim for? =
 
 Grade 8 or lower works for most public websites. Health, government and legal content often aims for grade 6.
+
+= How is the reading level worked out? =
+
+It uses the Flesch-Kincaid grade level and the Flesch Reading Ease score. Both look at how long your sentences and words are. They are a guide, not a judge: a low grade doesn't always mean the writing is clear, so read it through as well.
+
+= Is readability good for SEO? =
+
+Plainly Readable is not an SEO plugin and doesn't promise better rankings. It helps people read and understand your pages, which is a good reason to do it on its own.
 
 = Does it work with the Classic Editor? =
 
@@ -85,6 +114,11 @@ Yes. Developers can use the `plainly_readable_wordy_phrases` filter.
 3. The "Reading level" column on the Posts screen.
 
 == Changelog ==
+
+= 1.1.1 =
+* New: a short note in the sidebar explains what Plainly Readable Pro adds, with a link to try it free for 14 days (no card needed). Only administrators see it, "Not now" hides it for 30 days, and it never appears when Pro is active.
+* New: "Try Pro free" link on the Plugins screen, and a short section on the settings page.
+* Clearer plugin description and new answers to common questions.
 
 = 1.1.0 =
 * New: "Use this" buttons swap a wordy phrase for a plainer one, keeping your formatting.
