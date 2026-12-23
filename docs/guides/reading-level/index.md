@@ -3,6 +3,7 @@ layout: default
 title: "What reading level should your website be? A plain-English guide"
 description: "Aim for 8th grade or lower on most web pages. See what that looks like with before-and-after examples, how to check your own writing for free, and how to fix it in WordPress."
 permalink: /guides/reading-level/
+image: /assets/img/readable-card.png
 no_cta: true
 ---
 
