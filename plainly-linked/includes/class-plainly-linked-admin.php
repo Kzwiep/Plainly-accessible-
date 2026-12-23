@@ -115,6 +115,32 @@ class Plainly_Linked_Admin {
 	}
 
 	/**
+	 * The line at the top of the results.
+	 *
+	 * @param int $fix Links that need fixing.
+	 * @return string
+	 */
+	private static function headline( $fix ) {
+		return $fix
+			/* translators: %s: number of links. */
+			? sprintf( _n( '%s link needs fixing', '%s links need fixing', $fix, 'plainly-linked' ), number_format_i18n( $fix ) )
+			: __( 'No broken links found', 'plainly-linked' );
+	}
+
+	/**
+	 * Fresh numbers, so the screen stays right without loading it again.
+	 *
+	 * @return array
+	 */
+	private static function numbers() {
+		$counts = Plainly_Linked_Store::counts();
+		return array(
+			'headline' => self::headline( $counts['fix'] ),
+			'counts'   => array_map( 'number_format_i18n', $counts ),
+		);
+	}
+
+	/**
 	 * Every button on the results screen comes through here.
 	 */
 	public static function ajax() {
@@ -160,11 +186,11 @@ class Plainly_Linked_Admin {
 
 		if ( 'ignore' === $do ) {
 			Plainly_Linked_Settings::set_ignored( $row->url, true );
-			wp_send_json_success( array( 'message' => __( 'Hidden. You can bring it back in Settings.', 'plainly-linked' ) ) );
+			wp_send_json_success( array( 'message' => __( 'Hidden. You can bring it back in Settings.', 'plainly-linked' ) ) + self::numbers() );
 		}
 		if ( 'unignore' === $do ) {
 			Plainly_Linked_Settings::set_ignored( $row->url, false );
-			wp_send_json_success( array( 'message' => __( 'It’s back in the list.', 'plainly-linked' ) ) );
+			wp_send_json_success( array( 'message' => __( 'It’s back in the list.', 'plainly-linked' ) ) + self::numbers() );
 		}
 		if ( 'suggest' === $do ) {
 			wp_send_json_success( array( 'suggestion' => Plainly_Linked_Fixer::suggest( $row ) ) );
@@ -177,7 +203,7 @@ class Plainly_Linked_Admin {
 				array(
 					'group'   => $now->grp,
 					'message' => $says['title'],
-				)
+				) + self::numbers()
 			);
 		}
 		if ( 'change' === $do || 'unlink' === $do ) {
@@ -218,6 +244,7 @@ class Plainly_Linked_Admin {
 			wp_send_json_error( array( 'message' => $token->get_error_message() ) );
 		}
 
+		$group   = 'ok';
 		$message = $remove ? __( 'Link removed. The words are still there.', 'plainly-linked' ) : __( 'Link changed.', 'plainly-linked' );
 		if ( ! $remove ) {
 			$url  = Plainly_Linked_Sources::absolute( $new, home_url( '/' ) );
@@ -236,7 +263,9 @@ class Plainly_Linked_Admin {
 			array(
 				'message' => $message,
 				'token'   => $token,
-			)
+				'title'   => 'fix' === $group ? __( 'Changed, but still needs a look', 'plainly-linked' ) : __( 'Fixed', 'plainly-linked' ),
+				'fixed'   => 'fix' !== $group,
+			) + self::numbers()
 		);
 	}
 
@@ -470,12 +499,7 @@ class Plainly_Linked_Admin {
 			<div>
 				<h2>
 					<?php
-					echo esc_html(
-						$counts['fix']
-							/* translators: %s: number of links. */
-							? sprintf( _n( '%s link needs fixing', '%s links need fixing', $counts['fix'], 'plainly-linked' ), number_format_i18n( $counts['fix'] ) )
-							: __( 'No broken links found', 'plainly-linked' )
-					);
+					echo esc_html( self::headline( $counts['fix'] ) );
 					?>
 				</h2>
 				<p>
@@ -500,7 +524,7 @@ class Plainly_Linked_Admin {
 
 		<nav class="plainly-linked-tabs" aria-label="<?php esc_attr_e( 'Results', 'plainly-linked' ); ?>">
 			<?php foreach ( $tabs as $name => $info ) : ?>
-				<a href="<?php echo esc_url( add_query_arg( 'show', $name, self::url() ) ); ?>" <?php echo $name === $tab ? 'aria-current="page"' : ''; ?>><?php echo esc_html( $info['label'] ); ?> <span class="plainly-linked-count"><?php echo esc_html( number_format_i18n( $counts[ $name ] ) ); ?></span></a>
+				<a href="<?php echo esc_url( add_query_arg( 'show', $name, self::url() ) ); ?>" <?php echo $name === $tab ? 'aria-current="page"' : ''; ?>><?php echo esc_html( $info['label'] ); ?> <span class="plainly-linked-count" data-count="<?php echo esc_attr( $name ); ?>"><?php echo esc_html( number_format_i18n( $counts[ $name ] ) ); ?></span></a>
 			<?php endforeach; ?>
 		</nav>
 
@@ -574,13 +598,13 @@ class Plainly_Linked_Admin {
 		$says  = plainly_linked_explain( $first->result, $first->kind );
 		$id    = 'plainly-linked-' . (int) $first->id;
 		?>
-		<li class="plainly-linked-panel plainly-linked-item" data-id="<?php echo (int) $first->id; ?>" data-group="<?php echo esc_attr( $first->grp ); ?>">
+		<li class="plainly-linked-panel plainly-linked-item" data-places="<?php echo count( $rows ); ?>" data-id="<?php echo (int) $first->id; ?>" data-group="<?php echo esc_attr( $first->grp ); ?>">
 			<h3 id="<?php echo esc_attr( $id ); ?>" tabindex="-1"><?php echo esc_html( $says['title'] ); ?></h3>
 			<p class="plainly-linked-url">
 				<a href="<?php echo esc_url( $first->url ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( 'typo' === $first->result ? $first->raw : $first->url ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'plainly-linked' ); ?></span></a>
 			</p>
-			<p><?php echo esc_html( $says['what'] ); ?></p>
-			<p><strong><?php esc_html_e( 'What to do:', 'plainly-linked' ); ?></strong> <?php echo esc_html( $says['todo'] ); ?></p>
+			<p class="plainly-linked-advice"><?php echo esc_html( $says['what'] ); ?></p>
+			<p class="plainly-linked-advice"><strong><?php esc_html_e( 'What to do:', 'plainly-linked' ); ?></strong> <?php echo esc_html( $says['todo'] ); ?></p>
 			<?php if ( in_array( $first->grp, array( 'moved', 'unsure' ), true ) && $first->final_url && $first->final_url !== $first->url ) : ?>
 				<p class="plainly-linked-url"><strong><?php esc_html_e( 'It now goes to:', 'plainly-linked' ); ?></strong> <?php echo esc_html( $first->final_url ); ?></p>
 			<?php endif; ?>

@@ -66,6 +66,9 @@ class Plainly_Linked_Fixer {
 				'field'  => $row->field,
 				'before' => $before,
 				'after'  => md5( isset( $saved[ $row->field ] ) ? $saved[ $row->field ][1] : '' ),
+				// What we knew about the old address, so Undo brings that back too.
+				'hash'   => $row->url_hash,
+				'result' => array_intersect_key( (array) $row, array_flip( array( 'result', 'grp', 'code', 'final_url', 'trouble_since', 'checked_at', 'checked_scan', 'emailed' ) ) ),
 			),
 			DAY_IN_SECONDS
 		);
@@ -94,6 +97,7 @@ class Plainly_Linked_Fixer {
 		}
 		delete_transient( $key );
 		self::refresh( $undo['type'], $undo['id'] );
+		Plainly_Linked_Store::restore_result( $undo['hash'], $undo['result'] );
 		return true;
 	}
 

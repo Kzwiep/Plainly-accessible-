@@ -234,6 +234,19 @@ class Plainly_Linked_Store {
 	}
 
 	/**
+	 * Bring back an earlier result for an address that hasn't been checked since.
+	 *
+	 * @param string $hash   Address fingerprint.
+	 * @param array  $result Result columns.
+	 */
+	public static function restore_result( $hash, $result ) {
+		$rows = self::rows_by_hash( $hash );
+		if ( $rows && max( array_map( 'intval', wp_list_pluck( $rows, 'checked_at' ) ) ) <= (int) $result['checked_at'] ) {
+			self::update_by_hash( $hash, $result );
+		}
+	}
+
+	/**
 	 * How many addresses are in each group.
 	 *
 	 * @return array{fix:int,moved:int,unsure:int,ok:int,ignored:int}

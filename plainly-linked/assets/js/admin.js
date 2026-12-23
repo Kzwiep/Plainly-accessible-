@@ -156,6 +156,38 @@
 		wp.a11y.speak( message, isError ? 'assertive' : 'polite' );
 	}
 
+	/* Keep the numbers at the top right after each change. */
+	function numbers( reply ) {
+		var title = document.querySelector( '.plainly-linked-summary h2' );
+		var badge = document.querySelector( '#toplevel_page_plainly-linked .awaiting-mod' );
+		if ( ! reply.counts || ! title ) {
+			return;
+		}
+		title.textContent = reply.headline;
+		document.querySelectorAll( '[data-count]' ).forEach( function ( count ) {
+			count.textContent = reply.counts[ count.dataset.count ];
+		} );
+		if ( badge ) {
+			badge.hidden = '0' === reply.counts.fix;
+			badge.firstElementChild.textContent = reply.counts.fix;
+			badge.lastElementChild.textContent = reply.headline;
+		}
+	}
+
+	/* Once every place is dealt with, the whole box says so. */
+	function finish( place, reply ) {
+		var item = place.closest( '.plainly-linked-item' );
+		place.classList.add( 'is-done' );
+		if ( item.querySelectorAll( '.plainly-linked-place.is-done' ).length < Number( item.dataset.places ) ) {
+			return;
+		}
+		item.dataset.group = reply.fixed ? 'done' : 'unsure';
+		item.querySelector( 'h3' ).textContent = reply.title;
+		item.querySelectorAll( '.plainly-linked-advice, .plainly-linked-item-buttons, details' ).forEach( function ( part ) {
+			part.hidden = true;
+		} );
+	}
+
 	/* Hide everything but the message once a link is dealt with. */
 	function settle( place, done ) {
 		place.querySelectorAll( ':scope > .plainly-linked-buttons, :scope > .plainly-linked-form' ).forEach( function ( part ) {
@@ -165,6 +197,8 @@
 
 	function fixed( place, reply ) {
 		settle( place, true );
+		finish( place, reply );
+		numbers( reply );
 		say( place, reply.message, false, function ( button ) {
 			send( 'undo', { token: reply.token } ).then(
 				function ( back ) {
@@ -260,12 +294,14 @@
 			}
 			send( what, { id: item.dataset.id } ).then( function ( reply ) {
 				button.disabled = false;
+				numbers( reply );
 				if ( 'ignore' === what ) {
 					holder.querySelectorAll( ':scope > .button' ).forEach( function ( other ) {
 						other.hidden = true;
 					} );
 					say( holder, reply.message, false, function () {
 						send( 'unignore', { id: item.dataset.id } ).then( function ( back ) {
+							numbers( back );
 							holder.querySelectorAll( ':scope > .button' ).forEach( function ( other ) {
 								other.hidden = false;
 							} );

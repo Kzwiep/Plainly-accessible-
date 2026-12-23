@@ -38,6 +38,8 @@
 .plainly-linked-item[data-group="fix"] { border-left: 4px solid #b32d2e; }
 .plainly-linked-item[data-group="moved"] { border-left: 4px solid #2271b1; }
 .plainly-linked-item[data-group="unsure"] { border-left: 4px solid #996800; }
+.plainly-linked-item[data-group="done"] { border-left: 4px solid #00691f; }
+.plainly-linked-item[data-group="done"] h3 { color: #00691f; }
 .plainly-linked-item p { margin: 4px 0; }
 .plainly-linked-item h4 { margin: 16px 0 0; font-size: 14px; }
 .plainly-linked-url { overflow-wrap: anywhere; }
