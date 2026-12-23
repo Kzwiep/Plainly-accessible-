@@ -16,7 +16,11 @@ Short version: our plugins check your site inside your own WordPress dashboard, 
 
 Plainly Accessible and Plainly Readable run their checks inside your own WordPress site, in your dashboard and your browser. Your pages and the results of each check stay in your WordPress site. The free plugins don't send your content or results to us or anyone else, and they don't need an account.
 
+Plainly Linked also runs on your own site and keeps its results there. To find out whether a link works, your site visits the address you linked to. That website can see your server's IP address, a name that says "PlainlyLinked" and the address it was asked for. You can turn off checks of other websites in the plugin's settings.
+
 The Pro add-ons work the same way. Whole-site reports, history and settings are saved in your own WordPress database.
+
+Plainly Linked Pro also asks YouTube or Vimeo whether a video you use can still be played, and asks the Wayback Machine at archive.org for a saved copy when a page you link to is gone. Both can be turned off in its settings.
 
 ## Pro licences and payments
 

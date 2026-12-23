@@ -23,7 +23,7 @@ It helps to include:
 
 ## Ask on WordPress.org
 
-Using the free plugin? You can also ask in the [Plainly Accessible support forum](https://wordpress.org/support/plugin/plainly-accessible/). Other people with the same question may find the answer there too.
+Using the free plugin? You can also ask in the support forum for [Plainly Accessible](https://wordpress.org/support/plugin/plainly-accessible/), [Plainly Readable](https://wordpress.org/support/plugin/plainly-readable/) or [Plainly Linked](https://wordpress.org/support/plugin/plainly-linked/). Other people with the same question may find the answer there too.
 
 ## Try a guide first
 
