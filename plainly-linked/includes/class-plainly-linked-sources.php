@@ -153,7 +153,12 @@ class Plainly_Linked_Sources {
 		} elseif ( 'widget' === $type ) {
 			$widget = self::widget( $id );
 			$data   = isset( $widget['all'][ $widget['number'] ] ) ? (array) $widget['all'][ $widget['number'] ] : array();
-			foreach ( array( 'content' => 'html', 'text' => 'html', 'url' => 'image', 'link_url' => 'link' ) as $name => $kind ) {
+			foreach ( array(
+				'content'  => 'html',
+				'text'     => 'html',
+				'url'      => 'image',
+				'link_url' => 'link',
+			) as $name => $kind ) {
 				if ( ! empty( $data[ $name ] ) && is_string( $data[ $name ] ) ) {
 					$fields[ $name ] = array( $kind, $data[ $name ] );
 				}

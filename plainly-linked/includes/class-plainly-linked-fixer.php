@@ -143,7 +143,7 @@ class Plainly_Linked_Fixer {
 		}
 		if ( 'typo' === $row->result ) {
 			return array(
-				'url' => 'https://' . preg_replace( '~^https?:?/*~i', '', trim( $row->raw ) ),
+				'url' => 'https://' . preg_replace( '~^https?:?/*~i', '', trim( $row->raw, " \n\r\t" ) ),
 				'why' => __( 'The same address, with the start corrected', 'plainly-linked' ),
 			);
 		}
@@ -197,7 +197,7 @@ class Plainly_Linked_Fixer {
 	 * @return string Empty if it can't be used.
 	 */
 	public static function clean( $typed ) {
-		$typed = trim( $typed );
+		$typed = trim( $typed, " \n\r\t" );
 		if ( preg_match( '~^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(/|$)~i', $typed ) ) {
 			$typed = 'https://' . $typed;
 		}

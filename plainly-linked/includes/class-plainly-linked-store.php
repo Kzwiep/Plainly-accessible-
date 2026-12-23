@@ -260,7 +260,7 @@ class Plainly_Linked_Store {
 			'ok'      => 0,
 			'ignored' => 0,
 		);
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT grp, COUNT(DISTINCT url_hash) AS n FROM %i WHERE ignored = 0 AND grp <> '' GROUP BY grp", self::table() ) );
+		$rows   = $wpdb->get_results( $wpdb->prepare( "SELECT grp, COUNT(DISTINCT url_hash) AS n FROM %i WHERE ignored = 0 AND grp <> '' GROUP BY grp", self::table() ) );
 		foreach ( $rows as $row ) {
 			if ( isset( $counts[ $row->grp ] ) ) {
 				$counts[ $row->grp ] = (int) $row->n;

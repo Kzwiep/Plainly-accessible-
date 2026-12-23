@@ -92,7 +92,7 @@ class Plainly_Linked_Html extends WP_HTML_Tag_Processor {
 				}
 				$name = preg_replace( '~^core/~', '', $m[1] );
 				$this->set_bookmark( 'here' );
-				$span = $this->bookmarks['here'];
+				$span  = $this->bookmarks['here'];
 				$block = array(
 					'name'  => $name,
 					'start' => $span->start,
@@ -261,7 +261,12 @@ class Plainly_Linked_Html extends WP_HTML_Tag_Processor {
 		}
 		$start = $item['tag']['start'];
 		$end   = $start + $item['tag']['len'];
-		while ( $p->next_tag( array( 'tag_name' => 'A', 'tag_closers' => 'visit' ) ) ) {
+		while ( $p->next_tag(
+			array(
+				'tag_name'    => 'A',
+				'tag_closers' => 'visit',
+			)
+		) ) {
 			if ( ! $p->is_tag_closer() ) {
 				return null;
 			}

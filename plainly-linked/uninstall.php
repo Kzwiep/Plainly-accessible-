@@ -34,7 +34,12 @@ function plainly_linked_uninstall_site() {
 }
 
 if ( is_multisite() ) {
-	foreach ( get_sites( array( 'fields' => 'ids', 'number' => 0 ) ) as $plainly_linked_site ) {
+	foreach ( get_sites(
+		array(
+			'fields' => 'ids',
+			'number' => 0,
+		)
+	) as $plainly_linked_site ) {
 		switch_to_blog( $plainly_linked_site );
 		plainly_linked_uninstall_site();
 		restore_current_blog();

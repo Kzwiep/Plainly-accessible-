@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Plainly Linked – Broken Link Checker
+ * Plugin Name:       Plainly Linked
  * Description:       Finds broken links and missing images, explains each one in plain English, and helps you fix it. No account, no link limits.
  * Version:           1.0.0
  * Requires at least: 6.5

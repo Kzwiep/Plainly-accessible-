@@ -168,7 +168,7 @@
 			count.textContent = reply.counts[ count.dataset.count ];
 		} );
 		if ( badge ) {
-			badge.hidden = '0' === reply.counts.fix;
+			badge.style.display = '0' === reply.counts.fix ? 'none' : '';
 			badge.firstElementChild.textContent = reply.counts.fix;
 			badge.lastElementChild.textContent = reply.headline;
 		}

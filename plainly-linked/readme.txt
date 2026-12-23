@@ -1,4 +1,4 @@
-=== Plainly Linked – Broken Link Checker ===
+=== Plainly Linked ===
 Contributors: kzwiep
 Tags: broken links, link checker, 404, missing images, accessibility
 Requires at least: 6.5
@@ -84,6 +84,13 @@ No. Links change only when you press a button, and you can undo it.
 = Does it work on multisite? =
 
 Yes. Each site has its own results and settings.
+
+== Screenshots ==
+
+1. Every broken link, with what happened, what to do and exactly where it is.
+2. Change a link right in the list, with a suggestion when there is a good one.
+3. Links that are probably fine are kept apart from the broken ones.
+4. Choose what to check, and get an email when something new breaks.
 
 == Changelog ==
 

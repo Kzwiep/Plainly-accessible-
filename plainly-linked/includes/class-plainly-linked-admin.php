@@ -315,7 +315,15 @@ class Plainly_Linked_Admin {
 		}
 		check_admin_referer( 'plainly_linked_import' );
 		$added = Plainly_Linked_Import::run();
-		wp_safe_redirect( add_query_arg( array( 'note' => 'imported', 'n' => $added ), self::url( 'settings' ) ) );
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'note' => 'imported',
+					'n'    => $added,
+				),
+				self::url( 'settings' )
+			)
+		);
 		exit;
 	}
 
@@ -344,7 +352,7 @@ class Plainly_Linked_Admin {
 		?>
 		<div class="plainly-linked-brand">
 			<div class="plainly-linked-brand-name">
-				<svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#1d2327"></rect><path d="M20 50V14h11a10 10 0 0 1 0 20H20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g fill="none" stroke="#72aee6" stroke-width="4.5" stroke-linecap="round"><path d="M41 49l-2 2a5 5 0 0 1-7-7l3-3a5 5 0 0 1 7 0"></path><path d="M43 41l2-2a5 5 0 0 1 7 7l-3 3a5 5 0 0 1-7 0"></path></g></svg>
+				<svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="#1d2327"></rect><path d="M20 50V14h11a10 10 0 0 1 0 20H20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g fill="none" stroke="#c4a5f5" stroke-width="4.5" stroke-linecap="round"><path d="M41 49l-2 2a5 5 0 0 1-7-7l3-3a5 5 0 0 1 7 0"></path><path d="M43 41l2-2a5 5 0 0 1 7 7l-3 3a5 5 0 0 1-7 0"></path></g></svg>
 				<span><?php esc_html_e( 'Plainly Linked', 'plainly-linked' ); ?></span>
 				<?php if ( '' !== $tag ) : ?>
 					<span class="plainly-linked-tag"><?php echo esc_html( $tag ); ?></span>
@@ -384,7 +392,10 @@ class Plainly_Linked_Admin {
 	 * First visit.
 	 */
 	private static function render_welcome() {
-		$found = get_option( 'plainly_linked_imported' ) ? array( 'skip' => array(), 'hidden' => array() ) : Plainly_Linked_Import::found();
+		$found = get_option( 'plainly_linked_imported' ) ? array(
+			'skip'   => array(),
+			'hidden' => array(),
+		) : Plainly_Linked_Import::found();
 		?>
 		<div class="plainly-linked-panel plainly-linked-welcome" id="plainly-linked-start-panel">
 			<h2><?php esc_html_e( 'Find links that don’t work', 'plainly-linked' ); ?></h2>
@@ -480,11 +491,11 @@ class Plainly_Linked_Admin {
 	 */
 	private static function render_list( $state ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Only picks what to show.
-		$tabs   = self::tabs();
-		$tab    = isset( $_GET['show'] ) ? sanitize_key( $_GET['show'] ) : 'fix';
-		$tab    = isset( $tabs[ $tab ] ) ? $tab : 'fix';
-		$kind   = isset( $_GET['kind'] ) && in_array( $_GET['kind'], array( 'link', 'image' ), true ) ? sanitize_key( $_GET['kind'] ) : '';
-		$page   = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
+		$tabs = self::tabs();
+		$tab  = isset( $_GET['show'] ) ? sanitize_key( $_GET['show'] ) : 'fix';
+		$tab  = isset( $tabs[ $tab ] ) ? $tab : 'fix';
+		$kind = isset( $_GET['kind'] ) && in_array( $_GET['kind'], array( 'link', 'image' ), true ) ? sanitize_key( $_GET['kind'] ) : '';
+		$page = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
 		// phpcs:enable
 		$counts = Plainly_Linked_Store::counts();
 		$total  = Plainly_Linked_Store::progress( $state['number'] )['total'];
@@ -540,7 +551,17 @@ class Plainly_Linked_Admin {
 					) as $value => $label ) {
 						printf(
 							'<a href="%1$s" %2$s>%3$s</a> ',
-							esc_url( add_query_arg( array_filter( array( 'show' => $tab, 'kind' => $value ) ), self::url() ) ),
+							esc_url(
+								add_query_arg(
+									array_filter(
+										array(
+											'show' => $tab,
+											'kind' => $value,
+										)
+									),
+									self::url()
+								)
+							),
 							$value === $kind ? 'aria-current="true"' : '',
 							esc_html( $label )
 						);
@@ -570,7 +591,19 @@ class Plainly_Linked_Admin {
 				echo wp_kses_post(
 					paginate_links(
 						array(
-							'base'      => add_query_arg( 'paged', '%#%', add_query_arg( array_filter( array( 'show' => $tab, 'kind' => $kind ) ), self::url() ) ),
+							'base'      => add_query_arg(
+								'paged',
+								'%#%',
+								add_query_arg(
+									array_filter(
+										array(
+											'show' => $tab,
+											'kind' => $kind,
+										)
+									),
+									self::url()
+								)
+							),
 							'format'    => '',
 							'current'   => $page,
 							'total'     => $pages,
