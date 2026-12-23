@@ -4,7 +4,7 @@ Tags: readability, plain language, accessibility, writing, content
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,10 @@ Plainly Readable is a readability checker for WordPress. It helps you write cont
 Click any issue to jump straight to that block.
 
 It also shows your word count, reading time and average sentence length.
+
+**Highlights in your text**
+
+Long sentences, wordy phrases and passive voice are marked right where you're writing, each in its own color. Wordy phrases and passive voice are underlined too, so you don't have to rely on color. Highlights are only for you: they're never saved in your post, and visitors never see them. Turn them off any time.
 
 **One-click word swaps**
 
@@ -91,6 +95,10 @@ It uses the Flesch-Kincaid grade level and the Flesch Reading Ease score. Both l
 
 Plainly Readable is not an SEO plugin and doesn't promise better rankings. It helps people read and understand your pages, which is a good reason to do it on its own.
 
+= I don't see the highlights. Why? =
+
+Check that "Highlight in the text" is on, near the top of the Plainly Readable sidebar. Highlights show while the sidebar is open, and they need a recent version of Chrome, Edge, Safari or Firefox. In an older browser, everything else still works.
+
 = Does it work with the Classic Editor? =
 
 The sidebar needs the block editor. The Reading level column on the Posts screen works with either editor.
@@ -109,11 +117,14 @@ Yes. Developers can use the `plainly_readable_wordy_phrases` filter.
 
 == Screenshots ==
 
-1. The Plainly Readable sidebar in the block editor, with the reading level and things to tidy up.
+1. Color highlights show long sentences, wordy phrases and passive voice as you write, with your reading level beside them.
 2. Each issue explains what to change, with a plainer word to use. Click one to jump to it.
 3. The "Reading level" column on the Posts screen.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: color highlights mark long sentences, wordy phrases and passive voice right in your text. They're never saved in your post, and you can turn them off.
 
 = 1.1.1 =
 * New: a short note in the sidebar explains what Plainly Readable Pro adds, with a link to try it free for 14 days (no card needed). Only administrators see it, "Not now" hides it for 30 days, and it never appears when Pro is active.

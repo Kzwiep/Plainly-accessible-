@@ -3,7 +3,7 @@
  * Plugin Name:       Plainly Readable – Readability Checker
  * Plugin URI:        https://plainlyplugins.com/readable/
  * Description:       Plain-language checks in the block editor: reading level, long sentences, passive voice and wordy phrases, with one-click swaps and a plain-language summary for harder pages.
- * Version:           1.1.1
+ * Version:           1.2.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Plainly Plugins
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLAINLY_READABLE_VERSION', '1.1.1' );
+define( 'PLAINLY_READABLE_VERSION', '1.2.0' );
 // Version of the hooks add-ons (such as Pro) rely on.
 define( 'PLAINLY_READABLE_API', 4 );
 define( 'PLAINLY_READABLE_PRO_URL', 'https://plainlyplugins.com/pricing/#readable-pro' );
