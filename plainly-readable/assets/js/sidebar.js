@@ -23,6 +23,7 @@
 	var PanelBody = wp.components.PanelBody;
 	var Button = wp.components.Button;
 	var TextareaControl = wp.components.TextareaControl;
+	var ToggleControl = wp.components.ToggleControl;
 
 	// WP 6.6+ exposes these on wp.editor; older versions on wp.editPost.
 	var source = ( wp.editor && wp.editor.PluginSidebar ) ? wp.editor : wp.editPost;
@@ -382,6 +383,73 @@
 	}
 
 	/**
+	 * Marks the issues in the text itself, with a switch and a key to the colours.
+	 * The same issues are in the lists below, so nothing depends on seeing colour.
+	 */
+	function Highlighter( props ) {
+		var on = useSelect( function ( select ) {
+			var saved = select( 'core/preferences' ) && select( 'core/preferences' ).get( 'plainly-readable', 'highlights' );
+			return saved === undefined ? true : !! saved;
+		}, [] );
+		// Changing the preview size can redraw the post, so paint again.
+		var view = useSelect( function ( select ) {
+			var editor = select( 'core/editor' );
+			return [
+				editor.getDeviceType ? editor.getDeviceType() : '',
+				editor.getRenderingMode ? editor.getRenderingMode() : ''
+			].join( '|' );
+		}, [] );
+		var items = props.items;
+
+		useEffect( function () {
+			if ( ! on || ! PR.highlights.supported() ) {
+				PR.highlights.clear();
+				return;
+			}
+			PR.highlights.paint( items );
+			var again = setTimeout( function () { PR.highlights.paint( items ); }, 600 );
+			return function () { clearTimeout( again ); };
+		}, [ on, view, items ] );
+
+		// Closing the sidebar takes the highlights away.
+		useEffect( function () {
+			return function () { PR.highlights.clear(); };
+		}, [] );
+
+		if ( ! PR.highlights.supported() ) {
+			return null;
+		}
+		function has( kind ) {
+			return items.some( function ( i ) { return i.kind === kind; } );
+		}
+		var key = [
+			[ 'long', __( 'Long sentence', 'plainly-readable' ) ],
+			[ 'wordy', __( 'Wordy phrase', 'plainly-readable' ) ],
+			[ 'passive', __( 'Passive voice', 'plainly-readable' ) ]
+		].concat( has( 'extra' ) ? [ [ 'extra', __( 'Other checks', 'plainly-readable' ) ] ] : [] );
+
+		return el(
+			'div',
+			{ className: 'pr-highlights' },
+			el( ToggleControl, {
+				__nextHasNoMarginBottom: true,
+				label: __( 'Highlight in the text', 'plainly-readable' ),
+				checked: on,
+				onChange: function ( value ) {
+					dispatch( 'core/preferences' ).set( 'plainly-readable', 'highlights', value );
+				}
+			} ),
+			on ? el(
+				'ul',
+				{ className: 'pr-key', 'aria-label': __( 'What the highlights mean', 'plainly-readable' ) },
+				key.map( function ( k ) {
+					return el( 'li', { key: k[ 0 ] }, el( 'span', { className: 'pr-mark pr-mark--' + k[ 0 ] }, k[ 1 ] ) );
+				} )
+			) : null
+		);
+	}
+
+	/**
 	 * A short, simple version of the page, shown to visitors.
 	 */
 	function SummaryPanel( props ) {
@@ -572,11 +640,24 @@
 		function shown( kind ) {
 			return off.indexOf( kind ) === -1;
 		}
+		var marks = [].concat(
+			iss.longSentences.map( function ( i ) { return { id: i.id, kind: 'long', text: i.text }; } ),
+			iss.passive.map( function ( i ) { return { id: i.id, kind: 'passive', text: i.text, match: i.match }; } ),
+			iss.wordy.map( function ( i ) { return { id: i.id, kind: 'wordy', match: i.match, index: i.index }; } )
+		);
+		extraChecks.forEach( function ( x ) {
+			x.items.forEach( function ( i ) {
+				if ( i.match ) {
+					marks.push( { id: i.id, kind: 'extra', match: i.match, index: i.index } );
+				}
+			} );
+		} );
 
 		return el(
 			'div',
 			{ className: 'pr-panel' },
 			el( ScoreCard, { result: result, issueCount: issueCount, suggestSummary: summary === '' } ),
+			el( Highlighter, { items: marks } ),
 			shown( 'longSentences' ) && el( Section, {
 				kind: 'longSentences',
 				onIgnore: onIgnoreFor( 'longSentences' ),

@@ -162,9 +162,17 @@ class Plainly_Readable_Editor {
 		);
 
 		wp_enqueue_script(
+			'plainly-readable-highlights',
+			PLAINLY_READABLE_URL . 'assets/js/highlights.js',
+			array( 'plainly-readable-analyzer' ),
+			PLAINLY_READABLE_VERSION,
+			true
+		);
+
+		wp_enqueue_script(
 			'plainly-readable-sidebar',
 			PLAINLY_READABLE_URL . 'assets/js/sidebar.js',
-			array( 'plainly-readable-analyzer', 'plainly-readable-swaps', 'wp-a11y', 'wp-rich-text', 'wp-hooks', 'wp-plugins', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-i18n', 'wp-block-editor', 'wp-compose' ),
+			array( 'plainly-readable-analyzer', 'plainly-readable-swaps', 'plainly-readable-highlights', 'wp-a11y', 'wp-preferences', 'wp-rich-text', 'wp-hooks', 'wp-plugins', 'wp-editor', 'wp-edit-post', 'wp-element', 'wp-components', 'wp-data', 'wp-i18n', 'wp-block-editor', 'wp-compose' ),
 			PLAINLY_READABLE_VERSION,
 			true
 		);

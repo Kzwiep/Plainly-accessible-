@@ -89,3 +89,13 @@
 .pr-upgrade p { margin: 0 0 8px; }
 .pr-upgrade__title { margin: 0 0 8px; font-size: 13px; line-height: 1.4; font-weight: 600; }
 .pr-upgrade .pr-upgrade__more { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+
+/* The switch and colour key for highlights in the text. */
+.pr-highlights { margin: 0 16px 16px; }
+.pr-key { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.pr-key li { margin: 0; }
+.pr-mark { padding: 1px 4px; border-radius: 2px; color: #1e1e1e; font-size: 12px; }
+.pr-mark--long { background: #ffefad; }
+.pr-mark--wordy { background: #cfe0ff; text-decoration: underline solid #1d4ed8 2px; }
+.pr-mark--passive { background: #c9efd6; text-decoration: underline dotted #0b6b3a 2px; }
+.pr-mark--extra { background: #efd9ff; text-decoration: underline dashed #7a2bb3 2px; }
