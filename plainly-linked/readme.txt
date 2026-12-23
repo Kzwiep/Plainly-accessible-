@@ -1,10 +1,10 @@
-=== Plainly Linked ===
+=== Plainly Linked – Broken Link Checker ===
 Contributors: kzwiep
 Tags: broken links, link checker, 404, missing images, accessibility
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,7 +75,7 @@ Some websites, including several social networks, turn link checkers away. Open 
 
 = Does it work with page builders? =
 
-It reads links kept in normal WordPress content. Page builders that keep their content somewhere else, such as Elementor, aren't covered in this version.
+It reads links kept in normal WordPress content. For pages built with Elementor, it checks the links in the copy WordPress keeps, and you change them in Elementor.
 
 = Does it change my content by itself? =
 
@@ -93,6 +93,10 @@ Yes. Each site has its own results and settings.
 4. Choose what to check, and get an email when something new breaks.
 
 == Changelog ==
+
+= 1.1.0 =
+* On pages built with Elementor, links are checked but can no longer be changed from the list, because Elementor keeps its own copy of the page. Open the page in Elementor to change them.
+* Added connection points for add-ons.
 
 = 1.0.0 =
 * First release.

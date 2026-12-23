@@ -17,6 +17,24 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array{title:string,what:string,todo:string}
  */
 function plainly_linked_explain( $result, $kind = 'link' ) {
+	/**
+	 * Lets add-ons change an explanation, or explain results of their own.
+	 *
+	 * @param array  $text   Title, what it means and what to do.
+	 * @param string $result Result code.
+	 * @param string $kind   "link", "image" or a kind an add-on added.
+	 */
+	return apply_filters( 'plainly_linked_explain', plainly_linked_explain_text( $result, $kind ), $result, $kind );
+}
+
+/**
+ * The built-in explanations.
+ *
+ * @param string $result Result code.
+ * @param string $kind   "link" or "image".
+ * @return array{title:string,what:string,todo:string}
+ */
+function plainly_linked_explain_text( $result, $kind ) {
 	$image = 'image' === $kind;
 
 	switch ( $result ) {

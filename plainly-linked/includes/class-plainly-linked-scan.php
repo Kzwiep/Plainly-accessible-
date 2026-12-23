@@ -248,7 +248,7 @@ class Plainly_Linked_Scan {
 		$subject = sprintf( _n( '%1$s link needs fixing on %2$s', '%1$s links need fixing on %2$s', $count, 'plainly-linked' ), number_format_i18n( $count ), $site );
 		$lines   = array( __( 'Hello,', 'plainly-linked' ), '' );
 		/* translators: %s: site name. */
-		$lines[] = sprintf( _n( 'This week’s check of %s found a link that has stopped working.', 'This week’s check of %s found links that have stopped working.', $count, 'plainly-linked' ), $site );
+		$lines[] = sprintf( _n( 'The latest check of %s found a link that has stopped working.', 'The latest check of %s found links that have stopped working.', $count, 'plainly-linked' ), $site );
 		$lines[] = '';
 		foreach ( array_slice( $rows, 0, 20 ) as $row ) {
 			$says    = plainly_linked_explain( $row->result, $row->kind );
@@ -267,9 +267,15 @@ class Plainly_Linked_Scan {
 		$lines[] = __( 'See and fix them here:', 'plainly-linked' );
 		$lines[] = Plainly_Linked_Admin::url();
 		$lines[] = '';
-		$lines[] = __( 'You get this email because the weekly check is turned on in Plainly Linked. Turn it off here:', 'plainly-linked' );
+		$lines[] = __( 'You get this email because automatic checks are turned on in Plainly Linked. Turn them off here:', 'plainly-linked' );
 		$lines[] = Plainly_Linked_Admin::url( 'settings' );
-		return wp_mail( Plainly_Linked_Settings::get( 'email' ), $subject, implode( "\n", $lines ) );
+		/**
+		 * Who gets the email about newly broken links.
+		 *
+		 * @param string|string[] $to Email address, or several.
+		 */
+		$to = apply_filters( 'plainly_linked_recipients', Plainly_Linked_Settings::get( 'email' ) );
+		return wp_mail( $to, $subject, implode( "\n", $lines ) );
 	}
 
 	/**
@@ -362,8 +368,18 @@ class Plainly_Linked_Scan {
 	public static function sync_weekly() {
 		$next = wp_next_scheduled( 'plainly_linked_weekly' );
 		if ( Plainly_Linked_Settings::get( 'weekly' ) ) {
+			/**
+			 * How often the automatic check runs, as a WordPress schedule name, and when it runs first.
+			 *
+			 * @param array $plan Schedule name and first time.
+			 */
+			list( $often, $first ) = apply_filters( 'plainly_linked_schedule', array( 'weekly', time() + WEEK_IN_SECONDS ) );
+			if ( $next && wp_get_schedule( 'plainly_linked_weekly' ) !== $often ) {
+				wp_clear_scheduled_hook( 'plainly_linked_weekly' );
+				$next = false;
+			}
 			if ( ! $next ) {
-				wp_schedule_event( time() + WEEK_IN_SECONDS, 'weekly', 'plainly_linked_weekly' );
+				wp_schedule_event( $first, $often, 'plainly_linked_weekly' );
 			}
 		} elseif ( $next ) {
 			wp_clear_scheduled_hook( 'plainly_linked_weekly' );
@@ -385,8 +401,21 @@ class Plainly_Linked_Scan {
 	 * @param WP_Post $post Post.
 	 */
 	public static function post_saved( $id, $post ) {
+		if ( ! wp_is_post_revision( $id ) && ! wp_is_post_autosave( $id ) ) {
+			self::read_post( $id, $post );
+		}
+	}
+
+	/**
+	 * Read one post again and check anything new in it soon after.
+	 *
+	 * @param int          $id   Post ID.
+	 * @param WP_Post|null $post Post, if already loaded.
+	 */
+	public static function read_post( $id, $post = null ) {
 		$state = self::state();
-		if ( ! $state['number'] || wp_is_post_revision( $id ) || wp_is_post_autosave( $id ) ) {
+		$post  = $post ? $post : get_post( $id );
+		if ( ! $state['number'] || ! $post ) {
 			return;
 		}
 		if ( ! in_array( $post->post_type, Plainly_Linked_Sources::post_types(), true ) ) {

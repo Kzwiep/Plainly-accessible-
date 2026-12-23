@@ -15,38 +15,50 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Plainly_Linked_Fixer {
 
 	/**
-	 * Change or remove a link.
+	 * Change or remove a link. Several links in the same field can be changed
+	 * together, which saves the page once.
 	 *
-	 * @param object      $row Link row.
-	 * @param string|null $new New address, or null to remove the link.
+	 * @param object|object[] $rows Link row, or rows from one field of one source.
+	 * @param string|null     $new  New address, or null to remove the link.
 	 * @return string|WP_Error Undo code.
 	 */
-	public static function apply( $row, $new ) {
+	public static function apply( $rows, $new ) {
+		$rows   = is_array( $rows ) ? array_values( $rows ) : array( $rows );
+		$row    = $rows[0];
 		$fields = Plainly_Linked_Sources::fields( $row->source_type, $row->source_id );
 		$gone   = new WP_Error( 'changed', __( 'This link isn’t there any more. Someone may have edited the page since the last check. Press “Check my site” to refresh the list.', 'plainly-linked' ) );
 		if ( ! isset( $fields[ $row->field ] ) ) {
 			return $gone;
 		}
+		if ( ! Plainly_Linked_Sources::can_change( $row ) ) {
+			return new WP_Error( 'cannot', __( 'This one can only be changed in the editor.', 'plainly-linked' ) );
+		}
 		list( $kind, $before ) = $fields[ $row->field ];
+		if ( 'html' === $kind && self::would_strip( $row->source_type, $before ) ) {
+			return new WP_Error( 'cannot', __( 'This page has code that your account isn’t allowed to save. Ask an administrator to make this change.', 'plainly-linked' ) );
+		}
 
-		if ( 'html' !== $kind ) {
-			if ( $before !== $row->raw ) {
-				return $gone;
+		// Last ones first, so the earlier ones keep their place in the count.
+		usort(
+			$rows,
+			function ( $a, $b ) {
+				return (int) $b->nth - (int) $a->nth;
 			}
-			if ( null === $new && ! $row->removable ) {
+		);
+		$after = $before;
+		$found = 0;
+		foreach ( $rows as $one ) {
+			if ( null === $new && ! (int) $one->removable ) {
 				return new WP_Error( 'cannot', __( 'This one can only be removed in the editor.', 'plainly-linked' ) );
 			}
-			$after = (string) $new;
-		} else {
-			if ( self::would_strip( $row->source_type, $before ) ) {
-				return new WP_Error( 'cannot', __( 'This page has code that your account isn’t allowed to save. Ask an administrator to make this change.', 'plainly-linked' ) );
+			$next = self::edit( $kind, $after, $one, $new );
+			if ( null !== $next ) {
+				$after = $next;
+				++$found;
 			}
-			$after = null === $new
-				? Plainly_Linked_Html::unlink( $before, $row->raw, (int) $row->nth )
-				: Plainly_Linked_Html::change( $before, $row->kind, $row->raw, (int) $row->nth, $new );
-			if ( null === $after ) {
-				return $gone;
-			}
+		}
+		if ( ! $found ) {
+			return $gone;
 		}
 		if ( $after === $before ) {
 			return new WP_Error( 'same', __( 'That is the same address as before.', 'plainly-linked' ) );
@@ -69,11 +81,50 @@ class Plainly_Linked_Fixer {
 				// What we knew about the old address, so Undo brings that back too.
 				'hash'   => $row->url_hash,
 				'result' => array_intersect_key( (array) $row, array_flip( array( 'result', 'grp', 'code', 'final_url', 'trouble_since', 'checked_at', 'checked_scan', 'emailed' ) ) ),
+				'count'  => $found,
 			),
 			DAY_IN_SECONDS
 		);
 		self::refresh( $row->source_type, $row->source_id );
+
+		/**
+		 * Fires after links were changed or removed (positive count) or a change was undone (negative count).
+		 *
+		 * @param int $count How many links.
+		 */
+		do_action( 'plainly_linked_fixed', $found );
 		return $token;
+	}
+
+	/**
+	 * Change or remove one link in a value.
+	 *
+	 * @param string      $kind  Kind of field.
+	 * @param string      $value Value of the field.
+	 * @param object      $row   Link row.
+	 * @param string|null $new   New address, or null to remove the link.
+	 * @return string|null New value, or null if the link isn’t there.
+	 */
+	private static function edit( $kind, $value, $row, $new ) {
+		$out = null;
+		if ( 'html' === $kind && in_array( $row->kind, array( 'link', 'image' ), true ) ) {
+			$out = null === $new
+				? Plainly_Linked_Html::unlink( $value, $row->raw, (int) $row->nth )
+				: Plainly_Linked_Html::change( $value, $row->kind, $row->raw, (int) $row->nth, $new );
+		} elseif ( in_array( $kind, array( 'link', 'image' ), true ) && $value === $row->raw ) {
+			$out = (string) $new;
+		}
+
+		/**
+		 * The value of a field after a change. Add-ons change the links they found themselves.
+		 *
+		 * @param string|null $out   New value, or null if the link wasn’t found.
+		 * @param string      $value Value before the change.
+		 * @param object      $row   Link row.
+		 * @param string|null $new   New address, or null to remove the link.
+		 * @param string      $kind  Kind of field.
+		 */
+		return apply_filters( 'plainly_linked_changed', $out, $value, $row, $new, $kind );
 	}
 
 	/**
@@ -98,6 +149,7 @@ class Plainly_Linked_Fixer {
 		delete_transient( $key );
 		self::refresh( $undo['type'], $undo['id'] );
 		Plainly_Linked_Store::restore_result( $undo['hash'], $undo['result'] );
+		do_action( 'plainly_linked_fixed', isset( $undo['count'] ) ? -1 * (int) $undo['count'] : -1 );
 		return true;
 	}
 
@@ -135,6 +187,22 @@ class Plainly_Linked_Fixer {
 	 * @return array{url:string,why:string}|null
 	 */
 	public static function suggest( $row ) {
+		/**
+		 * The suggested replacement for a link.
+		 *
+		 * @param array|null $best Address and why, or null.
+		 * @param object     $row  Link row.
+		 */
+		return apply_filters( 'plainly_linked_suggestion', self::own_suggestion( $row ), $row );
+	}
+
+	/**
+	 * The built-in suggestion.
+	 *
+	 * @param object $row Link row.
+	 * @return array{url:string,why:string}|null
+	 */
+	private static function own_suggestion( $row ) {
 		if ( 'moved' === $row->result && $row->final_url ) {
 			return array(
 				'url' => $row->final_url,

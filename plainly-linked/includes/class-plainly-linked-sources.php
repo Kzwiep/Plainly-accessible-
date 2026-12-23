@@ -164,7 +164,17 @@ class Plainly_Linked_Sources {
 				}
 			}
 		}
-		return $fields;
+
+		/**
+		 * The places in a source that can hold links. Add-ons can add their own,
+		 * with a kind of their own, and find the links in them with the
+		 * plainly_linked_found filter.
+		 *
+		 * @param array  $fields Name => array( kind, value ).
+		 * @param string $type   Source type.
+		 * @param string $id     Source ID.
+		 */
+		return (array) apply_filters( 'plainly_linked_fields', $fields, $type, $id );
 	}
 
 	/**
@@ -177,6 +187,19 @@ class Plainly_Linked_Sources {
 	 * @return bool
 	 */
 	public static function save_field( $type, $id, $field, $value ) {
+		/**
+		 * Lets add-ons save the fields they added.
+		 *
+		 * @param bool|null $saved True or false once handled, null to carry on.
+		 * @param string    $type  Source type.
+		 * @param string    $id    Source ID.
+		 * @param string    $field Field name.
+		 * @param string    $value New value.
+		 */
+		$saved = apply_filters( 'plainly_linked_save_field', null, $type, $id, $field, $value );
+		if ( null !== $saved ) {
+			return (bool) $saved;
+		}
 		if ( 'post' === $type ) {
 			$done = wp_update_post(
 				wp_slash(
@@ -216,6 +239,35 @@ class Plainly_Linked_Sources {
 	}
 
 	/**
+	 * Can this link be changed from the list?
+	 *
+	 * @param object $row Link row.
+	 * @return bool
+	 */
+	public static function can_change( $row ) {
+		// Elementor shows its own copy of a page, so a change to the page's text would never reach visitors.
+		$can = 'link' === $row->kind && ! ( 'post' === $row->source_type && 'content' === $row->field && self::is_elementor( $row->source_id ) );
+
+		/**
+		 * Whether a link can be changed from the list.
+		 *
+		 * @param bool   $can Can it?
+		 * @param object $row Link row.
+		 */
+		return (bool) apply_filters( 'plainly_linked_can_change', $can, $row );
+	}
+
+	/**
+	 * Is this page built with Elementor?
+	 *
+	 * @param int|string $id Post ID.
+	 * @return bool
+	 */
+	public static function is_elementor( $id ) {
+		return 'builder' === get_post_meta( (int) $id, '_elementor_edit_mode', true );
+	}
+
+	/**
 	 * May this person change this source?
 	 *
 	 * @param string $type Source type.
@@ -245,6 +297,8 @@ class Plainly_Linked_Sources {
 		foreach ( self::fields( $type, $id ) as $name => $field ) {
 			if ( 'html' === $field[0] ) {
 				$found = Plainly_Linked_Html::find( $field[1] );
+			} elseif ( ! in_array( $field[0], array( 'link', 'image' ), true ) ) {
+				$found = array();
 			} else {
 				$found = array(
 					array(
@@ -258,6 +312,16 @@ class Plainly_Linked_Sources {
 					),
 				);
 			}
+			/**
+			 * The links found in one field.
+			 *
+			 * @param array  $found Links. Each has kind, raw, nth, label, block, heading and removable, and can have place.
+			 * @param array  $field Kind and value of the field.
+			 * @param string $name  Field name.
+			 * @param string $type  Source type.
+			 * @param string $id    Source ID.
+			 */
+			$found = (array) apply_filters( 'plainly_linked_found', $found, $field, $name, $type, $id );
 			foreach ( $found as $item ) {
 				$url = self::absolute( $item['raw'], $base );
 				if ( '' === $url || ! self::wanted( $url, $item['kind'] ) ) {
@@ -265,7 +329,7 @@ class Plainly_Linked_Sources {
 				}
 				$item['url']   = $url;
 				$item['field'] = $name;
-				$item['place'] = self::place( $item );
+				$item['place'] = isset( $item['place'] ) ? $item['place'] : self::place( $item );
 				$items[]       = $item;
 			}
 		}
@@ -395,6 +459,12 @@ class Plainly_Linked_Sources {
 			$out['title'] = sprintf( __( 'Widget in “%s”', 'plainly-linked' ), isset( $widgets[ $row->source_id ] ) ? $widgets[ $row->source_id ] : '' );
 			$out['edit']  = admin_url( 'widgets.php' );
 		}
-		return $out;
+		/**
+		 * Name of a source and where to edit or see it.
+		 *
+		 * @param array  $out Title, type, edit and view.
+		 * @param object $row Link row.
+		 */
+		return (array) apply_filters( 'plainly_linked_describe', $out, $row );
 	}
 }

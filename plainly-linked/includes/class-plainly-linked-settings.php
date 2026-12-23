@@ -161,6 +161,11 @@ class Plainly_Linked_Settings {
 		} elseif ( $new['notify'] ) {
 			$note = 'bademail';
 		}
+		/**
+		 * Fires before the settings are saved, once the form has been checked.
+		 * Add-ons can save their own fields here.
+		 */
+		do_action( 'plainly_linked_save_settings' );
 		self::update( $new );
 
 		wp_safe_redirect( add_query_arg( 'note', $note, Plainly_Linked_Admin::url( 'settings' ) ) );

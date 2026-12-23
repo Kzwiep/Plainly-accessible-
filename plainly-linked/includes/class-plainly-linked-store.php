@@ -212,6 +212,20 @@ class Plainly_Linked_Store {
 	}
 
 	/**
+	 * Addresses in a group, for add-ons that work on many at once.
+	 *
+	 * @param string $group Group name, or "" for every group.
+	 * @param string $has   Only addresses that contain this text.
+	 * @param int    $limit At most this many.
+	 * @return array Rows, one for each address.
+	 */
+	public static function addresses( $group, $has = '', $limit = 500 ) {
+		global $wpdb;
+		$ids = $wpdb->get_col( $wpdb->prepare( 'SELECT MIN(id) FROM %i WHERE ignored = 0 AND grp LIKE %s AND ( url LIKE %s OR raw LIKE %s ) GROUP BY url_hash ORDER BY MIN(id) LIMIT %d', self::table(), '' === $group ? '%' : $group, '%' . $wpdb->esc_like( $has ) . '%', '%' . $wpdb->esc_like( $has ) . '%', $limit ) );
+		return array_filter( array_map( array( __CLASS__, 'row' ), $ids ) );
+	}
+
+	/**
 	 * Every place an address is used.
 	 *
 	 * @param string $hash Address fingerprint.

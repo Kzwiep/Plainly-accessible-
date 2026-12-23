@@ -51,7 +51,7 @@ class Plainly_Linked_Checker {
 	 * @return string Result code, or "again" if it needs a second try later.
 	 */
 	public static function check_row( $row, $scan ) {
-		$answer = self::check( $row->url, $row->raw );
+		$answer = self::answer_for( $row );
 		$result = $answer['result'];
 
 		if ( in_array( $result, self::TRY_AGAIN, true ) && (int) $row->fails < 1 ) {
@@ -67,6 +67,31 @@ class Plainly_Linked_Checker {
 
 		self::save( $row, $answer, $scan );
 		return $result;
+	}
+
+	/**
+	 * The answer for a row, with a chance for add-ons to help.
+	 *
+	 * @param object $row Row for the address.
+	 * @return array{result:string,code:int,final:string,chain:string[]}
+	 */
+	public static function answer_for( $row ) {
+		/**
+		 * Lets add-ons answer for addresses they know how to check.
+		 *
+		 * @param array|null $answer Array with result, and optionally code and final. Null to carry on.
+		 * @param object     $row    Row for the address.
+		 */
+		$answer = apply_filters( 'plainly_linked_check', null, $row );
+		$answer = is_array( $answer ) ? $answer + self::answer( 'ok' ) : self::check( $row->url, $row->raw );
+
+		/**
+		 * The answer for an address, before it is saved.
+		 *
+		 * @param array  $answer Result, code, final and chain.
+		 * @param object $row    Row for the address.
+		 */
+		return (array) apply_filters( 'plainly_linked_answer', $answer, $row );
 	}
 
 	/**
@@ -110,6 +135,22 @@ class Plainly_Linked_Checker {
 	 * @return string fix, moved, unsure or ok.
 	 */
 	public static function group( $result ) {
+		/**
+		 * Which list a result belongs in: fix, moved, unsure or ok.
+		 *
+		 * @param string $group  Group.
+		 * @param string $result Result code.
+		 */
+		return apply_filters( 'plainly_linked_group', self::own_group( $result ), $result );
+	}
+
+	/**
+	 * Which list the built-in results belong in.
+	 *
+	 * @param string $result Result code.
+	 * @return string
+	 */
+	private static function own_group( $result ) {
 		if ( 'ok' === $result ) {
 			return 'ok';
 		}
@@ -218,6 +259,7 @@ class Plainly_Linked_Checker {
 		$start     = $current;
 		$cookies   = array();
 		$permanent = true;
+		$chain     = array();
 
 		for ( $hop = 0; $hop < 8; $hop++ ) {
 			// The "safe" version refuses private network addresses, so a link can't be used to poke around inside a server.
@@ -248,6 +290,7 @@ class Plainly_Linked_Checker {
 			if ( $code >= 300 && $code < 400 && 304 !== $code && $location ) {
 				$permanent = $permanent && in_array( $code, array( 301, 308 ), true );
 				$current   = self::encode( preg_replace( '/#.*$/s', '', WP_Http::make_absolute_url( $location, $current ) ) );
+				$chain[]   = $current;
 				$cookies   = array_merge( $cookies, wp_remote_retrieve_cookies( $response ) );
 				continue;
 			}
@@ -262,7 +305,7 @@ class Plainly_Linked_Checker {
 					$result = 'moved';
 				}
 			}
-			return self::answer( $result, $code, $current !== $start ? $current : '' );
+			return self::answer( $result, $code, $current !== $start ? $current : '', $permanent ? $chain : array() );
 		}
 
 		// Going round in circles is usually a website asking for cookies or a sign-in.
@@ -361,13 +404,15 @@ class Plainly_Linked_Checker {
 	 * @param string $result Result code.
 	 * @param int    $code   Status number.
 	 * @param string $final  Where it ended up, if somewhere else.
-	 * @return array{result:string,code:int,final:string}
+	 * @param array  $chain  Every stop on the way, when all the moves are permanent.
+	 * @return array{result:string,code:int,final:string,chain:string[]}
 	 */
-	private static function answer( $result, $code = 0, $final = '' ) {
+	private static function answer( $result, $code = 0, $final = '', $chain = array() ) {
 		return array(
 			'result' => $result,
 			'code'   => $code,
 			'final'  => $final,
+			'chain'  => $chain,
 		);
 	}
 }

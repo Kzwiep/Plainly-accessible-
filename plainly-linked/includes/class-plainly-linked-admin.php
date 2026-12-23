@@ -54,6 +54,13 @@ class Plainly_Linked_Admin {
 		add_menu_page( __( 'Plainly Linked', 'plainly-linked' ), __( 'Links', 'plainly-linked' ) . $badge, self::CAPABILITY, self::SLUG, array( __CLASS__, 'render_results' ), 'dashicons-admin-links', 81 );
 		add_submenu_page( self::SLUG, __( 'Plainly Linked', 'plainly-linked' ), __( 'Check links', 'plainly-linked' ), self::CAPABILITY, self::SLUG, array( __CLASS__, 'render_results' ) );
 		add_submenu_page( self::SLUG, __( 'Plainly Linked settings', 'plainly-linked' ), __( 'Settings', 'plainly-linked' ), self::CAPABILITY, self::SLUG . '-settings', array( __CLASS__, 'render_settings' ) );
+
+		/**
+		 * Add-ons add their own screens to the Links menu here.
+		 *
+		 * @param string $parent Menu slug.
+		 */
+		do_action( 'plainly_linked_menu', self::SLUG );
 	}
 
 	/**
@@ -89,6 +96,13 @@ class Plainly_Linked_Admin {
 				'results' => self::url(),
 			)
 		);
+
+		/**
+		 * Fires after our own styles and script are added to one of our screens.
+		 *
+		 * @param string $page Screen slug.
+		 */
+		do_action( 'plainly_linked_assets', $page );
 	}
 
 	/**
@@ -132,7 +146,7 @@ class Plainly_Linked_Admin {
 	 *
 	 * @return array
 	 */
-	private static function numbers() {
+	public static function numbers() {
 		$counts = Plainly_Linked_Store::counts();
 		return array(
 			'headline' => self::headline( $counts['fix'] ),
@@ -206,7 +220,7 @@ class Plainly_Linked_Admin {
 				) + self::numbers()
 			);
 		}
-		if ( 'change' === $do || 'unlink' === $do ) {
+		if ( ( 'change' === $do || 'unlink' === $do ) && Plainly_Linked_Sources::can_change( $row ) ) {
 			self::ajax_fix( $row, 'unlink' === $do );
 		}
 		wp_send_json_error( array( 'message' => __( 'Something went wrong. Refresh the page and try again.', 'plainly-linked' ) ), 400 );
@@ -217,8 +231,8 @@ class Plainly_Linked_Admin {
 	 *
 	 * @param object $row Link row.
 	 */
-	private static function check_now( $row ) {
-		Plainly_Linked_Checker::save( $row, Plainly_Linked_Checker::check( $row->url, $row->raw ), max( 1, Plainly_Linked_Scan::state()['number'] ) );
+	public static function check_now( $row ) {
+		Plainly_Linked_Checker::save( $row, Plainly_Linked_Checker::answer_for( $row ), max( 1, Plainly_Linked_Scan::state()['number'] ) );
 	}
 
 	/**
@@ -347,7 +361,7 @@ class Plainly_Linked_Admin {
 	/**
 	 * The small branded header.
 	 */
-	private static function header() {
+	public static function header() {
 		$tag = (string) apply_filters( 'plainly_linked_header_tag', '' );
 		?>
 		<div class="plainly-linked-brand">
@@ -360,6 +374,16 @@ class Plainly_Linked_Admin {
 			</div>
 			<nav class="plainly-linked-brand-links" aria-label="<?php esc_attr_e( 'Plainly Linked', 'plainly-linked' ); ?>">
 				<a href="<?php echo esc_url( self::url() ); ?>"><?php esc_html_e( 'Check links', 'plainly-linked' ); ?></a>
+				<?php
+				/**
+				 * Links in the header, between the results and the settings.
+				 *
+				 * @param array $links Address => label.
+				 */
+				foreach ( (array) apply_filters( 'plainly_linked_header_links', array() ) as $url => $label ) {
+					echo '<a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
+				}
+				?>
 				<a href="<?php echo esc_url( self::url( 'settings' ) ); ?>"><?php esc_html_e( 'Settings', 'plainly-linked' ); ?></a>
 			</nav>
 		</div>
@@ -485,6 +509,27 @@ class Plainly_Linked_Admin {
 	}
 
 	/**
+	 * Kinds of link the list can be narrowed to.
+	 *
+	 * @return array
+	 */
+	private static function kinds() {
+		/**
+		 * Kinds of link the list can be narrowed to.
+		 *
+		 * @param array $kinds Kind => label.
+		 */
+		return (array) apply_filters(
+			'plainly_linked_kinds',
+			array(
+				''      => __( 'All', 'plainly-linked' ),
+				'link'  => __( 'Links', 'plainly-linked' ),
+				'image' => __( 'Pictures', 'plainly-linked' ),
+			)
+		);
+	}
+
+	/**
 	 * The list of links.
 	 *
 	 * @param array $state State.
@@ -494,7 +539,8 @@ class Plainly_Linked_Admin {
 		$tabs = self::tabs();
 		$tab  = isset( $_GET['show'] ) ? sanitize_key( $_GET['show'] ) : 'fix';
 		$tab  = isset( $tabs[ $tab ] ) ? $tab : 'fix';
-		$kind = isset( $_GET['kind'] ) && in_array( $_GET['kind'], array( 'link', 'image' ), true ) ? sanitize_key( $_GET['kind'] ) : '';
+		$kind = isset( $_GET['kind'] ) ? sanitize_key( $_GET['kind'] ) : '';
+		$kind   = isset( self::kinds()[ $kind ] ) ? $kind : '';
 		$page = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
 		// phpcs:enable
 		$counts = Plainly_Linked_Store::counts();
@@ -544,11 +590,7 @@ class Plainly_Linked_Admin {
 			<?php if ( $counts[ $tab ] ) : ?>
 				<p class="plainly-linked-kinds">
 					<?php
-					foreach ( array(
-						''      => __( 'All', 'plainly-linked' ),
-						'link'  => __( 'Links', 'plainly-linked' ),
-						'image' => __( 'Pictures', 'plainly-linked' ),
-					) as $value => $label ) {
+					foreach ( self::kinds() as $value => $label ) {
 						printf(
 							'<a href="%1$s" %2$s>%3$s</a> ',
 							esc_url(
@@ -571,6 +613,16 @@ class Plainly_Linked_Admin {
 			<?php endif; ?>
 		</div>
 
+		<?php
+		if ( $list['hashes'] ) {
+			/**
+			 * Fires above a list of links.
+			 *
+			 * @param string $tab fix, moved or unsure.
+			 */
+			do_action( 'plainly_linked_before_list', $tab );
+		}
+		?>
 		<?php if ( ! $list['hashes'] && ! Plainly_Linked_Scan::running() ) : ?>
 			<div class="plainly-linked-panel plainly-linked-empty">
 				<p><?php echo esc_html( $counts[ $tab ] ? __( 'Nothing here. Choose “All” to see the rest.', 'plainly-linked' ) : $tabs[ $tab ]['empty'] ); ?></p>
@@ -660,7 +712,24 @@ class Plainly_Linked_Admin {
 			<div class="plainly-linked-buttons plainly-linked-item-buttons">
 				<button type="button" class="button" data-do="recheck" aria-describedby="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'Check again', 'plainly-linked' ); ?></button>
 				<button type="button" class="button" data-do="ignore" aria-describedby="<?php echo esc_attr( $id ); ?>"><?php esc_html_e( 'It’s fine, hide this', 'plainly-linked' ); ?></button>
+				<?php
+				/**
+				 * Fires after the buttons for an address.
+				 *
+				 * @param array  $rows Every place the address is used.
+				 * @param string $id   ID of the heading, for aria-describedby.
+				 */
+				do_action( 'plainly_linked_item_buttons', $rows, $id );
+				?>
 			</div>
+			<?php
+			/**
+			 * Fires at the end of the box for an address.
+			 *
+			 * @param array $rows Every place the address is used.
+			 */
+			do_action( 'plainly_linked_item_end', $rows );
+			?>
 			<?php if ( (int) $first->code ) : ?>
 				<details>
 					<summary><?php esc_html_e( 'Technical details', 'plainly-linked' ); ?></summary>
@@ -684,6 +753,7 @@ class Plainly_Linked_Admin {
 	private static function render_place( $row ) {
 		$where = Plainly_Linked_Sources::describe( $row );
 		$can   = Plainly_Linked_Sources::can_edit( $row->source_type, $row->source_id );
+		$fix   = $can && Plainly_Linked_Sources::can_change( $row );
 		$name  = 'plainly-linked-place-' . (int) $row->id;
 		?>
 		<li class="plainly-linked-place" data-id="<?php echo (int) $row->id; ?>">
@@ -701,11 +771,11 @@ class Plainly_Linked_Admin {
 						if ( '' !== $row->label ) {
 							echo $row->place ? '. ' : '';
 							echo esc_html(
-								'image' === $row->kind
-									/* translators: %s: description of a picture. */
-									? sprintf( __( 'Picture described as “%s”', 'plainly-linked' ), wp_html_excerpt( $row->label, 100, '…' ) )
+								'link' === $row->kind
 									/* translators: %s: words that are linked. */
-									: sprintf( __( 'Linked words: “%s”', 'plainly-linked' ), wp_html_excerpt( $row->label, 100, '…' ) )
+									? sprintf( __( 'Linked words: “%s”', 'plainly-linked' ), wp_html_excerpt( $row->label, 100, '…' ) )
+									/* translators: %s: description of a picture. */
+									: sprintf( __( 'Described as “%s”', 'plainly-linked' ), wp_html_excerpt( $row->label, 100, '…' ) )
 							);
 						}
 						?>
@@ -713,7 +783,7 @@ class Plainly_Linked_Admin {
 				<?php endif; ?>
 			</div>
 			<div class="plainly-linked-buttons">
-				<?php if ( $can && 'image' !== $row->kind ) : ?>
+				<?php if ( $fix ) : ?>
 					<button type="button" class="button" data-do="form" aria-expanded="false" aria-describedby="<?php echo esc_attr( $name ); ?>"><?php esc_html_e( 'Change link', 'plainly-linked' ); ?></button>
 					<?php if ( (int) $row->removable ) : ?>
 						<button type="button" class="button" data-do="unlink" aria-describedby="<?php echo esc_attr( $name ); ?>"><?php esc_html_e( 'Remove link', 'plainly-linked' ); ?></button>
@@ -726,7 +796,7 @@ class Plainly_Linked_Admin {
 					<a class="plainly-linked-view" href="<?php echo esc_url( $where['view'] ); ?>" aria-describedby="<?php echo esc_attr( $name ); ?>"><?php esc_html_e( 'View page', 'plainly-linked' ); ?></a>
 				<?php endif; ?>
 			</div>
-			<?php if ( $can && 'image' !== $row->kind ) : ?>
+			<?php if ( $fix ) : ?>
 				<form class="plainly-linked-form" hidden>
 					<label for="<?php echo esc_attr( $name ); ?>-url"><?php esc_html_e( 'New address', 'plainly-linked' ); ?></label>
 					<input type="text" inputmode="url" spellcheck="false" autocapitalize="off" id="<?php echo esc_attr( $name ); ?>-url" value="<?php echo esc_attr( $row->raw ); ?>">
@@ -799,18 +869,30 @@ class Plainly_Linked_Admin {
 				<?php wp_nonce_field( 'plainly_linked_save' ); ?>
 
 				<div class="plainly-linked-panel">
-					<h2><?php esc_html_e( 'Weekly check', 'plainly-linked' ); ?></h2>
+					<h2><?php esc_html_e( 'Automatic checks', 'plainly-linked' ); ?></h2>
 					<?php
-					self::checkbox( 'weekly', __( 'Check my site every week', 'plainly-linked' ), (bool) $set['weekly'] );
+					/**
+					 * Label of the box that turns automatic checks on.
+					 *
+					 * @param string $label Label.
+					 */
+					$label = apply_filters( 'plainly_linked_schedule_label', __( 'Check my site every week', 'plainly-linked' ) );
+					self::checkbox( 'weekly', $label, (bool) $set['weekly'] );
 					self::checkbox( 'notify', __( 'Email me when something new breaks', 'plainly-linked' ), (bool) $set['notify'] );
 					?>
 					<p>
 						<label for="plainly-linked-email"><?php esc_html_e( 'Send the email to', 'plainly-linked' ); ?></label><br>
 						<input type="email" class="regular-text" id="plainly-linked-email" name="email" value="<?php echo esc_attr( $set['email'] ); ?>">
 					</p>
-					<p class="description"><?php esc_html_e( 'You only get an email in weeks when a link has stopped working. Hidden links are never included.', 'plainly-linked' ); ?></p>
+					<p class="description"><?php esc_html_e( 'You only get an email when a link has stopped working. Hidden links are never included.', 'plainly-linked' ); ?></p>
+					<?php
+					/**
+					 * Fires at the end of the automatic checks settings.
+					 */
+					do_action( 'plainly_linked_schedule_settings' );
+					?>
 					<?php if ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) : ?>
-						<p><strong><?php esc_html_e( 'A quick note:', 'plainly-linked' ); ?></strong> <?php esc_html_e( 'WordPress’s built-in scheduler is turned off on this site. Many web hosts replace it with their own. If weekly checks don’t happen, ask your host whether “WP-Cron” is running.', 'plainly-linked' ); ?></p>
+						<p><strong><?php esc_html_e( 'A quick note:', 'plainly-linked' ); ?></strong> <?php esc_html_e( 'WordPress’s built-in scheduler is turned off on this site. Many web hosts replace it with their own. If automatic checks don’t happen, ask your host whether “WP-Cron” is running.', 'plainly-linked' ); ?></p>
 					<?php endif; ?>
 				</div>
 
@@ -847,6 +929,12 @@ class Plainly_Linked_Admin {
 					<p><label><input type="radio" name="speed" value="gentle" <?php checked( $set['speed'], 'gentle' ); ?>> <?php esc_html_e( 'Gentle: slower, for small or busy web hosts', 'plainly-linked' ); ?></label></p>
 				</div>
 
+				<?php
+				/**
+				 * Fires at the end of the settings form.
+				 */
+				do_action( 'plainly_linked_settings' );
+				?>
 				<p><button class="button button-primary"><?php esc_html_e( 'Save settings', 'plainly-linked' ); ?></button></p>
 			</form>
 

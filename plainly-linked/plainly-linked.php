@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       Plainly Linked
+ * Plugin Name:       Plainly Linked – Broken Link Checker
  * Description:       Finds broken links and missing images, explains each one in plain English, and helps you fix it. No account, no link limits.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            kzwiep
@@ -18,9 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PLAINLY_LINKED_VERSION', '1.0.0' );
+define( 'PLAINLY_LINKED_VERSION', '1.1.0' );
 // Version of the hooks add-ons (such as Pro) rely on.
-define( 'PLAINLY_LINKED_API', 1 );
+define( 'PLAINLY_LINKED_API', 2 );
 define( 'PLAINLY_LINKED_DB', '1' );
 define( 'PLAINLY_LINKED_FILE', __FILE__ );
 define( 'PLAINLY_LINKED_DIR', plugin_dir_path( __FILE__ ) );

@@ -174,6 +174,9 @@
 		}
 	}
 
+	// Lets add-ons keep the numbers right too.
+	cfg.numbers = numbers;
+
 	/* Once every place is dealt with, the whole box says so. */
 	function finish( place, reply ) {
 		var item = place.closest( '.plainly-linked-item' );
