@@ -716,19 +716,23 @@ class Plainly_Linked_Admin {
 				/**
 				 * Fires after the buttons for an address.
 				 *
-				 * @param array  $rows Every place the address is used.
+				 * The list comes second because WordPress unwraps a first value that
+				 * is a list of one object.
+				 *
 				 * @param string $id   ID of the heading, for aria-describedby.
+				 * @param array  $rows Every place the address is used.
 				 */
-				do_action( 'plainly_linked_item_buttons', $rows, $id );
+				do_action( 'plainly_linked_item_buttons', $id, $rows );
 				?>
 			</div>
 			<?php
 			/**
 			 * Fires at the end of the box for an address.
 			 *
-			 * @param array $rows Every place the address is used.
+			 * @param string $id   ID of the heading.
+			 * @param array  $rows Every place the address is used.
 			 */
-			do_action( 'plainly_linked_item_end', $rows );
+			do_action( 'plainly_linked_item_end', $id, $rows );
 			?>
 			<?php if ( (int) $first->code ) : ?>
 				<details>

@@ -229,10 +229,10 @@ class Plainly_Linked_Scan {
 		/**
 		 * Fires when a full check has finished.
 		 *
-		 * @param array $new Newly broken links, one row for each address.
 		 * @param array $state Details of the check.
+		 * @param array $new   Newly broken links, one row for each address.
 		 */
-		do_action( 'plainly_linked_finished', $new, $state );
+		do_action( 'plainly_linked_finished', $state, $new );
 	}
 
 	/**

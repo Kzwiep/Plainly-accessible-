@@ -19,6 +19,7 @@ class Plainly_Linked_Fixer {
 	 * together, which saves the page once.
 	 *
 	 * @param object|object[] $rows Link row, or rows from one field of one source.
+	 *                              A row can have its own new address, in "to".
 	 * @param string|null     $new  New address, or null to remove the link.
 	 * @return string|WP_Error Undo code.
 	 */
@@ -51,7 +52,7 @@ class Plainly_Linked_Fixer {
 			if ( null === $new && ! (int) $one->removable ) {
 				return new WP_Error( 'cannot', __( 'This one can only be removed in the editor.', 'plainly-linked' ) );
 			}
-			$next = self::edit( $kind, $after, $one, $new );
+			$next = self::edit( $kind, $after, $one, null !== $new && isset( $one->to ) ? $one->to : $new );
 			if ( null !== $next ) {
 				$after = $next;
 				++$found;
@@ -205,7 +206,7 @@ class Plainly_Linked_Fixer {
 	private static function own_suggestion( $row ) {
 		if ( 'moved' === $row->result && $row->final_url ) {
 			return array(
-				'url' => $row->final_url,
+				'url' => self::keep_spot( $row->final_url, $row->raw ),
 				'why' => __( 'The new address of the same page', 'plainly-linked' ),
 			);
 		}
@@ -256,6 +257,18 @@ class Plainly_Linked_Fixer {
 			/* translators: %s: page title. */
 			'why' => sprintf( __( 'Your page “%s” has a similar name', 'plainly-linked' ), get_the_title( $best ) ),
 		) : null;
+	}
+
+	/**
+	 * Keep the "#part" at the end of an address when the rest of it changes.
+	 *
+	 * @param string $url New address.
+	 * @param string $raw Address as written now.
+	 * @return string
+	 */
+	public static function keep_spot( $url, $raw ) {
+		$spot = strstr( $raw, '#' );
+		return $spot && false === strpos( $url, '#' ) ? $url . $spot : $url;
 	}
 
 	/**

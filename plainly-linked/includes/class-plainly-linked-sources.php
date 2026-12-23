@@ -26,7 +26,12 @@ class Plainly_Linked_Sources {
 	 * @return string[]
 	 */
 	public static function post_types() {
-		return array_merge( (array) Plainly_Linked_Settings::get( 'types' ), self::SITE_TYPES );
+		/**
+		 * Post types whose links are checked.
+		 *
+		 * @param string[] $types Post types.
+		 */
+		return (array) apply_filters( 'plainly_linked_post_types', array_merge( (array) Plainly_Linked_Settings::get( 'types' ), self::SITE_TYPES ) );
 	}
 
 	/**
@@ -264,7 +269,7 @@ class Plainly_Linked_Sources {
 	 * @return bool
 	 */
 	public static function is_elementor( $id ) {
-		return 'builder' === get_post_meta( (int) $id, '_elementor_edit_mode', true );
+		return defined( 'ELEMENTOR_VERSION' ) && 'builder' === get_post_meta( (int) $id, '_elementor_edit_mode', true );
 	}
 
 	/**

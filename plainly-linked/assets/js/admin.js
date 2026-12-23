@@ -329,8 +329,11 @@
 		} );
 
 		list.addEventListener( 'submit', function ( event ) {
-			event.preventDefault();
 			var place = event.target.closest( '.plainly-linked-place' );
+			if ( ! place ) {
+				return; // A form from an add-on.
+			}
+			event.preventDefault();
 			var button = event.target.querySelector( '.button-primary' );
 			button.disabled = true;
 			send( 'change', { id: place.dataset.id, url: event.target.querySelector( 'input' ).value } ).then( function ( reply ) {
