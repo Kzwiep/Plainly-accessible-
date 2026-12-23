@@ -95,7 +95,7 @@ class Plainly_Linked_Sources {
 	private static function widgets() {
 		global $wp_registered_sidebars;
 		$out = array();
-		foreach ( wp_get_sidebars_widgets() as $sidebar => $widgets ) {
+		foreach ( (array) get_option( 'sidebars_widgets', array() ) as $sidebar => $widgets ) {
 			if ( 'wp_inactive_widgets' === $sidebar || ! is_array( $widgets ) || ! isset( $wp_registered_sidebars[ $sidebar ] ) ) {
 				continue;
 			}
