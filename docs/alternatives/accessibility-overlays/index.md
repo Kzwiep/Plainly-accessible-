@@ -1,68 +1,121 @@
 ---
 layout: default
-title: "accessiBe and UserWay alternative for WordPress: fix the source instead"
-description: "Looking for an alternative to accessiBe, UserWay or another accessibility widget? How overlays differ from a checker like Plainly Accessible, what each costs, and what the FTC said about overlay claims."
+title: "Looking for a UserWay or accessiBe alternative for WordPress?"
+description: "Thinking of moving on from UserWay, accessiBe or another accessibility widget? See what a widget can and can't do, what each one costs, and how to switch, step by step."
 permalink: /alternatives/accessibility-overlays/
 nav: guides
 ---
 
-# An alternative to accessiBe, UserWay and other overlays
+# Looking for a UserWay or accessiBe alternative?
 
 [All comparisons](../)
 
-Accessibility widgets, often called overlays, are the little round buttons in the corner of many websites. accessiBe, UserWay and AudioEye are the best-known names. They're easy to install, and many promise to make your site compliant in one step.
+You've probably seen that little round button in the corner of a website. Maybe there's one on yours. UserWay, accessiBe and AudioEye are the best-known names, and people often call them widgets or overlays.
 
-If you're looking for an alternative, you've probably started to wonder whether that promise holds up. This page explains the difference between an overlay and a checker like Plainly Accessible, what each costs, and when you might still want both.
+If you're here, you may be wondering if yours is really helping. Or maybe the renewal email just came, and you'd like to know what else is out there.
 
-*Prices checked on December 19, 2026. If anything here is out of date, [tell us](/support/) and we'll fix it.*
+You're in the right place. Let's look at what a widget does, what it can't do, and what you could try instead.
 
-## The short version
+*Prices and details checked on December 26, 2026. If something here is out of date, [please tell us](/support/) and we'll fix it.*
 
-- **An overlay** adds a widget on top of your site and tries to patch problems as each page loads. Your real pages stay as they were.
-- **Plainly Accessible** finds the problems in your actual pages and shows you, in plain English, how to fix them at the source. Once fixed, they stay fixed, with nothing added to your public site.
+## The short answer
+
+- **A widget** sits on top of your website. It tries to patch problems each time a page loads, but your real pages stay the same.
+- **A checker**, like our free plugin [Plainly Accessible](/accessible/), shows you what's wrong in your real pages and how to fix it. Once you've fixed something, it's fixed for everyone.
+
+Think of a loose step at your front door. A widget puts up a sign. A checker shows you which step it is, and hands you the screwdriver.
 
 ## Side by side
 
-| Feature | **Plainly Accessible** | **Typical overlay (accessiBe, UserWay)** |
-|---|---|---|
-| **What it does** | Checks your pages and explains each fix | Adds a visitor widget and applies automatic changes as pages load |
-| **Changes to your real pages** | Yes, you fix the source, guided step by step | No, the underlying pages stay the same |
-| **Added to your public site** | Nothing, unless you turn on an optional safe fix. Each one corrects a specific thing in your page code, such as a missing form label, and is the same for every visitor | A script on every page |
-| **Where the work happens** | In your WordPress dashboard; checks run in your browser | Through the vendor's script, loaded from their servers |
-| **Free version** | Yes, and it never stops working | A trial or a limited free widget; paid plans for the full product |
-| **Price per year** | Free, or Pro from **$129** for 1 site, **$279** for 5, **$899** for up to 50 | From **$490** per site, rising with traffic |
-| **Promise of compliance** | None. We tell you what automated checks can't catch | Varies by vendor; see below |
+| What to compare | **Plainly Accessible** | **UserWay** | **accessiBe** |
+|---|---|---|---|
+| **What it does** | Finds problems in your pages and shows you how to fix them | Adds a visitor menu and automatic patches | Adds a visitor menu and automatic patches |
+| **Your real pages** | Get better, one fix at a time | Stay the same | Stay the same |
+| **What visitors load** | Nothing extra, unless you turn on a safe fix | A script on every page | A script on every page |
+| **Menu for visitors** (text size, contrast) | No | Yes | Yes |
+| **Free to use** | Yes, for as long as you like | Free trial | Free trial |
+| **Yearly price for one site** | Free, or **$129** for Pro | From **$490**, for up to 100,000 page views a month | From **$490**, for up to 5,000 visits a month |
+| **If your site gets busier** | The price stays the same | The price goes up | The price goes up |
 
-accessiBe's widget plans start at $490 a year and rise with your site's traffic. UserWay's Pro widget is $490 a year for sites with up to 100,000 page views, according to [UserWay's pricing page](https://userway.org/pricing/).
+The prices come from [UserWay's pricing page](https://userway.org/pricing/) and [accessiBe's pricing page](https://accessibe.com/pricing). Ours are on our [pricing page](/pricing/).
 
-## What the FTC said about overlay claims
+## What UserWay says about its own widget
 
-In April 2025, the US Federal Trade Commission approved a [final order against accessiBe](https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million). The FTC said the company had claimed its widget could make any website compliant with WCAG, the main web accessibility standard. The order required accessiBe to pay $1 million and bars it from claiming its automated products can make any site compliant without evidence to back it up.
+We went and read UserWay's website, and we were glad to see how clear it is. It says:
 
-That doesn't mean every overlay is useless. It does mean you should be careful with any tool, ours included, that promises compliance or lawsuit protection from software alone.
+- the widget works on top of your website's code and doesn't change it
+- it's "a starting point, not an end state"
+- it can't make a WordPress site fully accessible by itself, because the theme and the content need fixing too
 
-## Why fixing the source works better
+We agree with all three. So whichever tool you choose, the real pages still need some care. That's the part we can help with.
 
-Most people who rely on accessibility, such as screen reader users and keyboard users, already have their own tools set up on their own devices. What gets in their way is a missing image description, a form field with no label, or a menu that can't be opened with a keyboard. Those live in your pages, and the reliable way to remove them is to fix the pages.
+## Which one is right for you?
 
-That's what Plainly Accessible is built for:
+**A widget might suit you if** you'd like to give visitors a menu for bigger text or stronger contrast, and you know the pages underneath still need work.
 
-- It finds common problems on any page and explains each one in plain English: what's wrong, who it affects and where to click in WordPress to fix it.
-- It tells you whether each problem comes from your content, your theme or a specific plugin, and writes the message to send that plugin's author.
-- It checks drafts when you click Publish, so new problems don't creep back in.
-- For common theme and plugin problems you can't easily edit yourself, it offers optional safe fixes: 11 in the free plugin and 18 with Pro, such as naming icon-only social links and labelling form fields. They change the page code your server sends, so they work for every visitor and every screen reader, with no widget and no script from anyone else.
-- Pro checks your whole site (or every site in a multisite network), keeps a history so you can see progress, sends a weekly summary, and makes branded PDF reports for clients.
+**Plainly Accessible might suit you if** you have a WordPress site, you want to fix the real problems, and you'd like someone to explain them without the jargon.
 
-We cover the overlay question in more depth in our guide, [Accessibility overlays: why one-click widgets don't fix your site](/guides/accessibility-overlays/).
+**You may need an accessibility expert if** you've had a legal complaint, or your site is large or complicated. A person can find things that no tool can, ours included.
 
-## Can you use both?
+## Why fixing the real page helps more
 
-Yes. Some people like offering visitors a text-size or contrast menu, and that's fine. Just don't let a widget take the place of fixing your pages. If you do keep one, run Plainly Accessible with the widget switched off, so you see what your site is really like underneath.
+Many people with disabilities already have their own tools. Someone who's blind may use a screen reader that they've set up just the way they like it. Someone else may use only a keyboard.
 
-## The part no tool can do for you
+They don't usually need another menu. They need your photo to have a description, your form to have labels, and your menu to open without a mouse. Those things live in your pages, so that's the best place to fix them.
 
-Automated checks, including ours, find only part of all accessibility problems. The rest needs a person to look, which is why Plainly Accessible includes a short hand-check list with every result. It helps you find and fix issues, but it does not make a site automatically compliant with the ADA, WCAG or any other standard.
+Here's how Plainly Accessible helps you do that:
 
-## Try it yourself
+- **It explains each problem in plain English:** what's wrong, who it affects, and where to click to fix it.
+- **It tells you where the problem comes from.** If it's your theme or a plugin, it even writes the message for you to send to its author.
+- **It checks new pages when you publish,** so old problems don't creep back in.
+- **It has optional safe fixes** for common theme problems you can't easily reach yourself. There are 11 in the free plugin, and 7 more in Pro. They improve the page itself, with no button and no outside script.
 
-You can [try Plainly Accessible in your browser](https://wordpress.org/plugins/plainly-accessible/) with the Live Preview button on WordPress.org, with nothing to install. If it helps, [see what Pro adds](/accessible/).
+## How to switch, step by step
+
+There's no need to rush, and you don't have to do it all in one day.
+
+1. **Install [Plainly Accessible](https://wordpress.org/plugins/plainly-accessible/).** It's free. Leave your widget where it is for now.
+2. **Switch your widget off for a few minutes** and check your home page. Now you can see what your site is like underneath.
+3. **Fix the most serious problems first.** Start with your busiest pages, like your home page, your contact page and anything people pay through.
+4. **Try your site with only the keyboard.** Press Tab to move and Enter to open things. Can you reach everything?
+5. **Look at your widget plan before you cancel.** Check when it renews. Some plans include an accessibility statement or legal support, so make sure you know what ends when it does.
+6. **Remove the widget when you're ready.** In WordPress, that usually means turning off its plugin. If someone pasted a script into your theme, ask them to take it out.
+7. **Check your pages once more,** and then every month or so.
+
+If you had an accessibility statement from your widget, you'll want to write a new one. It should say what you've really checked, and how people can reach you.
+
+## Questions people often ask
+
+### Can I keep my widget and use Plainly Accessible too?
+
+Of course. If your visitors like the menu, keep it. Just don't let it take the place of fixing your pages. And switch it off while you check, so you see the real picture.
+
+### Is there a free alternative to UserWay?
+
+Yes. Plainly Accessible is free on WordPress.org, and the free version doesn't run out. It works in a different way, though. It helps you fix your pages, and it doesn't add a menu for your visitors.
+
+### Will this make my site ADA compliant?
+
+No plugin can promise that, and please be careful with any that does. Automatic checks find only some of the problems. The rest need a person to look. That's why we give you a short list of things to check by hand.
+
+### What happened with accessiBe and the FTC?
+
+In April 2025, the US Federal Trade Commission [approved a final order](https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million) against accessiBe. The FTC said the company had claimed its tool could make any website meet the main accessibility guidelines, and that this wasn't backed up. accessiBe had to pay $1 million. It also can't make that claim again unless it has the evidence.
+
+The order was about accessiBe, not other companies. But it's a good reminder to look twice at big promises.
+
+### I feel silly for buying a widget. Was it a mistake?
+
+Please don't feel that way. You wanted your website to work for more people, and that's a lovely reason to do something. Now you know a little more, and you can take the next step.
+
+## Give it a try
+
+You can try Plainly Accessible in your browser, without installing anything. Go to [its page on WordPress.org](https://wordpress.org/plugins/plainly-accessible/) and click **Live Preview**.
+
+Would you like to know more about widgets first? Our guide explains [why one-click widgets don't fix your site](/guides/accessibility-overlays/).
+
+---
+
+*UserWay, accessiBe and AudioEye are names that belong to their owners. We're not connected with them. This page is general information, not legal advice.*
+
+*Sources: [UserWay: WordPress guide](https://userway.org/wp), [UserWay: about the widget](https://userway.org/llm-info/), [UserWay pricing](https://userway.org/pricing/), [accessiBe pricing](https://accessibe.com/pricing), [FTC final order, April 2025](https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million).*

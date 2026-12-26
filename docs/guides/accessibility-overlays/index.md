@@ -87,6 +87,8 @@ No judgment. Lots of good people bought one because the ads made it sound like t
 
 You don't have to rip it out today. But please don't treat it as "done." Start checking and fixing your pages using the steps above. Once the real problems are fixed, you can decide whether the widget is still worth paying for. Many people find it isn't.
 
+Thinking of moving on? Our page for people [looking for a UserWay or accessiBe alternative](../../alternatives/accessibility-overlays/) compares the prices and shows you how to switch, step by step.
+
 And if your overlay plan includes "legal protection," read the fine print carefully, so you know exactly what it does and doesn't cover.
 
 ## How to tell a checker from an overlay
