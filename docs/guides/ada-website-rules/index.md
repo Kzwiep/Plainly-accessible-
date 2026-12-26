@@ -89,7 +89,7 @@ Towns, school districts, libraries and special districts all over the country no
 - Show progress with clear reports
 - Keep new content accessible as staff add pages
 
-If that sounds like you, start building those skills and tools now. A year goes by quickly.
+If that sounds like you, start building those skills and tools now. A year goes by quickly. Our guide to [adding accessibility to your care plans](../accessibility-care-plans/) shows you how, with a monthly routine and a client email you can copy.
 
 ## What about the European Accessibility Act?
 

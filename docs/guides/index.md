@@ -29,6 +29,11 @@ Free, plain-English help for making your website work for everyone. Start with t
     <h3>ADA website rules: what changed in 2026</h3>
     <p>The new 2027 and 2028 deadlines, what applies to small businesses, and what to do next.</p>
   </a>
+  <a class="card" href="{{ site.baseurl }}/guides/accessibility-care-plans/">
+    <span class="icon" aria-hidden="true">🤝</span>
+    <h3>How to add accessibility to your WordPress care plans</h3>
+    <p>For freelancers and agencies: a monthly routine, real prices, and an email and report to copy.</p>
+  </a>
   <a class="card" href="{{ site.baseurl }}/guides/alt-text/">
     <span class="icon" aria-hidden="true">🖼️</span>
     <h3>How to write alt text in WordPress</h3>
