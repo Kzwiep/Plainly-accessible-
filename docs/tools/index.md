@@ -22,7 +22,7 @@ Quick checks you can run right here in your browser. They're free, there's nothi
   <a class="card" href="{{ site.baseurl }}/tools/reading-level-checker/">
     <span class="icon" aria-hidden="true">📝</span>
     <h3>Reading level checker</h3>
-    <p>Find the school grade your writing needs, plus the long sentences and wordy phrases to fix.</p>
+    <p>What grade level is your writing? Find out in seconds, and see the long sentences and wordy phrases to fix.</p>
   </a>
 </div>
 

@@ -74,7 +74,7 @@ Look at what changed. The sentences got shorter. "Prior to" became "early". And 
 
 ### For free, in your browser
 
-Paste your text into our [reading level checker](../../tools/reading-level-checker/). You'll see the grade, plus the exact sentences and words to fix. There's no sign-up, and your text never leaves your browser.
+Wondering what grade level your writing is? Paste it into our [free reading level checker](../../tools/reading-level-checker/). You'll see the grade, plus the exact sentences and words to fix. There's no sign-up, and your text never leaves your browser.
 
 Use at least 100 words. In a very short piece, one long word can swing the score.
 

@@ -1,18 +1,20 @@
 ---
 layout: default
-title: "Free reading level checker: what grade is your writing?"
-description: "Paste your text to see its reading grade level, long sentences, passive voice and wordy phrases, with a plainer word for each. Free, and nothing leaves your browser."
+title: "What grade level is my writing? Free reading level checker"
+description: "Paste your text and check its reading level in seconds. See the grade, the long sentences and the wordy phrases to fix. Free, no sign-up, and your text stays private."
 permalink: /tools/reading-level-checker/
 image: /assets/img/readable-card.png
 nav: tools
 no_cta: true
 ---
 
-<h1>Free reading level checker</h1>
+<h1>What grade level is my writing?</h1>
 
 <p><a href="{{ site.baseurl }}/tools/">All free tools</a></p>
 
-<p>Paste in a web page, an email or a blog post. You'll see the school grade someone needs to read it easily, plus the exact sentences and words to make plainer.</p>
+<p>Let's find out! Paste in something you've written, like a web page, an email, an essay or a blog post. You'll see what school grade someone needs to read it easily, and which sentences and words you could make simpler.</p>
+
+<p>It's free, there's no sign-up, and nobody sees your writing but you.</p>
 
 <div class="tool" role="group" aria-labelledby="rl-title">
   <h2 id="rl-title" class="sr">Reading level checker</h2>
@@ -41,39 +43,103 @@ no_cta: true
   <p class="tool-privacy"><span aria-hidden="true">🔒</span> Everything runs in your browser. Your text is never sent or saved anywhere.</p>
 </div>
 
-<h2>What does "reading level" mean?</h2>
+<h2>So, what does my score mean?</h2>
 
-<p>It's the US school grade that someone needs to have finished to read your text comfortably. "8th grade" means a typical 13 or 14 year old could follow it.</p>
+<p>First, don't worry if your number is higher than you hoped. It happens to nearly everyone, and it's usually easy to fix.</p>
 
-<p>That's not about talking down to people. Busy, tired, distracted adults read the same way: they skim, and they leave when it gets hard. Plain writing helps everyone, including people with dyslexia or a learning disability, and people reading in their second language.</p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th scope="col">Your score</th><th scope="col">How it feels to read</th><th scope="col">Just right for</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">6th grade or lower</th><td>Easy. Your reader can relax.</td><td>Health information, forms, instructions, urgent news</td></tr>
+    <tr><th scope="row">7th or 8th grade</th><td>Clear and comfortable.</td><td>Most websites, emails and product pages</td></tr>
+    <tr><th scope="row">9th to 12th grade</th><td>Your reader has to slow down a little.</td><td>People who already know the subject</td></tr>
+    <tr><th scope="row">College and above</th><td>Hard work, even for keen readers.</td><td>Specialist papers. For a website, try to bring it down.</td></tr>
+  </tbody>
+</table>
+</div>
 
-<h2>What level should you aim for?</h2>
+<h2>See the difference for yourself</h2>
+
+<p>Imagine your local library is closing for a day. Here's the same notice, written three ways. We scored each one with the checker on this page.</p>
+
+<blockquote>
+  <p><strong>12th grade:</strong> The library will be closed on Friday for scheduled maintenance. Materials may be returned using the exterior deposit box, and regular operating hours will resume on Saturday morning.</p>
+</blockquote>
+
+<blockquote>
+  <p><strong>7th grade:</strong> The library will be closed this Friday for repairs, but you can still return your books in the box by the front door. We'll open again on Saturday morning at our usual time.</p>
+</blockquote>
+
+<blockquote>
+  <p><strong>2nd grade:</strong> The library is closed on Friday. You can still drop off your books. Use the box by the front door. We open again on Saturday at 9.</p>
+</blockquote>
+
+<p>They all share the same news. But the first one sounds like a sign on a wall, and the second sounds like a person who's glad you came. That friendly middle one is a lovely place for most writing to land.</p>
+
+<h2>What is a "reading level", anyway?</h2>
+
+<p>It's the US school grade someone needs to have finished to read your words comfortably. "8th grade" means a typical 13 or 14 year old could follow along.</p>
+
+<p>Writing at that level isn't talking down to anyone. Think about how you read when you're tired, or busy, or standing in line with your phone. You skim. If it's hard going, you give up. We all do!</p>
+
+<p>Plain writing is a kindness to everyone. It helps most of all when someone has dyslexia or a learning disability, or is reading in their second language.</p>
+
+<h2>What should you aim for?</h2>
 
 <ul>
-  <li><strong>8th grade or lower</strong> for most websites, emails and product pages. This is the target most plain-language guides recommend.</li>
-  <li><strong>6th grade</strong> for health information, forms and anything people need to act on quickly.</li>
-  <li><strong>10th to 12th grade</strong> is fine for specialist or technical readers, but even experts read faster when you keep things simple.</li>
+  <li><strong>8th grade or lower</strong> suits most websites, emails and product pages. It's what most plain-language guides suggest.</li>
+  <li><strong>6th grade</strong> is best for health information, forms, and anything people need in a hurry.</li>
+  <li><strong>10th to 12th grade</strong> is fine if you're writing for people in your field. Even experts are grateful when you keep it simple, though.</li>
 </ul>
 
-<p>The accessibility guidelines (<a href="{{ site.baseurl }}/guides/what-is-wcag/">WCAG</a>) also cover this. Success criterion 3.1.5, "Reading Level", asks for a simpler version when text needs more than a lower secondary school level. That's roughly US grades 7 to 9.</p>
+<p>The web accessibility guidelines, called <a href="{{ site.baseurl }}/guides/what-is-wcag/">WCAG</a>, care about this too. One of them (3.1.5, "Reading Level") asks for a simpler version when your words need more than roughly a 7th to 9th grade level.</p>
 
-<p>Want to see what a good rewrite looks like? Our guide has <a href="{{ site.baseurl }}/guides/reading-level/">before-and-after examples and five easy fixes</a>.</p>
+<h2>Five easy ways to bring your score down</h2>
 
-<h2>How the score works</h2>
-
-<p>The main score uses the <strong>Flesch-Kincaid grade level</strong>. It looks at two things: how many words are in your sentences, and how many syllables are in your words. Long sentences and long words push the grade up.</p>
-
-<p>Formulas can't tell whether your writing makes sense, so treat the number as a guide, not a grade on your work. The list of things to improve is usually more useful than the score itself.</p>
-
-<h2>Quick ways to bring the level down</h2>
+<p>You don't have to start over. Pick one of these, make a few changes, and check again. It's fun to watch the number drop.</p>
 
 <ul>
-  <li><strong>Split long sentences.</strong> Aim for 15 to 20 words on average. One idea per sentence.</li>
-  <li><strong>Swap long words for short ones.</strong> "Use" instead of "utilize", "help" instead of "facilitate", "buy" instead of "purchase".</li>
-  <li><strong>Say who does what.</strong> "We'll review your form" is clearer than "Your form will be reviewed".</li>
-  <li><strong>Talk to your reader.</strong> Use "you" and "we". It naturally makes sentences shorter and friendlier.</li>
-  <li><strong>Use headings and lists</strong> so people can find their part without reading everything.</li>
+  <li><strong>Split your long sentences.</strong> Find the "and" in the middle, and try a period instead.</li>
+  <li><strong>Choose the everyday word.</strong> "Use" instead of "utilize". "Help" instead of "facilitate". "Buy" instead of "purchase".</li>
+  <li><strong>Say who's doing it.</strong> "We'll review your form" is warmer than "Your form will be reviewed".</li>
+  <li><strong>Talk to your reader.</strong> Say "you" and "we", just as you would in person.</li>
+  <li><strong>Add headings and lists.</strong> They help people find the part they came for.</li>
 </ul>
+
+<p>Here's a tip: read it out loud. If you run out of breath, your sentence is too long.</p>
+
+<p>Would you like to see more examples? Our guide has <a href="{{ site.baseurl }}/guides/reading-level/">before-and-after rewrites</a> you can borrow ideas from.</p>
+
+<h2>Questions people often ask</h2>
+
+<h3>Does a higher grade mean I'm a better writer?</h3>
+
+<p>Not at all. It only means your writing is harder to read. Making something clear takes real skill, so a low number is something to be proud of.</p>
+
+<h3>Is this the grade a teacher would give me?</h3>
+
+<p>No, so you can breathe easy! It's about how easy your words are to read. It can't judge your ideas, your facts or your spelling.</p>
+
+<h3>How do you work out the score?</h3>
+
+<p>We use a well-known formula called the <strong>Flesch-Kincaid grade level</strong>. It looks at how long your sentences are, and how many syllables are in your words. Longer means a higher grade.</p>
+
+<p>A formula can't tell if your writing makes sense, or if it made someone smile. So let the number guide you, and trust your own ear too.</p>
+
+<h3>Can I check a Word document or a Google Doc?</h3>
+
+<p>Yes, you can. Open your document, copy the text, and paste it into the box above.</p>
+
+<h3>Why did another checker give me a different grade?</h3>
+
+<p>Don't worry, neither one is broken. Checkers use different formulas, and they don't all count sentences and syllables the same way. Being a grade or two apart is normal.</p>
+
+<p>If you're curious, open "Other reading-level formulas" under your results to see four more scores. Then pick one checker and stay with it, so you can watch your writing get clearer.</p>
+
+<h3>Do you keep what I paste in?</h3>
+
+<p>Never. The check happens right on your own device. Your words aren't sent to us, and they aren't saved.</p>
 
 <aside class="article-cta" aria-label="Plainly Readable">
   <img src="{{ site.baseurl }}/assets/img/readable-icon.png" alt="" width="52" height="52">

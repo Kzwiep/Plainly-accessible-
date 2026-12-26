@@ -263,5 +263,7 @@ a.card h3 { color: var(--brand); }
   figure, .article img, .article table, .table-scroll, .article tr, .article blockquote, .article li, .article-cta { break-inside: avoid; }
   .article h2, .article h3 { break-after: avoid; }
   .article figure img { max-width: 100% !important; max-height: 6.4in; width: auto; }
+  .tool { break-inside: avoid; }
+  .tool textarea { height: 1.2in; }
   .zoom-hint, .site-header nav, .site-footer { display: none; }
 }
