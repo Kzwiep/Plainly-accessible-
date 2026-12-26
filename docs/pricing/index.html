@@ -14,7 +14,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:9}
 header{background:#fff;border-bottom:1px solid var(--line)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
 nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-weight:500}
 nav a:hover{text-decoration:underline}
@@ -57,8 +57,8 @@ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(-
 th,td{padding:12px 14px;text-align:left;border-top:1px solid var(--line);font-size:16px}
 thead th{background:#f0f0f1;border-top:0}
 td.c,th.c{text-align:center;width:16%}
-.yes{color:var(--ok);font-weight:800}
-.no{color:#8c8f94}
+.yes{color:#00691f;font-weight:800}
+.no{color:#646970}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
 .faq summary{font-weight:700;cursor:pointer}
 .faq p{margin:10px 0 0;color:var(--muted)}
@@ -68,7 +68,9 @@ td.c,th.c{text-align:center;width:16%}
 .guarantee p{margin:4px 0 0;color:#c3c4c7}
 footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var(--muted);font-size:15px;margin-top:48px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (max-width:640px){nav a{margin-left:12px;font-size:15px}.table-scroll{overflow-x:auto}}
+.table-scroll:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (max-width:820px){.top{flex-wrap:wrap}nav{display:flex;flex-wrap:wrap;gap:0 18px}nav a{margin-left:0;font-size:16px;padding:6px 0}.table-scroll{overflow-x:auto}}
+@media (max-width:480px){th,td{padding:10px 8px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -280,7 +282,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var
 
   <section class="section" aria-labelledby="compare">
     <h3 id="compare">What’s in each version of Plainly Accessible</h3>
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Plainly Accessible comparison table">
     <table>
       <thead><tr><th scope="col">Feature</th><th scope="col" class="c">Free</th><th scope="col" class="c">Pro</th><th scope="col" class="c">Agency</th></tr></thead>
       <tbody>
@@ -325,7 +327,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var
 
   <section class="section" aria-labelledby="compare-readable">
     <h3 id="compare-readable">What’s in each version of Plainly Readable</h3>
-    <div class="table-scroll">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Plainly Readable comparison table">
     <table>
       <thead><tr><th scope="col">Feature</th><th scope="col" class="c">Free</th><th scope="col" class="c">Pro</th><th scope="col" class="c">Agency</th></tr></thead>
       <tbody>
@@ -377,7 +379,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:22px 0;color:var
 </main>
 
 <footer>
-  <div class="wrap">Prices in US dollars. Checkout and billing are handled securely by Freemius, our reseller. Sales tax or VAT is added at checkout where required. <a href="../privacy/">Privacy</a> · <a href="../support/">Support</a></div>
+  <div class="wrap">Prices in US dollars. Checkout and billing are handled securely by Freemius, our reseller. Sales tax or VAT is added at checkout where required. <a href="../privacy/">Privacy</a> · <a href="../accessibility/">Accessibility</a> · <a href="../support/">Support</a></div>
 </footer>
 </body>
 </html>
