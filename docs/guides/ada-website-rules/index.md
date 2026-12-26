@@ -51,6 +51,8 @@ The original deadline for larger governments was April 2026. Then, on **April 20
 
 The technical standard didn't change. It's still WCAG 2.1 Level AA.
 
+Building a new site for a town or public service? Our guide shows you [how to choose an accessible WordPress theme](../accessible-government-wordpress-theme/).
+
 One important detail: the extra year doesn't mean governments can ignore accessibility until then. The Department of Justice was clear that the basic duty to serve people with disabilities online still applies today.
 
 ## Organizations with federal health funding: the Section 504 rule

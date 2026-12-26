@@ -260,7 +260,7 @@ a.card h3 { color: var(--brand); }
 
 /* Printing: keep each picture in one piece, and headings with the text below them. */
 @media print {
-  figure, .article img, .article tr { break-inside: avoid; }
+  figure, .article img, .article table, .table-scroll, .article tr, .article blockquote, .article li, .article-cta { break-inside: avoid; }
   .article h2, .article h3 { break-after: avoid; }
   .article figure img { max-width: 100% !important; max-height: 6.4in; width: auto; }
   .zoom-hint, .site-header nav, .site-footer { display: none; }
