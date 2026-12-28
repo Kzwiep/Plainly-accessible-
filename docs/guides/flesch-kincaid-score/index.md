@@ -19,7 +19,7 @@ Did you just get a number and wonder whether to be proud or worried? You're in t
 
 There are two scores with nearly the same name, and they run in opposite directions. That's why so many people get mixed up.
 
-| | Flesch-Kincaid grade level | Flesch reading ease |
+| The basics | Flesch-Kincaid grade level | Flesch reading ease |
 | --- | --- | --- |
 | **What it looks like** | A school grade, like 7.4 | Usually a number from 0 to 100, like 65 |
 | **Easier writing gets** | A lower number | A higher number |
