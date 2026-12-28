@@ -27,20 +27,24 @@ class Plainly_Linked_Settings {
 	/**
 	 * Every setting with its starting value.
 	 *
+	 * Anything that makes the site visit links by itself ("weekly" and
+	 * "new_links") starts turned off. Only the owner can turn it on.
+	 *
 	 * @return array
 	 */
 	public static function defaults() {
 		return array(
-			'types'    => array_keys( self::content_types() ),
-			'drafts'   => 0,
-			'comments' => 1,
-			'images'   => 1,
-			'external' => 1,
-			'skip'     => '',
-			'speed'    => 'normal',
-			'weekly'   => 0,
-			'notify'   => 0,
-			'email'    => get_option( 'admin_email' ),
+			'types'     => array_keys( self::content_types() ),
+			'drafts'    => 0,
+			'comments'  => 1,
+			'images'    => 1,
+			'external'  => 1,
+			'skip'      => '',
+			'speed'     => 'normal',
+			'weekly'    => 0,
+			'new_links' => 0,
+			'notify'    => 0,
+			'email'     => get_option( 'admin_email' ),
 		);
 	}
 
@@ -60,13 +64,13 @@ class Plainly_Linked_Settings {
 	}
 
 	/**
-	 * Save some settings and keep the rest. Turns the weekly check on or off.
+	 * Save some settings and keep the rest. Starts or cancels automatic checks to match.
 	 *
 	 * @param array $new Clean values.
 	 */
 	public static function update( $new ) {
 		update_option( self::OPTION, array_merge( self::get(), $new ), false );
-		Plainly_Linked_Scan::sync_weekly();
+		Plainly_Linked_Scan::sync_automatic();
 	}
 
 	/**
@@ -146,15 +150,16 @@ class Plainly_Linked_Settings {
 		$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
 		$note  = 'saved';
 		$new   = array(
-			'types'    => array_values( array_intersect( $types, array_keys( self::content_types() ) ) ),
-			'drafts'   => isset( $_POST['drafts'] ) ? 1 : 0,
-			'comments' => isset( $_POST['comments'] ) ? 1 : 0,
-			'images'   => isset( $_POST['images'] ) ? 1 : 0,
-			'external' => isset( $_POST['external'] ) ? 1 : 0,
-			'skip'     => isset( $_POST['skip'] ) ? sanitize_textarea_field( wp_unslash( $_POST['skip'] ) ) : '',
-			'speed'    => in_array( $speed, array( 'gentle', 'normal' ), true ) ? $speed : 'normal',
-			'weekly'   => isset( $_POST['weekly'] ) ? 1 : 0,
-			'notify'   => isset( $_POST['notify'] ) ? 1 : 0,
+			'types'     => array_values( array_intersect( $types, array_keys( self::content_types() ) ) ),
+			'drafts'    => isset( $_POST['drafts'] ) ? 1 : 0,
+			'comments'  => isset( $_POST['comments'] ) ? 1 : 0,
+			'images'    => isset( $_POST['images'] ) ? 1 : 0,
+			'external'  => isset( $_POST['external'] ) ? 1 : 0,
+			'skip'      => isset( $_POST['skip'] ) ? sanitize_textarea_field( wp_unslash( $_POST['skip'] ) ) : '',
+			'speed'     => in_array( $speed, array( 'gentle', 'normal' ), true ) ? $speed : 'normal',
+			'weekly'    => isset( $_POST['weekly'] ) ? 1 : 0,
+			'new_links' => isset( $_POST['new_links'] ) ? 1 : 0,
+			'notify'    => isset( $_POST['notify'] ) ? 1 : 0,
 		);
 		if ( is_email( $email ) ) {
 			$new['email'] = $email;

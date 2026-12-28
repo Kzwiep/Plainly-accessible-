@@ -327,17 +327,22 @@ class Plainly_Linked_Scan {
 	}
 
 	/**
-	 * Carry on in the background, for example after the browser tab was closed.
+	 * Carry on in the background: a check the owner started, for example after
+	 * the browser tab was closed, or automatic checks the owner turned on.
 	 */
 	public static function background() {
 		$state = self::state();
 		if ( self::running() ) {
+			if ( 'weekly' === $state['by'] && ! Plainly_Linked_Settings::get( 'weekly' ) ) {
+				self::stop();
+				return;
+			}
 			self::step( 20 );
 			if ( self::running() ) {
 				self::queue_background( 30 );
 			}
-		} elseif ( $state['number'] ) {
-			// Links added since the last check.
+		} elseif ( $state['number'] && Plainly_Linked_Settings::get( 'new_links' ) ) {
+			// Links added since the last check. Only if the owner turned this on.
 			self::check_some( $state['number'], microtime( true ) + 20 );
 			if ( Plainly_Linked_Store::progress( $state['number'] )['left'] ) {
 				self::queue_background( 45 );
@@ -357,9 +362,9 @@ class Plainly_Linked_Scan {
 	}
 
 	/**
-	 * Match the weekly schedule to the setting.
+	 * Match what is scheduled to what the owner has turned on.
 	 */
-	public static function sync_weekly() {
+	public static function sync_automatic() {
 		$next = wp_next_scheduled( 'plainly_linked_weekly' );
 		if ( Plainly_Linked_Settings::get( 'weekly' ) ) {
 			if ( ! $next ) {
@@ -367,6 +372,14 @@ class Plainly_Linked_Scan {
 			}
 		} elseif ( $next ) {
 			wp_clear_scheduled_hook( 'plainly_linked_weekly' );
+		}
+
+		if ( self::running() ) {
+			if ( 'weekly' === self::state()['by'] && ! Plainly_Linked_Settings::get( 'weekly' ) ) {
+				self::stop();
+			}
+		} elseif ( ! Plainly_Linked_Settings::get( 'new_links' ) ) {
+			wp_clear_scheduled_hook( 'plainly_linked_continue' );
 		}
 	}
 
@@ -379,7 +392,8 @@ class Plainly_Linked_Scan {
 	}
 
 	/**
-	 * Keep up with edits between checks.
+	 * Keep the list up to date with edits between checks. This only reads the
+	 * post. New links are visited only if the owner turned that on.
 	 *
 	 * @param int     $id   Post ID.
 	 * @param WP_Post $post Post.
@@ -397,7 +411,7 @@ class Plainly_Linked_Scan {
 			return;
 		}
 		Plainly_Linked_Sources::collect( 'post', $id, $state['number'] );
-		if ( Plainly_Linked_Store::progress( $state['number'] )['left'] ) {
+		if ( Plainly_Linked_Settings::get( 'new_links' ) && Plainly_Linked_Store::progress( $state['number'] )['left'] ) {
 			self::queue_background( 30 );
 		}
 	}
