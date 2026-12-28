@@ -3,6 +3,11 @@ layout: default
 title: "What is alt text? How to write it, with examples"
 description: "Alt text is a short description of an image for people who can't see it. See good and bad examples, how long it should be, and where to add it."
 permalink: /guides/alt-text/
+image:
+  path: /assets/img/share/alt-text.png
+  width: 1200
+  height: 630
+  alt: "What is alt text? How to write it, with examples"
 ---
 
 # What is alt text? How to write it, with examples

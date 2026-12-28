@@ -3,7 +3,11 @@ layout: default
 title: "Free broken link checker for WordPress"
 description: "Find broken links and missing pictures on your WordPress site, see what's wrong in plain English, and fix each one. Free, with no account or link limits."
 permalink: /linked/
-image: /assets/img/linked-card.png
+image:
+  path: /assets/img/linked-card.png
+  width: 1200
+  height: 630
+  alt: "Plainly Linked: find broken links on your WordPress site, and fix each one in plain English"
 wide: true
 nav: linked
 ---
@@ -103,7 +107,7 @@ nav: linked
     <div class="grid">
       <div class="card">
         <h3>They let visitors down</h3>
-        <p>Someone was interested enough to click. A "not found" page can be the moment they give up and leave.</p>
+        <p>Someone was interested enough to click. A <a href="{{ site.baseurl }}/guides/404-error/">"not found" page</a> can be the moment they give up and leave.</p>
       </div>
       <div class="card">
         <h3>They're hard to spot</h3>

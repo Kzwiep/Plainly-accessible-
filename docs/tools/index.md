@@ -5,6 +5,11 @@ description: "Free tools for website owners: check color contrast, find your rea
 permalink: /tools/
 nav: tools
 no_cta: true
+image:
+  path: /assets/img/share/tools.png
+  width: 1200
+  height: 630
+  alt: "Free website tools that speak plain English"
 ---
 
 # Free tools

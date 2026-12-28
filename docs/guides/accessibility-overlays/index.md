@@ -3,6 +3,11 @@ layout: default
 title: "Accessibility overlays: why they don't fix your site"
 description: "What accessibility widgets do, why they don't make a website accessible, what people with disabilities say about them, and what to do instead."
 permalink: /guides/accessibility-overlays/
+image:
+  path: /assets/img/share/overlays.png
+  width: 1200
+  height: 630
+  alt: "Why one-click accessibility widgets don't fix your site"
 ---
 
 # Accessibility overlays: why one-click widgets don't fix your site

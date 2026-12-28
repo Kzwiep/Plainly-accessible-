@@ -174,6 +174,17 @@
 		var t = fgText.value; fgText.value = bgText.value; bgText.value = t; update();
 	} );
 
+	$( 'copy-link' ).addEventListener( 'click', function () {
+		var fg = parse( fgText.value ), bg = parse( bgText.value ), note = $( 'copy-note' );
+		if ( ! fg || ! bg ) { note.textContent = 'Fix the color code above first, then copy the link.'; return; }
+		var link = window.location.origin + window.location.pathname + '?fg=' + hex( fg ).slice( 1 ) + '&bg=' + hex( bg ).slice( 1 );
+		var showLink = function () { note.textContent = 'Copy this link: ' + link; };
+		if ( ! navigator.clipboard ) { showLink(); return; }
+		navigator.clipboard.writeText( link ).then( function () {
+			note.textContent = 'Link copied. Anyone who opens it will see these two colors.';
+		}, showLink );
+	} );
+
 	try {
 		var params = new URLSearchParams( window.location.search );
 		if ( parse( params.get( 'fg' ) ) ) { fgText.value = '#' + params.get( 'fg' ).replace( '#', '' ); }

@@ -4,6 +4,11 @@ title: "Add accessibility to your WordPress care plans"
 description: "For freelancers and agencies: what to check each month, what others charge, what never to promise, and a client email and report to copy."
 permalink: /guides/accessibility-care-plans/
 no_cta: true
+image:
+  path: /assets/img/share/care-plans.png
+  width: 1200
+  height: 630
+  alt: "How to add accessibility to your WordPress care plans"
 ---
 
 # How to add accessibility to your WordPress care plans

@@ -26,7 +26,20 @@ Our Pro add-ons are sold through [Freemius](https://freemius.com/), which acts a
 
 ## This website
 
-This website has no analytics, advertising or tracking cookies. It's hosted on GitHub Pages, which may keep standard server logs, such as IP addresses, for security. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+This website has no advertising and no tracking cookies.
+
+We count visits with [GoatCounter](https://www.goatcounter.com/), a small, privacy-friendly counter. It helps us see which pages people find useful. Here's what it tells us:
+
+- which pages were visited, and roughly when
+- which website or search engine someone came from
+- the browser, operating system, screen size and country, added up as totals
+- how many times our "get the plugin" and Pro checkout links were clicked
+
+It doesn't use cookies or save anything on your device. GoatCounter uses your IP address for a moment to work out your country and to avoid counting you twice, but it doesn't store it. We can't tell who you are, and we don't sell or share these numbers. You can read [GoatCounter's privacy details](https://www.goatcounter.com/help/privacy).
+
+What you type into our free tools stays in your browser. The counter never receives your text, your colors or your answers.
+
+The site is hosted on GitHub Pages, which may keep standard server logs, such as IP addresses, for security. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 ## Emails to us
 

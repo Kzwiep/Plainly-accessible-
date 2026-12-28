@@ -54,6 +54,16 @@
 		return n + suf + ' grade';
 	}
 
+	// How the reading ease score feels, matching the table in our guide.
+	function easeLabel( e ) {
+		return e >= 90 ? 'very easy' : e >= 80 ? 'easy' : e >= 70 ? 'fairly easy' : e >= 60 ? 'plain English' : e >= 50 ? 'fairly hard' : e >= 30 ? 'hard' : 'very hard';
+	}
+
+	function gradeText( g ) { return g < 1 ? 'below grade 1' : 'grade ' + g; }
+
+	// The previous check, so people can see their edits working. Kept in memory only.
+	var last = null;
+
 	function check() {
 		var text = input.value.replace( /\r/g, '' );
 		var segments = text.split( /\n\s*\n/ ).map( function ( t, i ) {
@@ -75,14 +85,23 @@
 
 		var head = el( 'div', 'rl-score ' + ( ok ? 'is-ok' : 'is-high' ) );
 		head.appendChild( el( 'p', 'ratio-label', 'Reading level' ) );
-		var big = el( 'p', 'ratio', grade( r.grade ) );
+		var big = el( 'p', 'ratio', r.grade < 1 ? 'Below grade 1' : 'Grade ' + r.grade );
 		big.id = 'rl-grade';
 		big.tabIndex = -1;
 		head.appendChild( big );
 		var summary = ok
 			? 'Nice work. This is at or below your ' + grade( target ) + ' target, so most people can read it easily.'
-			: 'This is above your ' + grade( target ) + ' target. Shorter sentences and plainer words will bring it down.';
+			: 'This is ' + ( r.grade - target <= 1 ? 'just ' : '' ) + 'above your ' + grade( target ) + ' target. Shorter sentences and plainer words will bring it down.';
 		head.appendChild( el( 'p', 'verdict', r.label + '. ' + summary ) );
+		if ( last && last.text !== text ) {
+			var diff = Math.round( ( last.grade - r.grade ) * 10 ) / 10;
+			var note = 'Your last check was ' + gradeText( last.grade ) + '. ';
+			note += diff > 0 ? 'This one is easier to read!' : diff < 0 ? 'This one is a little harder to read.' : 'This one is the same.';
+			var cmp = el( 'p', 'hint', note );
+			cmp.id = 'rl-compare';
+			head.appendChild( cmp );
+		}
+		last = { text: text, grade: r.grade };
 		if ( r.tooShort ) {
 			head.appendChild( el( 'p', 'hint', 'Your text is under 100 words, so treat this score as a rough guide.' ) );
 		}
@@ -94,7 +113,7 @@
 			[ 'Sentences', r.sentences ],
 			[ 'Average sentence', r.avgSentenceWords + ' words' ],
 			[ 'Long words (3+ syllables)', r.complexWordPct + '%' ],
-			[ 'Reading ease', r.ease + ' / 100' ],
+			[ 'Flesch reading ease', r.ease + ' (' + easeLabel( r.ease ) + ')' ],
 			[ 'Reading time', r.readingMinutes + ' min' ]
 		].forEach( function ( p ) {
 			var d = el( 'div' );
@@ -159,14 +178,15 @@
 		out.appendChild( more );
 
 		out.hidden = false;
-		$( 'rl-status' ).textContent = 'Reading level: ' + grade( r.grade ) + '. ' + total + ' things to improve.';
+		$( 'rl-status' ).textContent = 'Reading level: ' + gradeText( r.grade ) + '. Flesch reading ease: ' + r.ease + ', ' + easeLabel( r.ease ) + '. ' + total + ( total === 1 ? ' thing' : ' things' ) + ' to improve.';
 		big.focus();
 	}
 
 	$( 'rl-check' ).addEventListener( 'click', check );
-	$( 'rl-sample' ).addEventListener( 'click', function () { input.value = SAMPLE; check(); } );
+	$( 'rl-sample' ).addEventListener( 'click', function () { last = null; input.value = SAMPLE; check(); } );
 	$( 'rl-clear' ).addEventListener( 'click', function () {
 		input.value = '';
+		last = null;
 		$( 'rl-results' ).hidden = true;
 		$( 'rl-status' ).textContent = '';
 		input.focus();
