@@ -39,7 +39,7 @@ Some websites turn link checkers away even though the link works fine for people
 
 **A weekly check, if you want it**
 
-Turn it on and your site is checked every week. You get an email only when something new has stopped working.
+It's off until you turn it on. Your site is then checked every week, and you can get an email when something new has stopped working.
 
 **Coming from Broken Link Checker?**
 
@@ -49,9 +49,26 @@ Bring over the addresses you chose not to check and the links you marked as fine
 
 There is no account, no limit on links and no outside checking service. The plugin uses one table in your own database, and deleting the plugin removes everything it stored.
 
-= Visits to other websites =
+== External services ==
 
-To find out whether a link works, your site visits the addresses you have linked to. This happens when you press "Check my site", during the weekly check if you turned it on, and shortly after you add a link to a page. The website being visited can see your server's IP address and a name that says "PlainlyLinked", and the address it was asked for. Nothing else is sent, and nothing is sent to the makers of this plugin. You can turn off checking other websites in Settings.
+This plugin has no service of its own, and it sends nothing to its makers. To find out whether a link works, your site has to visit it, so it contacts the websites that your own content links to.
+
+**When this happens**
+
+* When you press "Check my site". If you leave the page, the check you started finishes in the background.
+* When you press "Check again" on a link, or save a new address for a link in the results.
+* Every week, only if you turn on "Check my site every week". It is off by default.
+* Shortly after you save a page with new links, only if you turn on "Check new links shortly after I save a page". It is off by default.
+
+**What is sent**
+
+The website being visited, and any website it forwards to, can see your server's IP address, the address that was asked for, your site's language, and a name that says "PlainlyLinked" with its version and home page. No information about you, your visitors or your content is added.
+
+If a website's name can't be found, your server may also look up the name "wordpress.org" to see whether its own connection is working. This is a name lookup only, and nothing is sent to that website.
+
+**Your choices**
+
+Turning an automatic check off in Settings also cancels any that are waiting. You can leave out addresses you don't want visited, or turn off checking other websites altogether. Each website you link to has its own terms and privacy policy.
 
 == Installation ==
 
@@ -68,6 +85,10 @@ The check runs in small steps, and visitors' pages don't load anything from this
 = How long does a check take? =
 
 It depends on how many different addresses you link to. You can leave the page, and the check carries on in the background.
+
+= Does it visit other websites by itself? =
+
+No, not unless you ask it to. Automatic checks are off by default, and you can turn them on in Settings. See "External services" for what other websites can see.
 
 = Why is a working link in "Couldn't confirm"? =
 

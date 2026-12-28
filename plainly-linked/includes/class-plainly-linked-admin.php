@@ -413,6 +413,16 @@ class Plainly_Linked_Admin {
 	}
 
 	/**
+	 * What other websites can see when a link is tested. Shown wherever a check
+	 * can be started or turned on.
+	 *
+	 * @return string
+	 */
+	private static function visit_note() {
+		return __( 'To test a link, your site visits it. The website it belongs to can see your server’s IP address and which address was visited. Nothing is sent to us.', 'plainly-linked' );
+	}
+
+	/**
 	 * First visit.
 	 */
 	private static function render_welcome() {
@@ -425,15 +435,15 @@ class Plainly_Linked_Admin {
 			<h2><?php esc_html_e( 'Find links that don’t work', 'plainly-linked' ); ?></h2>
 			<p><?php esc_html_e( 'We’ll go through your pages, posts, comments, menus and widgets, try every link and picture, and tell you which ones need fixing. Nothing on your site changes until you press a button.', 'plainly-linked' ); ?></p>
 			<p>
-				<label><input type="checkbox" id="plainly-linked-weekly" checked>
+				<label><input type="checkbox" id="plainly-linked-weekly" <?php checked( (bool) Plainly_Linked_Settings::get( 'weekly' ) ); ?>>
 				<?php
 				/* translators: %s: email address. */
-				echo esc_html( sprintf( __( 'Check again every week, and email %s if something new breaks', 'plainly-linked' ), Plainly_Linked_Settings::get( 'email' ) ) );
+				echo esc_html( sprintf( __( 'Also check by itself every week, and email %s if something new breaks (optional)', 'plainly-linked' ), Plainly_Linked_Settings::get( 'email' ) ) );
 				?>
 				</label>
 			</p>
 			<p><button type="button" class="button button-primary" data-start="first"><?php esc_html_e( 'Check my site', 'plainly-linked' ); ?></button></p>
-			<p class="description"><?php esc_html_e( 'To test a link, your site visits it, the way a browser would. No account is needed and your results stay on your site.', 'plainly-linked' ); ?></p>
+			<p class="description"><?php echo esc_html( self::visit_note() ); ?> <?php esc_html_e( 'No account is needed and your results stay on your site.', 'plainly-linked' ); ?></p>
 		</div>
 		<?php
 		if ( $found['skip'] || $found['hidden'] ) {
@@ -544,7 +554,8 @@ class Plainly_Linked_Admin {
 		$page = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
 		// phpcs:enable
 		$counts = Plainly_Linked_Store::counts();
-		$total  = Plainly_Linked_Store::progress( $state['number'] )['total'];
+		$count  = Plainly_Linked_Store::progress( $state['number'] );
+		$total  = $count['total'] - $count['left'];
 		$list   = Plainly_Linked_Store::page( $tab, $kind, $page, self::PER_PAGE );
 		$pages  = max( 1, (int) ceil( $list['total'] / self::PER_PAGE ) );
 		if ( $page > $pages ) {
@@ -572,6 +583,15 @@ class Plainly_Linked_Admin {
 					}
 					?>
 				</p>
+				<?php if ( $state['finished'] && $count['left'] ) : ?>
+					<p>
+						<?php
+						/* translators: %s: number of links. */
+						echo esc_html( sprintf( _n( '%s address hasn’t been checked yet. Press “Check my site” to include it.', '%s addresses haven’t been checked yet. Press “Check my site” to include them.', $count['left'], 'plainly-linked' ), number_format_i18n( $count['left'] ) ) );
+						?>
+					</p>
+				<?php endif; ?>
+				<p class="description"><?php echo esc_html( self::visit_note() ); ?></p>
 			</div>
 			<div class="plainly-linked-buttons">
 				<button type="button" class="button button-primary" data-start="again"><?php esc_html_e( 'Check my site', 'plainly-linked' ); ?></button>
@@ -848,9 +868,10 @@ class Plainly_Linked_Admin {
 	 * @param string $name  Setting name.
 	 * @param string $label Label.
 	 * @param bool   $on    Ticked?
+	 * @param string $help  ID of the text that explains it, if there is one.
 	 */
-	private static function checkbox( $name, $label, $on ) {
-		printf( '<p><label><input type="checkbox" name="%1$s" value="1" %2$s> %3$s</label></p>', esc_attr( $name ), checked( $on, true, false ), esc_html( $label ) );
+	private static function checkbox( $name, $label, $on, $help = '' ) {
+		printf( '<p><label><input type="checkbox" name="%1$s" value="1" %2$s%4$s> %3$s</label></p>', esc_attr( $name ), checked( $on, true, false ), esc_html( $label ), $help ? ' aria-describedby="' . esc_attr( $help ) . '"' : '' );
 	}
 
 	/**
@@ -874,6 +895,7 @@ class Plainly_Linked_Admin {
 
 				<div class="plainly-linked-panel">
 					<h2><?php esc_html_e( 'Automatic checks', 'plainly-linked' ); ?></h2>
+					<p id="plainly-linked-automatic-help"><?php esc_html_e( 'These are off unless you turn them on. While they’re off, links are only tested when you press a button.', 'plainly-linked' ); ?> <?php echo esc_html( self::visit_note() ); ?></p>
 					<?php
 					/**
 					 * Label of the box that turns automatic checks on.
@@ -881,7 +903,8 @@ class Plainly_Linked_Admin {
 					 * @param string $label Label.
 					 */
 					$label = apply_filters( 'plainly_linked_schedule_label', __( 'Check my site every week', 'plainly-linked' ) );
-					self::checkbox( 'weekly', $label, (bool) $set['weekly'] );
+					self::checkbox( 'weekly', $label, (bool) $set['weekly'], 'plainly-linked-automatic-help' );
+					self::checkbox( 'new_links', __( 'Check new links shortly after I save a page', 'plainly-linked' ), (bool) $set['new_links'], 'plainly-linked-automatic-help' );
 					self::checkbox( 'notify', __( 'Email me when something new breaks', 'plainly-linked' ), (bool) $set['notify'] );
 					?>
 					<p>
@@ -973,7 +996,7 @@ class Plainly_Linked_Admin {
 			<div class="plainly-linked-panel">
 				<h2><?php esc_html_e( 'What this plugin stores', 'plainly-linked' ); ?></h2>
 				<p><?php esc_html_e( 'One table with your links and their results, your settings, and the list of hidden links. Changes you can undo are kept for a day. Everything is in your own database, and all of it is removed if you delete the plugin.', 'plainly-linked' ); ?></p>
-				<p><?php esc_html_e( 'To test a link, your site visits that address. The website it belongs to can see your server’s address and the name “PlainlyLinked”, the same way it sees any visitor. Nothing is sent to us.', 'plainly-linked' ); ?></p>
+				<p><?php echo esc_html( self::visit_note() ); ?> <?php esc_html_e( 'It also sees the name “PlainlyLinked” and your site’s language.', 'plainly-linked' ); ?></p>
 			</div>
 		</div>
 		<?php
