@@ -41,8 +41,8 @@ Free, plain-English help for making your website work for everyone. Start with t
   </a>
   <a class="card" href="{{ site.baseurl }}/guides/alt-text/">
     <span class="icon" aria-hidden="true">🖼️</span>
-    <h3>How to write alt text in WordPress</h3>
-    <p>What to write for each image, with examples, and where to add it in WordPress, Elementor and Divi.</p>
+    <h3>What is alt text? How to write it, with examples</h3>
+    <p>Good and bad examples, how long it should be, and where to add it in WordPress and other places.</p>
   </a>
   <a class="card" href="{{ site.baseurl }}/guides/reading-level/">
     <span class="icon" aria-hidden="true">✏️</span>
