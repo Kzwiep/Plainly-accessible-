@@ -117,7 +117,7 @@ By now, you probably have a list. That's normal! Here's the order to tackle it i
 
 1. **Anything that stops someone from finishing a task.** If a visitor can't send your contact form or reach your checkout using only the keyboard, fix that before anything else.
 2. **Problems that show up on every page.** These usually come from your theme or a plugin. Fix them once in your theme settings, or ask the theme's author for help.
-3. **Page-by-page problems.** Things like image descriptions, link text, headings and color contrast. These are usually quick fixes in the block editor.
+3. **Page-by-page problems.** Things like image descriptions, link text, headings and [color contrast](../../tools/contrast-checker/). These are usually quick fixes in the block editor.
 
 Not sure how to fix something? Our [fix guides](../) explain each common problem in plain English, with steps for the block editor and page builders like Elementor and Divi.
 

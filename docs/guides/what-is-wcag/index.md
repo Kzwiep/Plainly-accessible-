@@ -39,7 +39,7 @@ Honestly, if you keep these four questions in the back of your mind, most of the
 Each rule in WCAG has a level, a bit like difficulty settings:
 
 - **Level A** is the must-have stuff. Miss these, and some people can't use your site at all. Example: every image needs a text description.
-- **Level AA** covers the most common barriers. Example: your text needs enough contrast against its background so people can actually read it.
+- **Level AA** covers the most common barriers. Example: your text needs enough contrast against its background so people can actually read it. You can test yours with our [free contrast checker](../../tools/contrast-checker/).
 - **Level AAA** is the gold standard. Lovely where you can manage it, but nobody expects a whole website to hit it.
 
 Here's the one thing to take away: **aim for Level AA.** It includes everything in Level A, and it's what laws, contracts and accessibility policies almost always ask for.

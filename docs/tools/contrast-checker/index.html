@@ -67,6 +67,11 @@ nav: tools
     <p class="fix-row" id="fix-bg"><span class="swatch" aria-hidden="true"></span> <span>Background: <strong class="fix-hex"></strong> (<span class="fix-ratio"></span>)</span> <button type="button" class="btn-plain">Use this background</button></p>
   </div>
 
+  <div class="tool-actions">
+    <button type="button" class="btn-plain" id="copy-link">Copy a link to these colors</button>
+  </div>
+  <p class="hint" id="copy-note" role="status"></p>
+
   <p class="sr" id="status" role="status" aria-live="polite"></p>
   <p class="tool-privacy"><span aria-hidden="true">🔒</span> Everything runs in your browser. No colors are sent anywhere.</p>
 </div>
@@ -90,17 +95,62 @@ nav: tools
 
 <p>Logos and text that's purely decorative don't need to pass.</p>
 
+<h2>Common color pairs, already checked</h2>
+
+<p>Here's how some popular pairs do. Two of them surprise a lot of people: pure red on white and white on orange both miss the mark for normal text.</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">Text and background</th><th scope="col">Color codes</th><th scope="col">Contrast</th><th scope="col">Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row"><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#000000"></span><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#ffffff"></span> Black on white</th><td>#000000 on #ffffff</td><td>21:1</td><td>Passes everything</td></tr>
+    <tr><th scope="row"><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#ffffff"></span><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#1f3a5f"></span> White on navy</th><td>#ffffff on #1f3a5f</td><td>11.48:1</td><td>Passes everything</td></tr>
+    <tr><th scope="row"><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#595959"></span><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#ffffff"></span> Dark gray on white</th><td>#595959 on #ffffff</td><td>7:1</td><td>Passes everything</td></tr>
+    <tr><th scope="row"><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#000000"></span><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#e87500"></span> Black on orange</th><td>#000000 on #e87500</td><td>6.97:1</td><td>Passes AA</td></tr>
+    <tr><th scope="row"><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#767676"></span><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#ffffff"></span> Medium gray on white</th><td>#767676 on #ffffff</td><td>4.54:1</td><td>Just passes AA</td></tr>
+    <tr><th scope="row"><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#ff0000"></span><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#ffffff"></span> Red on white</th><td>#ff0000 on #ffffff</td><td>3.99:1</td><td>Large text only</td></tr>
+    <tr><th scope="row"><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#ffffff"></span><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#e87500"></span> White on orange</th><td>#ffffff on #e87500</td><td>3.01:1</td><td>Large text only</td></tr>
+    <tr><th scope="row"><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#999999"></span><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#ffffff"></span> Light gray on white</th><td>#999999 on #ffffff</td><td>2.84:1</td><td>Fails</td></tr>
+    <tr><th scope="row"><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#ffffff"></span><span aria-hidden="true" style="display:inline-block;width:22px;height:22px;border:1px solid #8c8f94;vertical-align:middle;background:#ffff00"></span> White on yellow</th><td>#ffffff on #ffff00</td><td>1.07:1</td><td>Fails</td></tr>
+  </tbody>
+</table>
+
+<p>Love orange buttons? Try black or very dark text on them instead of white.</p>
+
 <h2>Tips for fixing low contrast</h2>
 
 <ul>
-  <li><strong>Make light gray text darker.</strong> Pale gray on white is the most common problem on the web. #767676 is the lightest gray that passes on white.</li>
+  <li><strong>Make light gray text darker.</strong> Low contrast is <a href="https://webaim.org/projects/million/">the most common problem WebAIM finds</a> on home pages. #767676 is the lightest gray that passes on white.</li>
   <li><strong>Keep your brand color, just adjust it.</strong> The suggestions above keep the same hue and only make it lighter or darker.</li>
-  <li><strong>Check text on images</strong> by testing it against the lightest part of the picture behind it.</li>
+  <li><strong>Check text on images</strong> in the hardest spot. For white text, test the lightest part of the picture behind it. For dark text, test the darkest part.</li>
   <li><strong>Don't forget hover and placeholder text.</strong> Placeholder text in form boxes often fails.</li>
 </ul>
 
-<h2>Check a whole WordPress site</h2>
+<h2>Questions people often ask</h2>
 
-<p>This tool checks one pair of colors at a time. If you run WordPress, <a href="{{ site.baseurl }}/accessible/">Plainly Accessible</a> finds low-contrast text on your actual pages, shows which plugin or theme it came from, and suggests a color that passes. It's free.</p>
+<h3>What is a good contrast ratio?</h3>
+
+<p>Aim for 4.5:1 or higher for normal text. If you can reach 7:1, even better.</p>
+
+<h3>Does 4.49:1 pass?</h3>
+
+<p>No. WCAG doesn't let you round up, so 4.49:1 is a fail. Go a tiny bit darker or lighter, and you'll be there.</p>
+
+<h3>How do I find the color code on my website?</h3>
+
+<p>In WordPress, select the text in the block editor, open <strong>Styles</strong> in the side panel, then <strong>Color</strong>, and click the color to see its code. On other websites, a free color picker extension for your browser can tell you.</p>
+
+<h3>Is this the same as an ADA contrast checker?</h3>
+
+<p>People often call it that. The ADA rule for state and local government websites uses WCAG 2.1 level AA, which is where 4.5:1 comes from. Good contrast is only one part of an accessible website, so passing here doesn't mean a whole site complies. See <a href="{{ site.baseurl }}/guides/ada-website-rules/">what the ADA website rules say</a>.</p>
+
+<h3>Do buttons need good contrast too?</h3>
+
+<p>Yes. The words on a button follow the text rules. If people need the button's edge or color to know that it's a button, that needs at least 3:1 against what's around it.</p>
+
+<h2>Check the colors on your WordPress pages</h2>
+
+<p>This tool checks one pair of colors at a time. If you run WordPress, <a href="{{ site.baseurl }}/accessible/">Plainly Accessible</a> finds low-contrast text on your actual pages, shows which plugin or theme it came from, and suggests a color that passes. It's free. We also have a short guide to <a href="{{ site.baseurl }}/fix/color-contrast/">fixing low contrast in WordPress</a>.</p>
 
 <script src="{{ site.baseurl }}/assets/js/contrast.js" defer></script>

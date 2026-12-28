@@ -21,6 +21,8 @@ People with low vision or color blindness struggle to read light gray text on wh
 4. Aim for a strong difference: normal text needs a contrast ratio of at least 4.5 to 1; large text (about 24px, or 19px bold) needs 3 to 1. The editor warns you when the contrast is too low.
 5. Save, then run the check again.
 
+Not sure if your colors pass? Try them in our [free color contrast checker](../../tools/contrast-checker/). If they fail, it suggests the closest color that works.
+
 ## Page builders and other editors
 
 If the color comes from your theme's global styles, change it once for the whole site in **Appearance > Editor > Styles > Colors**.
