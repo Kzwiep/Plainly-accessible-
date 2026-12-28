@@ -10,11 +10,13 @@ no_cta: true
 
 Short version: our plugins check your site inside your own WordPress dashboard, and we don't collect your site's content. Here are the details.
 
-*Last updated: 15 December 2026*
+*Last updated: LAUNCH_DATE*
 
 ## The free plugins
 
-Plainly Accessible and Plainly Readable run their checks inside your own WordPress site, in your dashboard and your browser. Your pages and the results of each check stay in your WordPress site. The free plugins don't send your content or results to us or anyone else, and they don't need an account.
+Plainly Accessible and Plainly Readable run their checks inside your own WordPress site, in your dashboard and your browser. Your pages and the results of each check stay in your WordPress site. They don't send your content or results to us or anyone else, and they don't need an account.
+
+Plainly Linked keeps its results in your own WordPress site too, and sends us nothing. To find out whether a link works, your site visits the address you've linked to. The website being visited can see your server's IP address, the address that was asked for, your site's language, and a name that says "PlainlyLinked". This happens when you start a check, change a link or try one again. Automatic checks are off unless you turn them on, and you can switch off checking other websites completely.
 
 The Pro add-ons work the same way. Whole-site reports, history and settings are saved in your own WordPress database.
 
