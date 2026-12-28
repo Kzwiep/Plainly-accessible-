@@ -26,7 +26,7 @@ The usual score is called the **Flesch-Kincaid grade level**. It looks at two th
 - **How long your sentences are.** More words in a sentence means a higher grade.
 - **How long your words are.** More syllables means a higher grade.
 
-That's all. So the two best ways to bring the number down are shorter sentences and everyday words.
+That's all. So the two best ways to bring the number down are shorter sentences and everyday words. Our guide to [what makes a good Flesch-Kincaid score](../flesch-kincaid-score/) explains the numbers.
 
 ## What level should you aim for?
 
