@@ -54,6 +54,11 @@ Free, plain-English help for making your website work for everyone. Start with t
     <h3>What is a good Flesch-Kincaid score?</h3>
     <p>What your number means, what to aim for, and two ways to improve it.</p>
   </a>
+  <a class="card" href="{{ site.baseurl }}/guides/404-error/">
+    <span class="icon" aria-hidden="true">🔎</span>
+    <h3>What is a 404 error, and how do you fix it?</h3>
+    <p>What to try as a visitor, and how to find and fix missing pages on your own website.</p>
+  </a>
   <a class="card" href="{{ site.baseurl }}/guides/accessibility-overlays/">
     <span class="icon" aria-hidden="true">🚫</span>
     <h3>Accessibility overlays: why one-click widgets don't fix your site</h3>
