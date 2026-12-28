@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Zooming is blocked on phones"
+title: "Zoom disabled on mobile: how to turn it back on"
+description: "Many people pinch to zoom so they can read small text. Here's how to find what's blocking it on your WordPress site and switch zoom back on."
 permalink: /fix/meta-viewport/
 ---
 

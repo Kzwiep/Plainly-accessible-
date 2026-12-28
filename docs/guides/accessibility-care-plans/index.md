@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "How to add accessibility to your WordPress care plans"
-description: "A practical guide for freelancers and agencies: what to check each month, what other agencies charge, what never to promise, plus a client email and report you can copy."
+title: "Add accessibility to your WordPress care plans"
+description: "For freelancers and agencies: what to check each month, what others charge, what never to promise, and a client email and report to copy."
 permalink: /guides/accessibility-care-plans/
 no_cta: true
 ---

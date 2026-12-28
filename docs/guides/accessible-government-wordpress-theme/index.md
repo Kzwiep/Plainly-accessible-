@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "How to choose an accessible WordPress theme for a town or public service"
-description: "Choosing a WordPress theme for a municipality or public service? What WCAG claims really mean, a 10-minute test you can do yourself, and questions to ask the seller."
+title: "Accessible WordPress themes for local government"
+description: "Choosing a WordPress theme for a town or public service? Learn what WCAG claims mean, try a 10-minute test, and see what to ask the seller."
 permalink: /guides/accessible-government-wordpress-theme/
 ---
 

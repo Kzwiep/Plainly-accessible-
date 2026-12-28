@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Page language is not set"
+title: "HTML has no lang attribute: fix it in WordPress"
+description: "Screen readers use your page language to choose the right voice. Here's how to set the language of your WordPress site."
 permalink: /fix/html-has-lang/
 ---
 

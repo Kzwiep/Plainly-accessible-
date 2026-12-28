@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "List item is outside a list"
+title: "List items outside a list: how to fix them"
+description: "A list item outside its list makes it hard for screen reader users to follow along. Here's how to find it and fix it in WordPress."
 permalink: /fix/listitem/
 ---
 

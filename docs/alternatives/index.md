@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Plainly Accessible compared with other WordPress accessibility tools"
-description: "Side-by-side comparisons of Plainly Accessible with Equalize Digital, WP ADA Compliance Check and accessibility overlays like accessiBe and UserWay: features, privacy and prices."
+title: "Compare WordPress accessibility tools"
+description: "See how Plainly Accessible compares with Equalize Digital, WP ADA Compliance Check, accessiBe and UserWay on features, privacy and prices."
 permalink: /alternatives/
 nav: guides
 ---

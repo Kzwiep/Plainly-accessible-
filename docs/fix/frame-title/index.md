@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Embedded content has no title"
+title: "iframe does not have a title: how to fix it"
+description: "Is it a map, a video or a booking form? Screen reader users can't tell without a title. Here's how to add one to an embed in WordPress."
 permalink: /fix/frame-title/
 ---
 

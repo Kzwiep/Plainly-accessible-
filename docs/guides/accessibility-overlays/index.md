@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Accessibility overlays: why one-click widgets don't fix your site"
-description: "What accessibility overlays and widgets are, why they don't make a website accessible or compliant, what people with disabilities say about them, and what to do instead."
+title: "Accessibility overlays: why they don't fix your site"
+description: "What accessibility widgets do, why they don't make a website accessible, what people with disabilities say about them, and what to do instead."
 permalink: /guides/accessibility-overlays/
 ---
 

@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Image button has no text description"
+title: "Image buttons need alt text: how to fix it"
+description: "When a form button is a picture, screen reader users need words to know what it does. Here's how to describe it in WordPress."
 permalink: /fix/input-image-alt/
 ---
 

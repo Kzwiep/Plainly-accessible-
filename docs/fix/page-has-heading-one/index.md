@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Page has no main heading"
+title: "Page has no H1 heading: fix it in WordPress"
+description: "Your main heading tells everyone what the page is about. Here's how to check for a missing Heading 1 and add it in WordPress."
 permalink: /fix/page-has-heading-one/
 ---
 

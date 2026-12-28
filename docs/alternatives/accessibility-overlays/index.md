@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Looking for a UserWay or accessiBe alternative for WordPress?"
-description: "Thinking of moving on from UserWay, accessiBe or another accessibility widget? See what a widget can and can't do, what each one costs, and how to switch, step by step."
+title: "UserWay and accessiBe alternatives for WordPress"
+description: "Moving on from UserWay, accessiBe or another widget? See what widgets can and can't do, what they cost, and how to switch, step by step."
 permalink: /alternatives/accessibility-overlays/
 nav: guides
 ---

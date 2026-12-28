@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Hidden element can still be reached with the keyboard"
+title: "aria-hidden elements with focusable content: fix it"
+description: "Hidden menus, sliders and pop-ups can trap people who use a keyboard. See how to find the hidden link or button and fix it in WordPress."
 permalink: /fix/aria-hidden-focus/
 ---
 

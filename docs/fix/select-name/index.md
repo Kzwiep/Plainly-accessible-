@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Dropdown menu has no label"
+title: "Select element has no label: how to fix it"
+description: "Is it for a country, a size or a date? A dropdown needs a label so everyone can tell. Here's how to add one in WordPress."
 permalink: /fix/select-name/
 ---
 

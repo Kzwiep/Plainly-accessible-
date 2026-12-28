@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Headings skip a level"
+title: "Skipped heading levels: how to fix heading order"
+description: "Headings work like a table of contents for screen reader users. Here's how to fix skipped heading levels in the WordPress editor."
 permalink: /fix/heading-order/
 ---
 

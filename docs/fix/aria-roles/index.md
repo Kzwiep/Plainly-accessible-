@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Element uses an invalid accessibility role"
+title: "Invalid ARIA roles: how to fix them in WordPress"
+description: "A misspelled or made-up role can make screen readers describe something wrongly. See how to find it and fix it on your WordPress site."
 permalink: /fix/aria-roles/
 ---
 

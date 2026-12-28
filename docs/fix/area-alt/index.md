@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Clickable image area has no text description"
+title: "Image map areas need alt text: how to fix it"
+description: "When part of an image is clickable, screen reader users need to know where it goes. Here's how to describe each clickable area in WordPress."
 permalink: /fix/area-alt/
 ---
 

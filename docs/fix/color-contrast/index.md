@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Text is hard to read against its background"
+title: "Fix low color contrast text in WordPress"
+description: "Light gray text on white is hard for many people to read. Here's how to find low-contrast text in WordPress and choose colors that work."
 permalink: /fix/color-contrast/
 ---
 

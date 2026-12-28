@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Some content sits outside the page's marked areas"
+title: "Content not contained by landmarks: how to fix it"
+description: "Content outside the header, main area and footer is easy for screen reader users to miss. Here's how to put it in the right place in WordPress."
 permalink: /fix/region/
 ---
 

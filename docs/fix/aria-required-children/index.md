@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Menu or list control is missing required parts"
+title: "ARIA roles missing required children: the fix"
+description: "Menus, tabs and lists need the right parts inside them, or screen readers get them wrong. Here's how to find and fix the problem in WordPress."
 permalink: /fix/aria-required-children/
 ---
 

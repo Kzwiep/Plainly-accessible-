@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Heading is empty"
+title: "Empty headings: how to fix them in WordPress"
+description: "An empty heading leaves screen reader users wondering what they missed. Here's how to find it and remove it in the WordPress editor."
 permalink: /fix/empty-heading/
 ---
 

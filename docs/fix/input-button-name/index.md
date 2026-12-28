@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Form button has no text"
+title: "Input buttons need discernible text: how to fix it"
+description: "If a form button has no text, screen reader users can't tell what it will do. Here's how to add clear words to it in WordPress."
 permalink: /fix/input-button-name/
 ---
 

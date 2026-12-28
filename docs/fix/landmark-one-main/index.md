@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Page has no main content area marked"
+title: "Document does not have a main landmark: the fix"
+description: "Marking your main content lets screen reader users skip straight to it. Here's how to do that in your WordPress theme or template."
 permalink: /fix/landmark-one-main/
 ---
 

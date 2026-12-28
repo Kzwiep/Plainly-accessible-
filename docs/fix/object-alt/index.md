@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Embedded object has no text description"
+title: "Object elements need alt text: how to fix it"
+description: "Screen reader users can't tell what an embedded item is without a description. Here's how to add one on your WordPress site."
 permalink: /fix/object-alt/
 ---
 

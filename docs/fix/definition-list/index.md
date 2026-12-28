@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Definition list is built incorrectly"
+title: "Definition list errors: how to fix them"
+description: "When a list of terms and meanings is built wrongly, screen readers may not read them together. Here's how to find and fix it in WordPress."
 permalink: /fix/definition-list/
 ---
 

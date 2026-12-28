@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "What is WCAG? A plain-English guide for WordPress site owners"
-description: "WCAG explained without the jargon: what it is, what A, AA and AAA mean, which version to follow, how it connects to the ADA and the European Accessibility Act, and what it means for your WordPress site."
+title: "What is WCAG? A plain-English guide"
+description: "WCAG without the jargon: what A, AA and AAA mean, which version to follow, how it fits with the ADA, and what it means for your WordPress site."
 permalink: /guides/what-is-wcag/
 ---
 

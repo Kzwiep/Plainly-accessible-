@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "How to write alt text in WordPress: a plain-English guide with examples"
-description: "What alt text is, how to write good image descriptions (with before-and-after examples), when to leave it empty, and exactly where to add it in WordPress, Elementor and Divi."
+title: "How to write alt text in WordPress, with examples"
+description: "Learn to write good alt text, with before-and-after examples. See when to leave it empty and where to add it in WordPress, Elementor and Divi."
 permalink: /guides/alt-text/
 ---
 

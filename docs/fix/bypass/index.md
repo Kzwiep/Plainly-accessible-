@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "No way to skip past the menu"
+title: "How to add a skip to content link in WordPress"
+description: "Keyboard users shouldn't have to tab through your whole menu on every page. See how to add a Skip to content link to your WordPress site."
 permalink: /fix/bypass/
 ---
 

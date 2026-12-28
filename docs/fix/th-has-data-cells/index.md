@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Table header has no cells under it"
+title: "Table header has no data cells: how to fix it"
+description: "A table header with nothing under it is confusing in a screen reader. Here's how to tidy up the table in the WordPress editor."
 permalink: /fix/th-has-data-cells/
 ---
 

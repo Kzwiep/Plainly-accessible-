@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Free website tools: contrast, reading level and accessibility statement"
-description: "Free, private tools for website owners: check color contrast, find the reading level of your writing, and make an accessibility statement. Nothing is sent anywhere."
+title: "Free website accessibility and writing tools"
+description: "Free tools for website owners: check color contrast, find your reading level, and make an accessibility statement. Nothing is sent anywhere."
 permalink: /tools/
 nav: tools
 no_cta: true

@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "On/off switch has no label"
+title: "ARIA toggle fields do not have accessible names"
+description: "Screen reader users can hear the switch, but not what it turns on or off. Here's how to give it a clear label on your WordPress site."
 permalink: /fix/aria-toggle-field-name/
 ---
 

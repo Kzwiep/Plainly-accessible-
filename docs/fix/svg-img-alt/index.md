@@ -1,6 +1,7 @@
 ---
 layout: default
-title: "Icon or SVG graphic has no text description"
+title: "SVG icons need alt text: how to fix it"
+description: "When an icon carries meaning, screen reader users need words for it too. Here's how to describe icons and SVG graphics in WordPress."
 permalink: /fix/svg-img-alt/
 ---
 

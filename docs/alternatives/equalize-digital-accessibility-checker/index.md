@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Equalize Digital Accessibility Checker alternative: Plainly Accessible compared"
-description: "Looking for an alternative to Equalize Digital's Accessibility Checker? A side-by-side look at features, privacy and prices, including where Equalize is the better fit."
+title: "Equalize Digital Accessibility Checker alternative"
+description: "Compare Plainly Accessible with Equalize Digital's Accessibility Checker: features, privacy and prices, and where Equalize is the better fit."
 permalink: /alternatives/equalize-digital-accessibility-checker/
 nav: guides
 ---

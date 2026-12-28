@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "New: monthly accessibility and readability reports for your clients"
+title: "New: monthly website reports for your clients"
 description: "Plainly Accessible Pro 1.6 and Plainly Readable Pro 1.3 can email each of your WordPress clients a short monthly report with your logo on it."
 permalink: /news/monthly-client-reports/
 no_cta: true
