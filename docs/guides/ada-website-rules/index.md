@@ -3,6 +3,11 @@ layout: default
 title: "ADA website rules: what changed in 2026"
 description: "The ADA website rules in plain English: the 2027 and 2028 deadlines for government sites, what applies to small businesses, and what to do next."
 permalink: /guides/ada-website-rules/
+image:
+  path: /assets/img/share/ada-website-rules.png
+  width: 1200
+  height: 630
+  alt: "ADA website rules: what changed in 2026"
 ---
 
 # ADA website rules: what changed in 2026, and what it means for your site

@@ -3,6 +3,11 @@ layout: default
 title: "What is WCAG? A plain-English guide"
 description: "WCAG without the jargon: what A, AA and AAA mean, which version to follow, how it fits with the ADA, and what it means for your WordPress site."
 permalink: /guides/what-is-wcag/
+image:
+  path: /assets/img/share/what-is-wcag.png
+  width: 1200
+  height: 630
+  alt: "What is WCAG? A plain-English guide"
 ---
 
 # What is WCAG? A plain-English guide for WordPress site owners

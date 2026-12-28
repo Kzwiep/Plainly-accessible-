@@ -3,6 +3,11 @@ layout: default
 title: "Accessible WordPress themes for local government"
 description: "Choosing a WordPress theme for a town or public service? Learn what WCAG claims mean, try a 10-minute test, and see what to ask the seller."
 permalink: /guides/accessible-government-wordpress-theme/
+image:
+  path: /assets/img/share/government-theme.png
+  width: 1200
+  height: 630
+  alt: "How to choose an accessible theme for a town website"
 ---
 
 # How to choose an accessible WordPress theme for a town or public service

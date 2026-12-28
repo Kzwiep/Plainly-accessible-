@@ -3,8 +3,12 @@ layout: default
 title: "What is a good Flesch-Kincaid score?"
 description: "Aim for 8th grade or lower, or a Flesch reading ease score of 60 or more. See what your number means, with examples, and check your writing for free."
 permalink: /guides/flesch-kincaid-score/
-image: /assets/img/readable-card.png
 no_cta: true
+image:
+  path: /assets/img/share/flesch-kincaid-score.png
+  width: 1200
+  height: 630
+  alt: "What is a good Flesch-Kincaid score?"
 ---
 
 # What is a good Flesch-Kincaid score?

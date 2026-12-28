@@ -3,6 +3,11 @@ layout: default
 title: "Check your WordPress site's accessibility for free"
 description: "A plain-English, 20-minute routine for finding accessibility problems on a WordPress site using free tools and a few hand checks. No overlay, no account."
 permalink: /guides/check-your-wordpress-site/
+image:
+  path: /assets/img/share/check-your-site.png
+  width: 1200
+  height: 630
+  alt: "Check your WordPress site for accessibility, for free"
 ---
 
 # How to check your WordPress site for accessibility problems, for free

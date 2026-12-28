@@ -4,6 +4,11 @@ title: "What is a 404 error? How to fix 404 not found"
 description: "A 404 error means the page you want isn't at that address. See what to try as a visitor, and how to find and fix 404 errors on your own website."
 permalink: /guides/404-error/
 no_cta: true
+image:
+  path: /assets/img/share/404-error.png
+  width: 1200
+  height: 630
+  alt: "What is a 404 error, and how do you fix it?"
 ---
 
 # What is a 404 error, and how do you fix it?

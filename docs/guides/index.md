@@ -5,6 +5,11 @@ description: "Free, plain-English guides for checking and fixing accessibility p
 permalink: /guides/
 nav: guides
 no_cta: true
+image:
+  path: /assets/img/share/guides.png
+  width: 1200
+  height: 630
+  alt: "Plain-English guides for website owners"
 ---
 
 # Guides
