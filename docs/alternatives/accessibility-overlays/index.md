@@ -82,7 +82,7 @@ There's no need to rush, and you don't have to do it all in one day.
 6. **Remove the widget when you're ready.** In WordPress, that usually means turning off its plugin. If someone pasted a script into your theme, ask them to take it out.
 7. **Check your pages once more,** and then every month or so.
 
-If you had an accessibility statement from your widget, you'll want to write a new one. It should say what you've really checked, and how people can reach you.
+If you had an accessibility statement from your widget, you'll want to write a new one. Our [free statement maker](../../tools/accessibility-statement-generator/) can help. It should say what you've really checked, and how people can reach you.
 
 ## Questions people often ask
 
