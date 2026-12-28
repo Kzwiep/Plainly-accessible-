@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Free website tools: contrast and reading level checkers"
-description: "Free, private tools for website owners: check color contrast against WCAG and find the reading grade level of your writing. Nothing is sent anywhere."
+title: "Free website tools: contrast, reading level and accessibility statement"
+description: "Free, private tools for website owners: check color contrast, find the reading level of your writing, and make an accessibility statement. Nothing is sent anywhere."
 permalink: /tools/
 nav: tools
 no_cta: true
@@ -9,7 +9,7 @@ no_cta: true
 
 # Free tools
 
-Quick checks you can run right here in your browser. They're free, there's nothing to sign up for, and nothing you type is sent anywhere.
+Quick help you can use right here in your browser. They're free, there's nothing to sign up for, and nothing you type is sent anywhere.
 
 <h2 class="sr">Tools</h2>
 
@@ -24,11 +24,16 @@ Quick checks you can run right here in your browser. They're free, there's nothi
     <h3>Reading level checker</h3>
     <p>What grade level is your writing? Find out in seconds, and see the long sentences and wordy phrases to fix.</p>
   </a>
+  <a class="card" href="{{ site.baseurl }}/tools/accessibility-statement-generator/">
+    <span class="icon" aria-hidden="true">🤝</span>
+    <h3>Accessibility statement maker</h3>
+    <p>Answer a few questions and get a warm, plain-English statement for your website.</p>
+  </a>
 </div>
 
 ## Want to check a whole WordPress site?
 
-These tools check one thing at a time. Our WordPress plugins check your real pages and posts:
+These tools do one thing at a time. Our WordPress plugins check your real pages and posts:
 
 - **[Plainly Accessible](../accessible/)** finds accessibility problems and explains every fix in plain English.
 - **[Plainly Readable](../readable/)** shows your reading level in the block editor as you write.

@@ -1,0 +1,187 @@
+---
+layout: default
+title: "Free accessibility statement generator, in plain English"
+description: "Answer a few simple questions and get a warm, clear accessibility statement for your website. Free, no sign-up, and nothing you type leaves your browser."
+permalink: /tools/accessibility-statement-generator/
+nav: tools
+no_cta: true
+---
+
+<h1>Make a free accessibility statement</h1>
+
+<p><a href="{{ site.baseurl }}/tools/">All free tools</a></p>
+
+<p>An accessibility statement is a short page that tells people you want your website to work for them, and how to reach you if it doesn't. Answer a few questions, and we'll write yours in plain, friendly English.</p>
+
+<p>It's free, there's no sign-up, and it takes about five minutes.</p>
+
+<form class="tool st-form" id="st-form" aria-labelledby="st-title" novalidate>
+  <h2 id="st-title" class="sr">Accessibility statement maker</h2>
+
+  <fieldset>
+    <legend>1. About you</legend>
+    <p class="st-field">
+      <label for="st-name">Your business or website name</label>
+      <input type="text" id="st-name" autocomplete="organization" required aria-describedby="st-name-error">
+      <span class="field-error" id="st-name-error" hidden>Please add a name, so people know whose statement it is.</span>
+    </p>
+    <p class="st-field">
+      <label for="st-url">Website address <span class="st-opt">(optional)</span></label>
+      <input type="text" id="st-url" inputmode="url" autocomplete="url" spellcheck="false" aria-describedby="st-url-hint">
+      <span class="hint" id="st-url-hint">For example, www.example.com</span>
+    </p>
+    <div class="st-field" role="radiogroup" aria-labelledby="st-voice-label">
+      <span class="tool-label" id="st-voice-label">How do you talk about yourself?</span>
+      <label class="st-check"><input type="radio" name="st-voice" value="we" checked> <span>"We" (a team, a business, a church)</span></label>
+      <label class="st-check"><input type="radio" name="st-voice" value="i"> <span>"I" (just me)</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. How people can reach you</legend>
+    <p class="st-field">
+      <label for="st-email">Email address</label>
+      <input type="text" id="st-email" inputmode="email" autocomplete="email" spellcheck="false" required aria-describedby="st-email-hint st-email-error">
+      <span class="hint" id="st-email-hint">This will be on your public page, so use one you're happy to share.</span>
+      <span class="field-error" id="st-email-error" hidden>Please add an email address, like hello@example.com.</span>
+    </p>
+    <p class="st-field">
+      <label for="st-phone">Phone number <span class="st-opt">(optional)</span></label>
+      <input type="text" id="st-phone" inputmode="tel" autocomplete="tel">
+    </p>
+    <p class="st-field">
+      <label for="st-reply">How soon do you usually reply?</label>
+      <select id="st-reply">
+        <option value="">I'd rather not say</option>
+        <option value="within one business day">Within one business day</option>
+        <option value="within a few business days" selected>Within a few business days</option>
+        <option value="within a week">Within a week</option>
+      </select>
+    </p>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. What you're aiming for</legend>
+    <p class="st-field">
+      <label for="st-goal">Which standard are you working toward?</label>
+      <select id="st-goal" aria-describedby="st-goal-hint">
+        <option value="2.2">WCAG 2.2 AA (newest)</option>
+        <option value="2.1">WCAG 2.1 AA (used by many laws)</option>
+        <option value="">I'm not sure yet</option>
+      </select>
+      <span class="hint" id="st-goal-hint">New to this? Here's <a href="{{ site.baseurl }}/guides/what-is-wcag/">WCAG in plain English</a>.</span>
+    </p>
+    <div class="st-field" role="radiogroup" aria-labelledby="st-stage-label">
+      <span class="tool-label" id="st-stage-label">Where are you today?</span>
+      <label class="st-check"><input type="radio" name="st-stage" value="start" checked> <span>Just getting started</span></label>
+      <label class="st-check"><input type="radio" name="st-stage" value="some"> <span>Some problems fixed, more to do</span></label>
+      <label class="st-check"><input type="radio" name="st-stage" value="none"> <span>Checked, and all the problems found so far are fixed</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset aria-describedby="st-do-hint">
+    <legend>4. What you already do</legend>
+    <p class="hint" id="st-do-hint">Tick only what's true today. A short list is just fine.</p>
+    <div id="st-do"></div>
+  </fieldset>
+
+  <fieldset aria-describedby="st-how-hint">
+    <legend>5. How you've checked your website</legend>
+    <p class="hint" id="st-how-hint">Haven't checked yet? Leave these empty and carry on.</p>
+    <div id="st-how"></div>
+    <p class="st-field">
+      <label for="st-when">When did you last check? <span class="st-opt">(optional)</span></label>
+      <input type="text" id="st-when" aria-describedby="st-when-hint">
+      <span class="hint" id="st-when-hint">For example, January 2027</span>
+    </p>
+  </fieldset>
+
+  <fieldset>
+    <legend>6. What still needs work</legend>
+    <p class="st-field">
+      <label for="st-known">Problems you know about <span class="st-opt">(optional)</span></label>
+      <textarea id="st-known" rows="4" aria-describedby="st-known-hint"></textarea>
+      <span class="hint" id="st-known-hint">Put each one on its own line, in everyday words. For example: Some of our older videos don't have captions.</span>
+    </p>
+    <label class="st-check"><input type="checkbox" id="st-third"> <span>We use tools from other companies, like a booking page, a map or a checkout</span></label>
+  </fieldset>
+
+  <label class="st-check"><input type="checkbox" id="st-credit"> <span>Add a small "made with" line to thank Plainly Plugins <span class="st-opt">(optional)</span></span></label>
+
+  <div class="tool-actions">
+    <button type="submit" class="btn">Make my statement</button>
+  </div>
+  <p class="sr" id="st-status" role="status"></p>
+  <p class="tool-privacy"><span aria-hidden="true">🔒</span> Everything happens in your browser. Nothing you type is sent to us or saved, so copy your statement before you close this page.</p>
+</form>
+
+<section class="tool st-result" id="st-result" aria-labelledby="st-result-title" hidden>
+  <h2 id="st-result-title" tabindex="-1">Here's your statement</h2>
+  <p>Read it through and make sure every line is true. Change your answers above, and it updates by itself.</p>
+  <div class="st-preview" id="st-preview"></div>
+  <div class="tool-actions">
+    <button type="button" class="btn" id="st-copy">Copy statement</button>
+    <button type="button" class="btn-plain" id="st-html">Copy as HTML</button>
+    <button type="button" class="btn-plain" id="st-save">Download</button>
+  </div>
+  <p class="hint" id="st-copied" role="status"></p>
+</section>
+
+<h2>How to add it to your WordPress site</h2>
+
+<ol>
+  <li>Click <strong>Copy statement</strong> above.</li>
+  <li>In your WordPress dashboard, go to <strong>Pages</strong>, then <strong>Add Page</strong>.</li>
+  <li>For the title, type <strong>Accessibility statement</strong>.</li>
+  <li>Click in the empty space below the title, and paste. Your headings and lists should come along too.</li>
+  <li>Click <strong>Publish</strong>.</li>
+  <li>Add a link to the page in your footer, so people can find it from anywhere on your site.</li>
+</ol>
+
+<p>Not using WordPress? You can paste it into most website builders. If yours asks for code, use <strong>Copy as HTML</strong>.</p>
+
+<h2>What makes a good statement?</h2>
+
+<p>Think of someone who's just hit a problem on your website. They might be tired or frustrated. They want to know two things: do you care, and who can help?</p>
+
+<p>The World Wide Web Consortium (W3C), which looks after web standards, says <a href="https://www.w3.org/WAI/planning/statements/">a statement should include at least three things</a>:</p>
+
+<ul>
+  <li>that you're committed to making your website work for people with disabilities</li>
+  <li>the standard you're working toward</li>
+  <li>how to contact you about a problem</li>
+</ul>
+
+<p>It's also kind to mention the problems you already know about. That can save someone a lot of time.</p>
+
+<p>Would you like to see a finished one? Here's <a href="{{ site.baseurl }}/accessibility/">our own accessibility statement</a>.</p>
+
+<h2>Questions people often ask</h2>
+
+<h3>Do I have to have one?</h3>
+
+<p>It depends on where you are and what you do. Some laws ask for one, especially for public services in Europe and the UK. Even when nobody asks, it's a friendly thing to have. If you need to know what the law says for you, please talk to a lawyer.</p>
+
+<h3>Does a statement make my website accessible?</h3>
+
+<p>No. It tells people where you are and how to get help, but it doesn't fix the pages themselves. The two work best together.</p>
+
+<h3>My website isn't perfect. Should I wait?</h3>
+
+<p>Please don't wait! No website is perfect. A statement that says "we've just started, and here's how to reach us" is much more useful than no statement at all.</p>
+
+<h3>Can I say my website is fully compliant?</h3>
+
+<p>We'd leave that out unless an expert has tested it and told you so. That's why this tool doesn't write it for you. Saying what you've done, and what you're still working on, is clearer for everyone.</p>
+
+<h3>How often should I update it?</h3>
+
+<p>Look at it once or twice a year, and any time you change your website in a big way. Update the date when you do.</p>
+
+<h2>Not sure what needs fixing?</h2>
+
+<p>If your website runs on WordPress, <a href="{{ site.baseurl }}/accessible/">Plainly Accessible</a> can help. It's a free plugin that finds problems on your pages and explains each fix in plain English. Then you'll have something good to add to your statement.</p>
+
+<p><em>This tool gives you a helpful starting point. It isn't legal advice.</em></p>
+
+<script src="{{ site.baseurl }}/assets/js/statement.js" defer></script>

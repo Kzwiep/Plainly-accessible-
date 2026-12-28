@@ -258,12 +258,30 @@ a.card h3 { color: var(--brand); }
 .table-scroll table { display: table; margin: 0; }
 .table-scroll:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 
+/* Accessibility statement maker */
+.st-form fieldset { border: 0; border-bottom: 1px solid var(--line); margin: 0 0 24px; padding: 0 0 20px; min-width: 0; }
+.st-form legend { font-size: 21px; font-weight: 800; padding: 0; margin-bottom: 12px; }
+.st-form .st-field { margin: 0 0 18px; }
+.st-form .st-field:last-child { margin-bottom: 0; }
+.st-form input[type="text"] { font-family: inherit; }
+.st-form select { max-width: 100%; }
+.st-form .hint { display: block; margin: 6px 0 0; }
+.st-form p.hint { margin: 0 0 10px; }
+.st-form .field-error:not([hidden]) { display: block; }
+.st-form .st-opt { font-weight: 400; color: var(--muted); }
+.tool label.st-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin: 0; padding: 7px 0; cursor: pointer; }
+.st-check input { flex: none; width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--brand); }
+#st-how { margin-bottom: 18px; }
+.st-result h2 { margin-top: 0; }
+.st-preview { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 22px 14px; overflow-wrap: anywhere; }
+.st-preview h3 { margin: 24px 0 6px; }
+
 /* Printing: keep each picture in one piece, and headings with the text below them. */
 @media print {
   figure, .article img, .article table, .table-scroll, .article tr, .article blockquote, .article li, .article-cta { break-inside: avoid; }
   .article h2, .article h3 { break-after: avoid; }
   .article figure img { max-width: 100% !important; max-height: 6.4in; width: auto; }
-  .tool { break-inside: avoid; }
+  .tool:not(.st-form):not(.st-result), .st-form fieldset { break-inside: avoid; }
   .tool textarea { height: 1.2in; }
   .zoom-hint, .site-header nav, .site-footer { display: none; }
 }
