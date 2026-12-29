@@ -69,6 +69,11 @@ Free, plain-English help for making your website work for everyone. Start with t
     <h3>What is a 301 redirect, and how do you set one up?</h3>
     <p>When a page moves, send visitors to its new address. Includes WordPress steps with no code.</p>
   </a>
+  <a class="card" href="{{ site.baseurl }}/guides/images-not-showing/">
+    <span class="icon" aria-hidden="true">📷</span>
+    <h3>Why are the images not showing, and how do you fix them?</h3>
+    <p>One quick test to find the cause, then simple fixes for missing pictures in WordPress.</p>
+  </a>
   <a class="card" href="{{ site.baseurl }}/guides/accessibility-overlays/">
     <span class="icon" aria-hidden="true">🚫</span>
     <h3>Accessibility overlays: why one-click widgets don't fix your site</h3>

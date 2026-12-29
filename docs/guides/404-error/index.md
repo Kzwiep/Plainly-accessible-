@@ -83,6 +83,8 @@ Try not to send every missing page to your home page. People who wanted one thin
 
 If the link goes to someone else's website, search for the page's new address first. If you can't find it, link to another helpful page instead.
 
+Is it a picture that's missing, not a page? See [why images don't show, and how to fix them](../images-not-showing/).
+
 ## How to find 404 errors on your website
 
 You don't have to wait for someone to complain. Here are three free ways to look:
