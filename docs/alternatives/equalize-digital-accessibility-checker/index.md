@@ -4,7 +4,7 @@ title: "Equalize Digital Accessibility Checker alternative"
 description: "Compare Plainly Accessible with Equalize Digital's Accessibility Checker: features, privacy and prices, and where Equalize is the better fit."
 permalink: /alternatives/equalize-digital-accessibility-checker/
 nav: guides
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 # Equalize Digital Accessibility Checker alternative
@@ -27,17 +27,17 @@ This page compares Plainly Accessible with Equalize Digital's Accessibility Chec
 | **Free version** | Check any page from your dashboard, plus a check when you click Publish | Scans posts and pages, with results on the edit screen |
 | **Whole-site check** | Pro: every public post type (WooCommerce products included), private and password-protected pages, archives, product categories and the 404 page, up to 1,000 pages. Works on sites behind a login, because checks run while you're signed in | Pro: custom post types, archives, WooCommerce products and password-protected sites |
 | **Explanations** | A plain-English fix for every problem, with a step-by-step guide | Guidance with links to the WCAG rules |
-| **Who caused it** | Every problem is labelled: your content, the Site Editor, your theme or a named plugin, with a ready-to-send message for the author | We couldn't find this on their site |
+| **Who caused it** | Every problem is labeled: your content, the Site Editor, your theme or a named plugin, with a ready-to-send message for the author | We couldn't find this on their site |
 | **Shared parts** | Problems in your menu, header, footer or sidebar are marked as shared (free), and Pro lists them once with how many pages they affect and where to fix them | We couldn't find this on their site |
 | **One-click fixes** | 11 optional safe fixes in the free plugin, 18 with Pro (including labels for Contact Form 7, WPForms, Gravity Forms, Ninja Forms and WooCommerce fields) | 12 in the free plugin, 16 in Pro |
 | **Stylesheet and code checks** | Pro: finds stylesheets that hide the keyboard outline, animations that ignore "reduce motion", tiny and justified text, repeated IDs, outdated tags and broken HTML, each credited to the theme or plugin that caused it | Checks the page with its own set of rules |
 | **Where checks run** | In your own browser. No page content is sent anywhere | On your own site; free email reports need a connection to Equalize's dashboard |
 | **Ignore reviewed problems** | Pro, with a note and a log | Pro, with an ignore log |
 | **Email reports** | Pro: weekly whole-site check with an emailed summary | Basic email reports free; enhanced reports in Pro |
-| **Client reports** | Pro: branded PDF with your logo, colour, a note, a fix plan and an optional hand-checks page | CSV export, on the 5-site plan and up |
+| **Client reports** | Pro: branded PDF with your logo, color, a note, a fix plan and an optional hand-checks page | CSV export, on the 5-site plan and up |
 | **History** | Pro, on every plan, with a 30-day chart | Audit History, on the 5-site plan and up |
 | **Accessibility statement** | Pro: written from your latest checks | Included |
-| **Multisite** | Pro, on every plan: network-activate it and get one overview of every site in the network. Each site counts as one site on your licence | A multisite add-on on the Agency plan |
+| **Multisite** | Pro, on every plan: network-activate it and get one overview of every site in the network. Each site counts as one site on your license | A multisite add-on on the Agency plan |
 | **For agencies** | Client sites overview and WP-CLI (Agency plan); no "Plainly" credit line on reports | WP-CLI, Agency Partner Program |
 
 ## Prices per year
@@ -57,7 +57,7 @@ Both have free versions that never stop working. Plainly Accessible Pro has a 14
 
 **Plain English, all the way down.** Every result says what's wrong, who it affects and exactly where to click in WordPress to fix it. You don't need to know what "ARIA" or "WCAG 1.4.3" means.
 
-**Reports you can hand to a client.** The PDF report carries your logo and colours, a note from you, a fix plan grouped by who does what, and an optional hand-checks page. It's built for freelancers and agencies who need to show their work.
+**Reports you can hand to a client.** The PDF report carries your logo and colors, a note from you, a fix plan grouped by who does what, and an optional hand-checks page. It's built for freelancers and agencies who need to show their work.
 
 **Fix it once, fixed everywhere.** A missing label in your menu shows up on every page, which can make a small site look like it has hundreds of problems. Plainly Accessible spots problems in shared parts like the menu, header, footer and sidebar, and Pro lists each one once, with how many pages it affects and where to fix it.
 

@@ -4,7 +4,7 @@ title: "WP ADA Compliance Check alternative"
 description: "Compare WP ADA Compliance Check with Plainly Accessible: free versions, whole-site checks, privacy and prices, and where WP ADA fits better."
 permalink: /alternatives/wp-ada-compliance-check/
 nav: guides
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 # WP ADA Compliance Check alternative
@@ -29,13 +29,13 @@ This page compares Plainly Accessible with WP ADA Compliance Check, two accessib
 | **Stylesheet and code checks** | Pro: finds stylesheets that hide the keyboard outline, animations that ignore "reduce motion", tiny and justified text, repeated IDs, outdated tags and broken HTML, each credited to the theme or plugin that caused it | Pro: reads CSS files; HTML validation is sold separately |
 | **Standards** | WCAG 2.2 or 2.1, levels A and AA, or Section 508 (Pro) | WCAG 2.2, WCAG 2.1 or Section 508 |
 | **Explanations** | A plain-English fix for every problem, with a step-by-step guide | Explanations and WCAG references |
-| **Who caused it** | Every problem is labelled: your content, the Site Editor, your theme or a named plugin, with a ready-to-send message for the author | We couldn't find this on their site |
+| **Who caused it** | Every problem is labeled: your content, the Site Editor, your theme or a named plugin, with a ready-to-send message for the author | We couldn't find this on their site |
 | **Shared parts** | Problems in your menu, header, footer or sidebar are marked as shared (free), and Pro lists them once with how many pages they affect and where to fix them | We couldn't find this on their site |
 | **Automatic fixes** | 11 optional safe fixes in the free plugin, 18 with Pro, including labels for Contact Form 7, WPForms, Gravity Forms, Ninja Forms and WooCommerce fields; no visitor toolbar | Pro corrects many issues automatically, offers an optional accessibility toolbar, and sells AI fix credits at $1 each |
 | **Where checks run** | In your own browser. No page content is sent anywhere | On your own server |
 | **Block publishing** | Pro: "Required" mode keeps Publish locked until critical problems are fixed | Pro: can block content that fails |
 | **PDF documents** | Pro: lists PDFs missing tags, a title or a language | Pro: finds untagged PDFs |
-| **Reports** | Pro: branded PDF with your logo, colour, a note, a fix plan and an optional hand-checks page | Pro: Excel export and white-label reports |
+| **Reports** | Pro: branded PDF with your logo, color, a note, a fix plan and an optional hand-checks page | Pro: Excel export and white-label reports |
 | **History** | Pro, with a 30-day chart and CSV download | Compliance dashboard |
 | **Hand checks** | A short hand-check list with every result | We couldn't find one on their site |
 

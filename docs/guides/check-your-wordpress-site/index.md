@@ -8,7 +8,7 @@ image:
   width: 1200
   height: 630
   alt: "Check your WordPress site for accessibility, for free"
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 # How to check your WordPress site for accessibility problems, for free
@@ -25,7 +25,7 @@ Let's walk through it together, one step at a time.
 
 About one in four adults in the US has a disability. That's a lot of your visitors.
 
-Some of them are blind and use a screen reader, which reads the page out loud. Some can't use a mouse, so they get around with the keyboard instead. Others have low vision and zoom way in, or simply can't read pale grey text.
+Some of them are blind and use a screen reader, which reads the page out loud. Some can't use a mouse, so they get around with the keyboard instead. Others have low vision and zoom way in, or simply can't read pale gray text.
 
 If your site isn't built with them in mind, they can't book an appointment, buy something or get in touch with you. So they leave.
 

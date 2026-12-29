@@ -4,7 +4,7 @@ title: "Privacy"
 description: "How Plainly Plugins handles your information: what the plugins collect, what this website collects, and how to contact us."
 permalink: /privacy/
 no_cta: true
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 # Privacy
@@ -19,9 +19,9 @@ Plainly Accessible and Plainly Readable run their checks inside your own WordPre
 
 The Pro add-ons work the same way. Whole-site reports, history and settings are saved in your own WordPress database.
 
-## Pro licences and payments
+## Pro licenses and payments
 
-Our Pro add-ons are sold through [Freemius](https://freemius.com/), which acts as our reseller and handles checkout, payments, tax and licences. When you buy a Pro add-on, Freemius collects the details it needs for that, such as your name, email address and payment information. When you activate a licence, Freemius receives your site's address and licence details so it can manage the licence and deliver updates. You can read [Freemius's privacy policy](https://freemius.com/privacy/) for more. We see your name, email address and purchase details, which we use only to support you.
+Our Pro add-ons are sold through [Freemius](https://freemius.com/), which acts as our reseller and handles checkout, payments, tax and licenses. When you buy a Pro add-on, Freemius collects the details it needs for that, such as your name, email address and payment information. When you activate a license, Freemius receives your site's address and license details so it can manage the license and deliver updates. You can read [Freemius's privacy policy](https://freemius.com/privacy/) for more. We see your name, email address and purchase details, which we use only to support you.
 
 ## This website
 
