@@ -104,7 +104,7 @@ It means the page you asked for has a new address. It isn't an error, and you di
 
 Your browser normally takes you to the new page so quickly that you never see those words. If you do see them, there's usually a link to the new page underneath, so try that. If there isn't one, go to the website's home page and look for the page from there.
 
-You might also see it in a report from a link checker. That's only telling you that a link still works but takes a small detour. Change the link to the new address when you have a minute.
+You might also see it in a report from a link checker. Our free [Plainly Linked](../../linked/) plugin keeps these in a list called **Moved**. It's only telling you that a link still works but takes a small detour. Change the link to the new address when you have a minute.
 
 ## What to do if your redirect isn't working
 
@@ -150,3 +150,11 @@ No. A broken link leaves people at a dead end. A redirect still gets them where 
 - Keep it for at least a year.
 
 Has a page gone missing altogether? Our guide to [404 errors](../404-error/) shows you how to find it and fix it.
+
+<aside class="article-cta" aria-label="Plainly Linked">
+  <img src="{{ site.baseurl }}/assets/img/linked-icon.png" alt="" width="52" height="52">
+  <div>
+    <p><strong>See which of your links have moved.</strong> Plainly Linked is a free WordPress plugin that tries your links and pictures, then shows you which ones are broken and which have a new address.</p>
+    <a href="https://wordpress.org/plugins/plainly-linked/">Get Plainly Linked free</a>
+  </div>
+</aside>

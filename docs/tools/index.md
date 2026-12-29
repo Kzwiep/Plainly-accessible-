@@ -42,3 +42,4 @@ These tools do one thing at a time. Our WordPress plugins check your real pages 
 
 - **[Plainly Accessible](../accessible/)** finds accessibility problems and explains every fix in plain English.
 - **[Plainly Readable](../readable/)** shows your reading level in the block editor as you write.
+- **[Plainly Linked](../linked/)** finds broken links and missing pictures, and helps you fix each one.
