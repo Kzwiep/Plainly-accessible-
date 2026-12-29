@@ -15,7 +15,7 @@ image:
 
 [All guides](../)
 
-**The short answer: the page is asking for a picture that it can't get.** Usually the file was deleted, moved or renamed, or the page has the wrong address for it. Sometimes the picture is fine, and something in your browser is hiding it.
+**The page is asking for a picture that it can't get.** Usually the file was deleted, moved or renamed, or the page has the wrong address for it. Sometimes the picture is fine, and something in your browser is hiding it.
 
 You might see a small broken image icon, an empty space, or a few words where the picture should be.
 
