@@ -9,6 +9,7 @@ image:
   width: 1200
   height: 630
   alt: "What is a good Flesch-Kincaid score?"
+last_modified_at: 2026-12-28
 ---
 
 # What is a good Flesch-Kincaid score?

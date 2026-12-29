@@ -31,11 +31,17 @@ def page_url(path, commit):
     return SITE + (link[1].strip("\"'") if link else "/" + m[1])
 
 
+def bare(commit, path):
+    return re.sub(r"^last_modified_at:.*\n", "", git("show", f"{commit}:{path}"), count=1, flags=re.M)
+
+
 def changed(old, new):
     urls = []
     for line in git("diff", "--name-status", "--no-renames", old, new, "--", "docs").splitlines():
         status, path = line.split("\t", 1)
         u = page_url(path, old if status == "D" else new)
+        if u and status == "M" and bare(old, path) == bare(new, path):
+            continue  # Only the date line changed, so there's nothing new to read.
         if u and u not in [x for x, _ in urls]:
             urls.append((u, status == "D"))
     return urls

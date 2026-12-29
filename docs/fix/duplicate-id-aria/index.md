@@ -3,6 +3,7 @@ layout: default
 title: "Duplicate IDs in ARIA and labels: how to fix them"
 description: "When two elements share an ID, a screen reader may read the wrong label. Here's how to find the duplicate and fix it on your WordPress site."
 permalink: /fix/duplicate-id-aria/
+last_modified_at: 2026-12-28
 ---
 
 # Two elements share the same ID

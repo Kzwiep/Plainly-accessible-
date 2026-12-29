@@ -3,6 +3,7 @@ layout: default
 title: "Links rely on color: how to fix it in WordPress"
 description: "Visitors who are color-blind may miss a link that only changes color. Here's how to make links easy to spot in WordPress."
 permalink: /fix/link-in-text-block/
+last_modified_at: 2026-12-28
 ---
 
 # Link only stands out by its color

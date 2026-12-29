@@ -3,6 +3,7 @@ layout: default
 title: "ARIA input fields do not have accessible names"
 description: "Without a label, screen reader users don't know what to type in a custom field. Here's how to add a clear one on your WordPress site."
 permalink: /fix/aria-input-field-name/
+last_modified_at: 2026-12-28
 ---
 
 # Custom input field has no label

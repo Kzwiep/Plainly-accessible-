@@ -3,6 +3,7 @@ layout: default
 title: "Unsupported ARIA attributes: how to fix them"
 description: "An ARIA setting on the wrong kind of element can confuse screen readers. See how to find the problem on your WordPress site and fix it."
 permalink: /fix/aria-allowed-attr/
+last_modified_at: 2026-12-28
 ---
 
 # Element has an accessibility setting it does not support

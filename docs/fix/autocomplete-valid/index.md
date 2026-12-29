@@ -3,6 +3,7 @@ layout: default
 title: "Invalid autocomplete attribute: how to fix it"
 description: "Autofill helps people with memory or movement difficulties fill in forms. Here's how to fix a wrong autofill setting in WordPress."
 permalink: /fix/autocomplete-valid/
+last_modified_at: 2026-12-28
 ---
 
 # Form field has an invalid autofill setting

@@ -3,6 +3,7 @@ layout: default
 title: "Page refreshes by itself: how to stop it"
 description: "A page that reloads on its own can make people lose their place. Here's how to find the cause and turn it off on your WordPress site."
 permalink: /fix/meta-refresh/
+last_modified_at: 2026-12-28
 ---
 
 # Page reloads or redirects on a timer

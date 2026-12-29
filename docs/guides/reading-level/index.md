@@ -9,6 +9,7 @@ image:
   width: 1200
   height: 630
   alt: "What reading level should your website be?"
+last_modified_at: 2026-12-28
 ---
 
 # What reading level should your website be?

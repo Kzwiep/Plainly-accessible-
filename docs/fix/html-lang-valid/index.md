@@ -3,6 +3,7 @@ layout: default
 title: "HTML lang attribute is not valid: how to fix it"
 description: "A wrong language code can make a screen reader use the wrong voice. Here's how to check and correct your WordPress language setting."
 permalink: /fix/html-lang-valid/
+last_modified_at: 2026-12-28
 ---
 
 # Page language code is not valid

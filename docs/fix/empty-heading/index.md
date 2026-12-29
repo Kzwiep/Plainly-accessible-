@@ -3,6 +3,7 @@ layout: default
 title: "Empty headings: how to fix them in WordPress"
 description: "An empty heading leaves screen reader users wondering what they missed. Here's how to find it and remove it in the WordPress editor."
 permalink: /fix/empty-heading/
+last_modified_at: 2026-12-28
 ---
 
 # Heading is empty

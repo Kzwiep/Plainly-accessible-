@@ -5,6 +5,7 @@ description: "Get help with Plainly Plugins: email support, the WordPress.org fo
 permalink: /support/
 nav: support
 no_cta: true
+last_modified_at: 2026-12-19
 ---
 
 # Support

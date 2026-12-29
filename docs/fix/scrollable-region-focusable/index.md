@@ -3,6 +3,7 @@ layout: default
 title: "Scrollable region needs keyboard access: the fix"
 description: "People who use a keyboard can miss everything hidden inside a scrolling box. Here's how to make it reachable on your WordPress site."
 permalink: /fix/scrollable-region-focusable/
+last_modified_at: 2026-12-28
 ---
 
 # Scrolling area cannot be reached by keyboard

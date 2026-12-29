@@ -3,6 +3,7 @@ layout: default
 title: "Touch targets are too small: how to fix them"
 description: "Tiny buttons are hard to tap, especially for people with tremors. Here's how to make links and buttons easier to use in WordPress."
 permalink: /fix/target-size/
+last_modified_at: 2026-12-28
 ---
 
 # Button or link is too small to tap

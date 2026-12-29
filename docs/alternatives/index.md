@@ -4,6 +4,7 @@ title: "Compare WordPress accessibility tools"
 description: "See how Plainly Accessible compares with Equalize Digital, WP ADA Compliance Check, accessiBe and UserWay on features, privacy and prices."
 permalink: /alternatives/
 nav: guides
+last_modified_at: 2026-12-28
 ---
 
 # Plainly Accessible compared

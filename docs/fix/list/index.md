@@ -3,6 +3,7 @@ layout: default
 title: "Lists are not built correctly: how to fix them"
 description: "Screen readers tell people how many items are in a list, but only if it's built properly. Here's how to fix a broken list in WordPress."
 permalink: /fix/list/
+last_modified_at: 2026-12-28
 ---
 
 # List is built incorrectly

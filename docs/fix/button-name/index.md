@@ -3,6 +3,7 @@ layout: default
 title: "Buttons do not have an accessible name: how to fix"
 description: "Menu, search and close buttons that only show an icon often have no name. Here's how to add one in WordPress, so everyone knows what they do."
 permalink: /fix/button-name/
+last_modified_at: 2026-12-28
 ---
 
 # Button has no readable name

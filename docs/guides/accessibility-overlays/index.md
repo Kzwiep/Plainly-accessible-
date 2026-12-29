@@ -8,6 +8,7 @@ image:
   width: 1200
   height: 630
   alt: "Why one-click accessibility widgets don't fix your site"
+last_modified_at: 2026-12-28
 ---
 
 # Accessibility overlays: why one-click widgets don't fix your site

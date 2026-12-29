@@ -9,6 +9,7 @@ image:
   width: 1200
   height: 630
   alt: "How to add accessibility to your WordPress care plans"
+last_modified_at: 2026-12-28
 ---
 
 # How to add accessibility to your WordPress care plans

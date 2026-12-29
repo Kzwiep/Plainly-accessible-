@@ -3,6 +3,7 @@ layout: default
 title: "Blinking text: how to remove it in WordPress"
 description: "Blinking text is hard to read and can be distressing for some visitors. Here's how to find it on your WordPress site and make it stay still."
 permalink: /fix/blink/
+last_modified_at: 2026-12-28
 ---
 
 # Text blinks

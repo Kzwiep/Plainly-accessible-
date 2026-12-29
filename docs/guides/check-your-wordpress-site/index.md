@@ -8,6 +8,7 @@ image:
   width: 1200
   height: 630
   alt: "Check your WordPress site for accessibility, for free"
+last_modified_at: 2026-12-28
 ---
 
 # How to check your WordPress site for accessibility problems, for free

@@ -3,6 +3,7 @@ layout: default
 title: "Images missing alt text: how to fix in WordPress"
 description: "Alt text describes your pictures to people who can't see them. Here's how to add it to images in WordPress, step by step."
 permalink: /fix/image-alt/
+last_modified_at: 2026-12-28
 ---
 
 # Image has no text description

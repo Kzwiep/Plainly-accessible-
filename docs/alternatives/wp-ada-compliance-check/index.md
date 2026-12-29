@@ -4,6 +4,7 @@ title: "WP ADA Compliance Check alternative"
 description: "Compare WP ADA Compliance Check with Plainly Accessible: free versions, whole-site checks, privacy and prices, and where WP ADA fits better."
 permalink: /alternatives/wp-ada-compliance-check/
 nav: guides
+last_modified_at: 2026-12-28
 ---
 
 # WP ADA Compliance Check alternative

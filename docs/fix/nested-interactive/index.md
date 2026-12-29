@@ -3,6 +3,7 @@ layout: default
 title: "Nested interactive controls: how to fix them"
 description: "When one link or button sits inside another, people may not reach the right one. Here's how to find the problem and fix it in WordPress."
 permalink: /fix/nested-interactive/
+last_modified_at: 2026-12-28
 ---
 
 # Clickable element is inside another clickable element

@@ -8,6 +8,7 @@ image:
   width: 1200
   height: 630
   alt: "What is WCAG? A plain-English guide"
+last_modified_at: 2026-12-28
 ---
 
 # What is WCAG? A plain-English guide for WordPress site owners

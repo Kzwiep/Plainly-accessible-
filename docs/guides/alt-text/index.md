@@ -8,6 +8,7 @@ image:
   width: 1200
   height: 630
   alt: "What is alt text? How to write it, with examples"
+last_modified_at: 2026-12-28
 ---
 
 # What is alt text? How to write it, with examples

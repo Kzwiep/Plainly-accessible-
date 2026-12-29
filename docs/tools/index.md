@@ -10,6 +10,7 @@ image:
   width: 1200
   height: 630
   alt: "Free website tools that speak plain English"
+last_modified_at: 2026-12-28
 ---
 
 # Free tools

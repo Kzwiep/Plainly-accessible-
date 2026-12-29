@@ -3,6 +3,7 @@ layout: default
 title: "Table headers attribute errors: how to fix them"
 description: "When table cells point to the wrong headers, the numbers stop making sense to screen reader users. Here's how to fix it in WordPress."
 permalink: /fix/td-headers-attr/
+last_modified_at: 2026-12-28
 ---
 
 # Table cells point to the wrong headers

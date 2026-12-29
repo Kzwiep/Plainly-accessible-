@@ -3,6 +3,7 @@ layout: default
 title: "Page has no title: how to fix it in WordPress"
 description: "A page title tells people which tab is yours, and it's the first thing screen readers say. Here's how to add a missing one in WordPress."
 permalink: /fix/document-title/
+last_modified_at: 2026-12-28
 ---
 
 # Page has no title

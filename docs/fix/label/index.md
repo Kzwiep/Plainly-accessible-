@@ -3,6 +3,7 @@ layout: default
 title: "Form elements do not have associated labels: the fix"
 description: "Placeholder text isn't enough. Here's how to add clear labels to your WordPress forms, so everyone knows what to type in each box."
 permalink: /fix/label/
+last_modified_at: 2026-12-28
 ---
 
 # Form field has no label

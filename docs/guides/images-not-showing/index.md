@@ -9,6 +9,7 @@ image:
   width: 1200
   height: 630
   alt: "WordPress images not showing? How to fix them"
+last_modified_at: 2026-12-29
 ---
 
 # WordPress images not showing? How to fix them

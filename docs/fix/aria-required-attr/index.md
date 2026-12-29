@@ -3,6 +3,7 @@ layout: default
 title: "Required ARIA attributes are missing: the fix"
 description: "Some controls need to say if they're open, closed or checked. See how to find the missing setting on your WordPress site and get it fixed."
 permalink: /fix/aria-required-attr/
+last_modified_at: 2026-12-28
 ---
 
 # Element is missing a required accessibility setting

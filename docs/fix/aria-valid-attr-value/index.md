@@ -3,6 +3,7 @@ layout: default
 title: "Invalid ARIA attribute values: how to fix them"
 description: "One small typo in an ARIA setting can make screen readers say the wrong thing, or nothing at all. See how to find and fix it in WordPress."
 permalink: /fix/aria-valid-attr-value/
+last_modified_at: 2026-12-28
 ---
 
 # Accessibility setting has an invalid value

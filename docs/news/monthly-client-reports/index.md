@@ -4,6 +4,7 @@ title: "New: monthly website reports for your clients"
 description: "Plainly Accessible Pro 1.6 and Plainly Readable Pro 1.3 can email each of your WordPress clients a short monthly report with your logo on it."
 permalink: /news/monthly-client-reports/
 no_cta: true
+last_modified_at: 2026-12-28
 ---
 
 # New: monthly accessibility and readability reports for your clients

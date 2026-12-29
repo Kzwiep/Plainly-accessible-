@@ -8,6 +8,7 @@ image:
   width: 1200
   height: 630
   alt: "ADA website rules: what changed in 2026"
+last_modified_at: 2026-12-28
 ---
 
 # ADA website rules: what changed in 2026, and what it means for your site

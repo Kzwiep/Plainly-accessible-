@@ -8,6 +8,7 @@ image:
   width: 1200
   height: 630
   alt: "How to choose an accessible theme for a town website"
+last_modified_at: 2026-12-28
 ---
 
 # How to choose an accessible WordPress theme for a town or public service

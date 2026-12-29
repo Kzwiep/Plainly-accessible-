@@ -3,6 +3,7 @@ layout: default
 title: "Controls do not have an accessible name: the fix"
 description: "If a clickable control has no name, screen reader and voice-control users can't tell what it does. Here's how to give it one in WordPress."
 permalink: /fix/aria-command-name/
+last_modified_at: 2026-12-28
 ---
 
 # Clickable control has no readable name

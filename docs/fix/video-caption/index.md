@@ -3,6 +3,7 @@ layout: default
 title: "How to add captions to videos in WordPress"
 description: "Captions help Deaf and hard-of-hearing visitors, and anyone watching with the sound off. Here's how to add them to video in WordPress."
 permalink: /fix/video-caption/
+last_modified_at: 2026-12-28
 ---
 
 # Video has no captions

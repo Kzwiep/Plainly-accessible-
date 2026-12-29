@@ -4,6 +4,7 @@ title: "Equalize Digital Accessibility Checker alternative"
 description: "Compare Plainly Accessible with Equalize Digital's Accessibility Checker: features, privacy and prices, and where Equalize is the better fit."
 permalink: /alternatives/equalize-digital-accessibility-checker/
 nav: guides
+last_modified_at: 2026-12-28
 ---
 
 # Equalize Digital Accessibility Checker alternative

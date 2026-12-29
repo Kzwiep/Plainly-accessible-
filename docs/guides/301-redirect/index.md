@@ -9,6 +9,7 @@ image:
   width: 1200
   height: 630
   alt: "What is a 301 redirect, and how do you set one up?"
+last_modified_at: 2026-12-29
 ---
 
 # What is a 301 redirect, and how do you set one up?

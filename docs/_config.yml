@@ -15,3 +15,7 @@ defaults:
       path: ""
     values:
       image: /assets/img/social-card.png
+  - scope:
+      path: "google9b10a7b4acd530b1.html"
+    values:
+      sitemap: false

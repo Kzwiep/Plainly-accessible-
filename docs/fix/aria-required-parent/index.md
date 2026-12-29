@@ -3,6 +3,7 @@ layout: default
 title: "ARIA roles outside their required parent: the fix"
 description: "A menu or list item outside its group leaves screen reader users without context. Here's how to find it and fix it on your WordPress site."
 permalink: /fix/aria-required-parent/
+last_modified_at: 2026-12-28
 ---
 
 # Menu or list item sits outside its container

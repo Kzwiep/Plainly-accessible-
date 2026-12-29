@@ -3,6 +3,7 @@ layout: default
 title: "Links do not have a discernible name: how to fix"
 description: "Social media icons and other picture links often have no text, so screen readers can't say where they go. Here's the fix for WordPress."
 permalink: /fix/link-name/
+last_modified_at: 2026-12-28
 ---
 
 # Link has no readable text

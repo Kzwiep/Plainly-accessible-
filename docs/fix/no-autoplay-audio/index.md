@@ -3,6 +3,7 @@ layout: default
 title: "How to stop audio and video autoplay in WordPress"
 description: "Sudden sound can startle people and drown out a screen reader. Here's how to turn off autoplay for audio and video in WordPress."
 permalink: /fix/no-autoplay-audio/
+last_modified_at: 2026-12-28
 ---
 
 # Audio plays by itself

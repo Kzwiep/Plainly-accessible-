@@ -3,6 +3,7 @@ layout: default
 title: "Embed can't be reached by keyboard: how to fix it"
 description: "Can everyone use the map, form or video on your page? See how to fix embedded content that keyboard users can't reach in WordPress."
 permalink: /fix/frame-focusable-content/
+last_modified_at: 2026-12-28
 ---
 
 # Embedded content cannot be reached by keyboard

@@ -4,6 +4,7 @@ title: "UserWay and accessiBe alternatives for WordPress"
 description: "Moving on from UserWay, accessiBe or another widget? See what widgets can and can't do, what they cost, and how to switch, step by step."
 permalink: /alternatives/accessibility-overlays/
 nav: guides
+last_modified_at: 2026-12-28
 ---
 
 # Looking for a UserWay or accessiBe alternative?

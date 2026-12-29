@@ -3,6 +3,7 @@ layout: default
 title: "Invalid lang attribute on part of a page: the fix"
 description: "A wrong language code can make a screen reader mispronounce part of your page. Here's how to find it and correct it in WordPress."
 permalink: /fix/valid-lang/
+last_modified_at: 2026-12-28
 ---
 
 # Part of the page has an invalid language code

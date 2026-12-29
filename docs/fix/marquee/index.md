@@ -3,6 +3,7 @@ layout: default
 title: "Scrolling marquee text: how to stop it"
 description: "Moving text is hard to read, especially for people who read slowly or have attention difficulties. Here's how to stop it in WordPress."
 permalink: /fix/marquee/
+last_modified_at: 2026-12-28
 ---
 
 # Text scrolls by itself

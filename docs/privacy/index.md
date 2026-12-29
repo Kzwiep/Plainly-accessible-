@@ -4,6 +4,7 @@ title: "Privacy"
 description: "How Plainly Plugins handles your information: what the plugins collect, what this website collects, and how to contact us."
 permalink: /privacy/
 no_cta: true
+last_modified_at: 2026-12-28
 ---
 
 # Privacy

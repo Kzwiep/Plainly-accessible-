@@ -4,6 +4,7 @@ title: "Accessibility statement"
 description: "What we do to keep plainlyplugins.com easy for everyone to use, how we check it, and how to tell us if something doesn't work for you."
 permalink: /accessibility/
 no_cta: true
+last_modified_at: 2026-12-26
 ---
 
 # Accessibility statement

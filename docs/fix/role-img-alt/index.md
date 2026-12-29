@@ -3,6 +3,7 @@ layout: default
 title: "Graphic with role img needs alt text: the fix"
 description: "If a graphic has no description, screen reader users miss what it shows. Here's how to find it and add one on your WordPress site."
 permalink: /fix/role-img-alt/
+last_modified_at: 2026-12-28
 ---
 
 # Graphic has no text description
