@@ -71,10 +71,10 @@ This is also the best route if you're moving your whole website to a new name. I
 
 ### If you're comfortable editing files
 
-On Apache web servers, you can add one line to a file called `.htaccess`:
+On Apache web servers, you can add one line to a file called `.htaccess`, with your own addresses in it:
 
 ```
-Redirect 301 /old-page/ /new-page/
+Redirect 301 /old/ /new/
 ```
 
 Save a copy of the file before you change it. One typo in there can take your whole website offline.
