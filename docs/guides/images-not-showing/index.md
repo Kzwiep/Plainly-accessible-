@@ -1,17 +1,17 @@
 ---
 layout: default
-title: "Images not showing on a website? How to fix them"
-description: "Seeing a broken image icon or an empty space? Find out why images don't show, what to try as a visitor, and how to fix them on your own WordPress site."
+title: "WordPress images not showing? How to fix them"
+description: "Images not showing on your WordPress site? Use one quick test to find the cause, then follow simple steps to fix it. Help for visitors too."
 permalink: /guides/images-not-showing/
 no_cta: true
 image:
   path: /assets/img/share/images-not-showing.png
   width: 1200
   height: 630
-  alt: "Images not showing? Here’s how to fix them"
+  alt: "WordPress images not showing? How to fix them"
 ---
 
-# Why are the images not showing, and how do you fix them?
+# WordPress images not showing? How to fix them
 
 [All guides](../)
 
@@ -21,22 +21,8 @@ You might see a small broken image icon, an empty space, or a few words where th
 
 What you do next depends on who you are:
 
-- [I'm trying to view a website](#if-youre-visiting-a-website)
 - [It's happening on my own website](#if-its-your-own-website)
-
-## If you're visiting a website
-
-Start with a quick test: open a different website. If its pictures show, the problem is probably with the first website. If pictures are missing everywhere, it's more likely your browser or your connection.
-
-Then try these in order:
-
-1. **Reload the page.** A slow connection can stop a picture halfway.
-2. **Try a private window.** It starts without your saved files, and it often leaves out your add-ons too. If the pictures show there, clear your browser's saved files, which are called the cache.
-3. **Pause your ad blocker for that website.** Blockers sometimes hide ordinary pictures by mistake.
-4. **Check that pictures are turned on.** In Chrome on a computer, go to **Settings**, then **Privacy and security**, then **Site settings**, then **Images**.
-5. **Try another browser or device.** If the pictures are missing there too, the website needs to fix them.
-
-If it's the website's problem, send the owner a quick note with the address of the page. They may have no idea.
+- [I'm trying to view someone else's website](#if-youre-visiting-a-website)
 
 ## If it's your own website
 
@@ -100,6 +86,17 @@ The free [Regenerate Thumbnails plugin](https://wordpress.org/plugins/regenerate
 
 It works from your original pictures, so it can't bring back one that has been deleted.
 
+### Fix a featured image that doesn't show
+
+The featured image is the main picture for a post. You set it separately from the pictures inside the post.
+
+1. Open the post in your editor.
+2. In the settings on the right, choose the **Post** tab. If you don't see any settings, press the **Settings** button near the top right.
+3. Look for the featured image. If it's empty, press **Set featured image** and pick one.
+4. Save the post, then look at it again.
+
+Is it set, but still not showing? Your theme decides where featured images appear, and some themes leave them off the post itself. Look in your theme's settings, or ask its author.
+
 ### Find out what's hiding a picture
 
 If the picture opens by itself but not on your page, something is getting in the way. Try these in order, and check the page after each one:
@@ -137,6 +134,20 @@ You don't need to know what all of that means. They will.
 
 Do this every few months, and any time you change your theme, your web host or your web address.
 
+## If you're visiting a website
+
+Start with a quick test: open a different website. If its pictures show, the problem is probably with the first website. If pictures are missing everywhere, it's more likely your browser or your connection.
+
+Then try these in order:
+
+1. **Reload the page.** A slow connection can stop a picture halfway.
+2. **Try a private window.** It starts without your saved files, and it often leaves out your add-ons too. If the pictures show there, clear your browser's saved files, which are called the cache.
+3. **Pause your ad blocker for that website.** Blockers sometimes hide ordinary pictures by mistake.
+4. **Check that pictures are turned on.** In Chrome on a computer, go to **Settings**, then **Privacy and security**, then **Site settings**, then **Images**.
+5. **Try another browser or device.** If the pictures are missing there too, the website needs to fix them.
+
+If it's the website's problem, send the owner a quick note with the address of the page. They may have no idea.
+
 ## Why a few words help when a picture can't load
 
 When a picture is missing, most browsers show its **alt text** instead. That's the short description you add to a picture. It's also what screen readers read aloud to people who can't see the picture.
@@ -164,10 +175,10 @@ Sometimes, if the website is just slow or busy. If they're still missing tomorro
 ## The short version
 
 - A missing picture usually means that the file was deleted, moved or renamed.
-- **Visiting?** Reload the page, then try a private window.
 - **Your own site?** Open the picture in a new tab to see what's wrong.
 - **File gone?** Upload it again in **Media** and replace it on the page.
 - **All of them gone at once?** Ask your web host.
+- **Visiting someone else's site?** Reload the page, then try a private window.
 - **Always add alt text**, so your message gets through even when a picture doesn't.
 
 A missing picture and a missing page often have the same cause. If your links are broken too, see [how to fix a 404 error](../404-error/).

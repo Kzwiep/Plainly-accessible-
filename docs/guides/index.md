@@ -71,8 +71,8 @@ Free, plain-English help for making your website work for everyone. Start with t
   </a>
   <a class="card" href="{{ site.baseurl }}/guides/images-not-showing/">
     <span class="icon" aria-hidden="true">📷</span>
-    <h3>Why are the images not showing, and how do you fix them?</h3>
-    <p>One quick test to find the cause, then simple fixes for missing pictures in WordPress.</p>
+    <h3>WordPress images not showing? How to fix them</h3>
+    <p>One quick test to find the cause, then simple steps to put your pictures back.</p>
   </a>
   <a class="card" href="{{ site.baseurl }}/guides/accessibility-overlays/">
     <span class="icon" aria-hidden="true">🚫</span>
