@@ -1,0 +1,32 @@
+# Tells Bing and other IndexNow search engines when pages on
+# plainlyplugins.com are added, changed or removed.
+# Google and Facebook don't use IndexNow, so those stay by hand.
+
+name: Tell Bing about new pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tell-bing
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Send changed pages
+        env:
+          OLD: ${{ github.event.before }}
+          NEW: ${{ github.sha }}
+        run: python3 .github/scripts/indexnow.py "$OLD" "$NEW"
