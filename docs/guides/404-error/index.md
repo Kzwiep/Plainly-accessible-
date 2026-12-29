@@ -63,12 +63,12 @@ If that doesn't help, think about what changed last. A new plugin or theme can c
 
 **Did you delete it by accident?** Go to **Pages** or **Posts**, choose **Trash**, and press **Restore**. WordPress normally keeps things there for 30 days. Then check that it's published, because a restored page may come back as a draft.
 
-**Does it have a new address?** Set up a redirect. That's like mail forwarding for a web page: anyone who visits the old address is sent to the new one. The free [Redirection plugin](https://wordpress.org/plugins/redirection/) can do it for you:
+**Does it have a new address?** Set up a [301 redirect](../301-redirect/). That's like mail forwarding for a web page: anyone who visits the old address is sent to the new one. The free [Redirection plugin](https://wordpress.org/plugins/redirection/) can do it for you:
 
 1. Install and activate Redirection, then go to **Tools**, then **Redirection**, and follow the setup steps.
-2. Under **Add new redirection**, put the old address in **Source URL**.
+2. Under **Add redirect**, put the old address in **Source URL**.
 3. Put the new address in **Target URL**.
-4. Press **Add Redirect**, then visit the old address to test it.
+4. Press **Add redirect**, then visit the old address to test it.
 
 **Is it gone for good?** If another page answers the same question, send people there. If nothing replaces it, it's fine to leave the 404 in place.
 
