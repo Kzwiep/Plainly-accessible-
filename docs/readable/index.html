@@ -10,7 +10,7 @@ nav: readable
 
 <section class="hero">
   <div class="wrap">
-    <span class="eyebrow">Free on WordPress.org</span>
+    <span class="eyebrow">Free readability checker for WordPress</span>
     <h1>Write posts more people can understand.</h1>
     <p class="lead">Plainly Readable shows your reading level as you type in the WordPress block editor. It highlights long sentences, wordy phrases and passive voice right in your text, and swaps in plainer words with one click.</p>
     <div class="actions">
@@ -19,8 +19,8 @@ nav: readable
     </div>
     <ul class="promises" aria-label="Our promises">
       <li>Free</li>
-      <li>Works inside your own site</li>
-      <li>No outside services</li>
+      <li>No account needed</li>
+      <li>Your writing stays on your site</li>
     </ul>
   </div>
 </section>
@@ -28,16 +28,50 @@ nav: readable
 <section class="section alt" aria-labelledby="see">
   <div class="wrap">
     <h2 id="see">Checks your writing while you write</h2>
-    <p class="intro">Open any post, click the Plainly Readable icon at the top of the editor, and your score appears in the sidebar. At the same time, the parts worth fixing light up in your text.</p>
+    <p class="intro">Your score sits right beside your post, and the parts worth fixing light up in your text.</p>
     <figure class="shot-wide">
       <figcaption>Yellow for long sentences, blue for wordy phrases, green for passive voice.</figcaption>
       <img src="{{ site.baseurl }}/assets/img/readable-highlights.png" alt="The WordPress editor with a post about visiting a community garden. A long sentence is highlighted in yellow, wordy phrases such as 'prior to' and 'in order to' are blue and underlined, and passive voice such as 'were quickly painted' is green with a dotted underline. The Plainly Readable sidebar shows Grade 4.8 and a key to the colors." width="1800" height="1125" loading="lazy">
     </figure>
     <p>The highlights are just for you. They're never saved in your post, and your visitors never see them. Wordy phrases and passive voice are underlined too, so you don't have to rely on color. Want a clean page while you draft? Switch them off with one click.</p>
+    <ol class="steps" style="margin-top: 32px;">
+      <li>
+        <h3>Open a post</h3>
+        <p>Any post or page in the block editor. Then click the Plainly Readable icon at the top.</p>
+      </li>
+      <li>
+        <h3>See your grade</h3>
+        <p>It changes as you type, so you can watch your writing get easier to read.</p>
+      </li>
+      <li>
+        <h3>Fix what's highlighted</h3>
+        <p>Each one comes with a tip, and many wordy phrases have a plainer word ready to swap in.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<section class="section" aria-labelledby="checks">
+<section class="section" aria-labelledby="example">
+  <div class="wrap">
+    <h2 id="example">Same message, much easier to read</h2>
+    <p class="intro">Here's a notice for a community garden, before and after. We scored both with the same checker that's in the plugin.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Before: Grade 20.1</h3>
+        <p>"It is important to note that visitors must obtain a visitor pass prior to entering the garden, and in the event that you are unable to locate the entrance, additional assistance is provided by our volunteers at the information desk on Main Street."</p>
+        <p style="margin-top: 14px;"><strong>One sentence, 43 words.</strong></p>
+      </div>
+      <div class="card">
+        <h3>After: Grade 4.5</h3>
+        <p>"Please get a visitor pass before you enter the garden. If you can't find the entrance, our volunteers can help. They're at the information desk on Main Street."</p>
+        <p style="margin-top: 14px;"><strong>Three sentences, 28 words.</strong></p>
+      </div>
+    </div>
+    <p style="margin: 24px 0 0;">Nothing important was lost. The visitor still knows what to do and where to get help. Want to try it with your own words? Paste them into our <a href="{{ site.baseurl }}/tools/reading-level-checker/">free reading level checker</a>.</p>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="checks">
   <div class="wrap">
     <h2 id="checks">What it checks</h2>
     <p class="intro">Six simple checks, each with a plain-English tip. Click any issue to jump straight to it in your post.</p>
@@ -82,11 +116,11 @@ nav: readable
     <p class="intro">Plainly Readable doesn't only point things out. It helps you change them.</p>
     <figure class="shot-wide">
       <figcaption>Press "Use this" and the plainer word goes straight into your post. Your bold text and links stay put, and Undo puts it back.</figcaption>
-      <img src="{{ site.baseurl }}/assets/img/readable-swaps.png" alt="A post about a community garden in the WordPress editor. The Plainly Readable sidebar lists wordy phrases such as 'obtain', 'prior to' and 'in the event that', each with a plainer word and a 'Use this' button." loading="lazy">
+      <img src="{{ site.baseurl }}/assets/img/readable-swaps.png" alt="A post about a community garden in the WordPress editor. The Plainly Readable sidebar lists wordy phrases such as 'obtain', 'prior to' and 'in the event that', each with a plainer word and a 'Use this' button." width="2200" height="1124" loading="lazy">
     </figure>
-    <figure class="shot-wide">
+    <figure class="shot-wide" style="margin-top: 28px;">
       <figcaption>Some pages have to stay complex. Add a short plain-language summary, and visitors see it before or after your content.</figcaption>
-      <img src="{{ site.baseurl }}/assets/img/readable-summary.png" alt="A published page about garden visitor permits. Above the main text, a bordered box titled 'Plain-language summary' gives the main points in three short sentences." loading="lazy">
+      <img src="{{ site.baseurl }}/assets/img/readable-summary.png" alt="A published page about garden visitor permits. Above the main text, a bordered box titled 'Plain-language summary' gives the main points in three short sentences." width="1640" height="1169" loading="lazy">
     </figure>
   </div>
 </section>
@@ -94,13 +128,14 @@ nav: readable
 <section class="section alt" aria-labelledby="glance">
   <div class="wrap readable-split">
     <figure class="shot-tall">
-      <img src="{{ site.baseurl }}/assets/img/readable-sidebar.png" alt="The Plainly Readable sidebar: Grade 6.5, Plain, 106 words, 1 minute reading time, 13.3 words per sentence on average, Reading ease 72.1 out of 100, then a list of long sentences and wordy phrases." width="280" loading="lazy">
+      <img src="{{ site.baseurl }}/assets/img/readable-sidebar.png" alt="The Plainly Readable sidebar: Grade 6.5, Plain, 106 words, 1 minute reading time, 13.3 words per sentence on average, Reading ease 72.1 out of 100, then a list of long sentences and wordy phrases." width="560" height="1480" loading="lazy">
     </figure>
     <div>
       <h2 id="glance">Your reading level at a glance</h2>
       <p>The sidebar gives you one clear number, your grade level, and tells you in plain words whether it's on target.</p>
       <p>Underneath, you'll see your word count, reading time and average sentence length, then each thing worth fixing, with a suggestion right next to it.</p>
       <p><strong>What grade should you aim for?</strong> Grade 8 or lower works well for most websites. Health, government and legal pages often aim for grade 6. You can set your own target in <em>Settings → Plainly Readable</em>.</p>
+      <p>New to these scores? Our guide explains <a href="{{ site.baseurl }}/guides/flesch-kincaid-score/">what a good Flesch-Kincaid score is</a>.</p>
     </div>
   </div>
 </section>
@@ -111,22 +146,22 @@ nav: readable
     <p class="intro">A "Reading level" column on your Posts and Pages screens shows the grade for everything you've written. Sort it to see which posts need work first.</p>
     <figure class="shot-wide">
       <figcaption>Green means on target. Orange means a little hard to read.</figcaption>
-      <img src="{{ site.baseurl }}/assets/img/readable-posts.png" alt="The WordPress Posts screen with a 'Reading level (target: grade 8)' column. 'How to book a dog grooming appointment' is Grade 6.5, on target. 'Our grooming prices' is Grade 8.4, a little hard. 'Meet the team' is Grade 2.1, on target." loading="lazy">
+      <img src="{{ site.baseurl }}/assets/img/readable-posts.png" alt="The WordPress Posts screen with a 'Reading level (target: grade 8)' column. 'How to book a dog grooming appointment' is Grade 6.5, on target. 'Our grooming prices' is Grade 8.4, a little hard. 'Meet the team' is Grade 2.1, on target." width="1250" height="261" loading="lazy">
     </figure>
   </div>
 </section>
 
 <section class="section alt" aria-labelledby="why">
   <div class="wrap">
-    <h2 id="why">Why plain language matters</h2>
+    <h2 id="why" style="margin-bottom: 24px;">Why plain language matters</h2>
     <div class="grid">
       <div class="card">
         <h3>More people understand you</h3>
-        <p>Clear writing helps people with cognitive disabilities, people reading in a second language and busy readers on their phones. That's most of your visitors. Our guide shows <a href="{{ site.baseurl }}/guides/reading-level/">what reading level to aim for</a>.</p>
+        <p>Clear writing helps people with cognitive disabilities, people reading in a second language and busy readers on their phones. Our guide shows <a href="{{ site.baseurl }}/guides/reading-level/">what reading level to aim for</a>.</p>
       </div>
       <div class="card">
         <h3>It's part of accessibility</h3>
-        <p>The WCAG guidelines include reading level (success criterion 3.1.5). Plainly Readable pairs well with <a href="{{ site.baseurl }}/accessible/">Plainly Accessible</a>, our accessibility checker.</p>
+        <p><a href="{{ site.baseurl }}/guides/what-is-wcag/">WCAG</a> has a guideline about reading level (3.1.5). It's part of the strictest level, AAA, so most sites don't have to meet it, but it's a good goal. Plainly Readable pairs well with <a href="{{ site.baseurl }}/accessible/">Plainly Accessible</a>, our accessibility checker.</p>
       </div>
       <div class="card">
         <h3>Private and light</h3>
@@ -136,7 +171,7 @@ nav: readable
   </div>
 </section>
 
-<section class="section alt" aria-labelledby="versions">
+<section class="section" aria-labelledby="versions">
   <div class="wrap">
     <h2 id="versions">Free or Pro?</h2>
     <p class="intro">The free plugin is complete for checking posts one at a time. Pro adds site-wide tools and reports. Everything still runs on your own site.</p>
@@ -170,7 +205,7 @@ nav: readable
   </div>
 </section>
 
-<section class="section" aria-labelledby="agencies">
+<section class="section alt" aria-labelledby="agencies">
   <div class="wrap">
     <h2 id="agencies">Look after client sites?</h2>
     <p class="intro">Readable Pro Agency covers up to 50 sites, with three extra tools for the people who care for them.</p>
@@ -178,7 +213,7 @@ nav: readable
       <figcaption>See every client's reading level on one page, so you know which site needs you next.</figcaption>
       <img src="{{ site.baseurl }}/assets/img/readable-clients.png" alt="The Client sites page with four example sites. Maple Street Bakery is Grade 6.2, Lakeside Dental is Grade 7.8 and Oak Hill Animal Rescue is Grade 6.9, all on target. Brightwater Law is Grade 11.4, hard to read. The table also shows the change since the last check, pages on target and when each site was last checked." width="1800" height="604" loading="lazy">
     </figure>
-    <figure class="shot-wide">
+    <figure class="shot-wide" style="margin-top: 28px;">
       <figcaption>Send reports with your own logo, your client's name and a personal note.</figcaption>
       <img src="{{ site.baseurl }}/assets/img/readable-branded-report.png" alt="A readability report with an example agency logo, Harbor Web, at the top. It says 'Prepared for Happy Paws Grooming', followed by a short note to the client, then the average reading level, pages on target and hardest page." width="1600" height="1024" loading="lazy">
     </figure>
@@ -203,10 +238,34 @@ nav: readable
   </div>
 </section>
 
+<section class="section" aria-labelledby="questions">
+  <div class="wrap">
+    <h2 id="questions">Questions people often ask</h2>
+    <div style="max-width: 760px;">
+      <h3 style="margin: 26px 0 6px;">What reading level should I aim for?</h3>
+      <p style="margin: 0;">Grade 8 or lower works well for most websites. That doesn't mean writing for children. It means a busy adult can understand you the first time. Our guide has more on <a href="{{ site.baseurl }}/guides/reading-level/">choosing a reading level</a>.</p>
+      <h3 style="margin: 26px 0 6px;">How does it work out the grade?</h3>
+      <p style="margin: 0;">It uses the Flesch-Kincaid formula, which looks at how long your sentences and words are. You also get a Flesch Reading Ease score out of 100, where higher is easier.</p>
+      <h3 style="margin: 26px 0 6px;">Will it help my SEO?</h3>
+      <p style="margin: 0;">It isn't an SEO plugin, and we don't promise better rankings. It helps people understand your pages, which is a good reason to use it on its own.</p>
+      <h3 style="margin: 26px 0 6px;">Does it work with the Classic Editor?</h3>
+      <p style="margin: 0;">Partly. The sidebar and highlights need the block editor. The Reading level column on your Posts and Pages screens works with either one.</p>
+      <h3 style="margin: 26px 0 6px;">Does it work in languages other than English?</h3>
+      <p style="margin: 0;">No. The scores and the list of wordy phrases are built for English.</p>
+      <h3 style="margin: 26px 0 6px;">Will my visitors see anything?</h3>
+      <p style="margin: 0;">Only a plain-language summary, if you write one. The scores and highlights are just for you.</p>
+      <h3 style="margin: 26px 0 6px;">Why can't I see the highlights?</h3>
+      <p style="margin: 0;">Check that "Highlight in the text" is on, near the top of the sidebar. The sidebar has to be open, and you'll need a recent version of Chrome, Edge, Safari or Firefox.</p>
+      <h3 style="margin: 26px 0 6px;">What does it need to run?</h3>
+      <p style="margin: 0;">WordPress 6.3 or newer and PHP 7.4 or newer.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section alt" aria-labelledby="note">
   <div class="wrap">
     <h2 id="note">A quick note about limitations</h2>
-    <p class="intro">Reading scores are a helpful guide, not a final word. They count words and syllables, so they can't tell whether your writing makes sense. Use the score as a nudge, and trust your own judgment too. The scores and wordy-phrase list are built for English, and the sidebar needs the block editor. The Reading level column works with either editor.</p>
+    <p class="intro">Reading scores are a helpful guide, not a final word. They count words and syllables, so they can't tell whether your writing makes sense. Use the score as a nudge, and trust your own judgment too.</p>
   </div>
 </section>
 

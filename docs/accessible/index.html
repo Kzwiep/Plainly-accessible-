@@ -5,6 +5,11 @@ description: "Check your WordPress site against WCAG, the standard behind the AD
 permalink: /accessible/
 wide: true
 nav: accessible
+image:
+  path: /assets/img/share/accessible.png
+  width: 1200
+  height: 630
+  alt: "Find accessibility problems on your WordPress site"
 ---
 
 <section class="hero">
@@ -14,63 +19,135 @@ nav: accessible
     <p class="lead">Plainly Accessible checks your WordPress pages for problems that stop people with disabilities from using your site, then explains each one in plain English and shows you how to fix it.</p>
     <div class="actions">
       <a class="btn" href="https://wordpress.org/plugins/plainly-accessible/">Get it free on WordPress.org</a>
-      <a class="btn ghost" href="{{ site.baseurl }}/pricing/">See Pro pricing</a>
+      <a class="btn ghost" href="#see">See how it works</a>
     </div>
     <ul class="promises" aria-label="Our promises">
-      <li>No overlay</li>
+      <li>Free</li>
       <li>No account needed</li>
+      <li>No overlay</li>
       <li>WCAG 2.0, 2.1 and 2.2, levels A and AA</li>
     </ul>
   </div>
 </section>
 
-<section class="section alt" aria-labelledby="how">
+<section class="section alt" aria-labelledby="see">
   <div class="wrap">
-    <h2 id="how">How it works</h2>
-    <p class="intro">From install to your first fix in three simple steps.</p>
-    <ol class="steps">
-      <li>
-        <h3>Pick a page</h3>
-        <p>Choose any page or post from your dashboard and select "Check this page".</p>
-      </li>
-      <li>
-        <h3>See what's wrong, in plain English</h3>
-        <p>Each problem says what it is, who it affects and how serious it is. No codes or jargon.</p>
-      </li>
-      <li>
-        <h3>Fix it, step by step</h3>
-        <p>Follow the steps for the block editor, Elementor or Divi. If the problem comes from your theme or a plugin, we write the message to send its author.</p>
-      </li>
-    </ol>
+    <h2 id="see">Every problem, explained like a person would</h2>
+    <p class="intro">You see what's wrong, who it affects and what to do about it. There are no codes to look up. These pictures come from a real check of a sample bakery website.</p>
+    <figure class="shot-wide">
+      <figcaption>"Who can fix this" tells you where to go, so you don't have to guess.</figcaption>
+      <img src="{{ site.baseurl }}/assets/img/accessible-screenshot-2.png" alt="A critical problem titled 'Image has no text description'. It says you can fix it in the page editor, that blind visitors hear nothing or just the file name, and how to add alternative text. Below are an 'Edit this page' button and a link to a step-by-step fix guide." width="1400" height="599">
+    </figure>
   </div>
 </section>
 
-<section class="section" aria-labelledby="see">
+<section class="section" aria-labelledby="how">
   <div class="wrap">
-    <h2 id="see">See it in action</h2>
-    <p class="intro">Screenshots from a real check of a sample bakery website.</p>
-    <div class="shots">
-      <figure>
-        <figcaption>A quick summary of what needs attention, sorted by how serious it is.</figcaption>
-        <img src="{{ site.baseurl }}/assets/img/accessible-screenshot-1.png" alt="Summary cards showing 2 critical, 3 serious, 0 moderate and 0 minor problems on the home page." loading="lazy">
-      </figure>
-      <figure>
-        <figcaption>Every problem explained in plain English, with who can fix it.</figcaption>
-        <img src="{{ site.baseurl }}/assets/img/accessible-screenshot-2.png" alt="A problem card titled 'Image has no text description', with who it affects and who can fix it." loading="lazy">
-      </figure>
-      <figure>
-        <figcaption>When the problem isn't yours to fix, a ready-to-send message for the right person.</figcaption>
-        <img src="{{ site.baseurl }}/assets/img/accessible-screenshot-3.png" alt="A list problem with a ready-to-send message for the theme or plugin author." loading="lazy">
-      </figure>
-      <figure>
-        <figcaption>A short checklist for what automated tools can't detect.</figcaption>
-        <img src="{{ site.baseurl }}/assets/img/accessible-screenshot-4.png" alt="A short checklist of things to check by hand, like keyboard use and video captions." loading="lazy">
-      </figure>
+    <h2 id="how">How it works</h2>
+    <p class="intro">Add the plugin, open "Accessibility" in your WordPress menu, and you're ready.</p>
+    <ol class="steps">
+      <li>
+        <h3>Pick a page</h3>
+        <p>Choose any published page or post and press "Check this page".</p>
+      </li>
+      <li>
+        <h3>Start with the critical ones</h3>
+        <p>Problems are sorted from critical to minor, so you know what to fix first.</p>
+      </li>
+      <li>
+        <h3>Fix it, step by step</h3>
+        <p>Each problem links to a guide with steps for the block editor, Elementor or Divi.</p>
+      </li>
+    </ol>
+    <figure class="shot-wide" style="margin-top: 28px;">
+      <figcaption>The summary at the top of your results.</figcaption>
+      <img src="{{ site.baseurl }}/assets/img/accessible-screenshot-1.png" alt="Results for the home page of Maple Street Bakery: 5 problems found in 5 places. 2 are critical, 3 are serious, and none are moderate or minor." width="1400" height="747" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="finds">
+  <div class="wrap">
+    <h2 id="finds">What it finds</h2>
+    <p class="intro">These are six of the problems it looks for. We have free step-by-step guides for 51 of them, and you can read them without the plugin.</p>
+    <div class="grid three">
+      <div class="card">
+        <span class="icon" aria-hidden="true">🖼️</span>
+        <h3>Pictures with no description</h3>
+        <p>People who can't see a picture hear nothing, or just a file name.</p>
+        <p style="margin-top: 10px;"><a href="{{ site.baseurl }}/fix/image-alt/">Fix missing alt text</a></p>
+      </div>
+      <div class="card">
+        <span class="icon" aria-hidden="true">🎨</span>
+        <h3>Text that's hard to read</h3>
+        <p>Pale gray on white is a common one. You get suggested colors that pass.</p>
+        <p style="margin-top: 10px;"><a href="{{ site.baseurl }}/fix/color-contrast/">Fix low contrast</a></p>
+      </div>
+      <div class="card">
+        <span class="icon" aria-hidden="true">✏️</span>
+        <h3>Form boxes with no label</h3>
+        <p>Without a label, people using a screen reader may not know what to type.</p>
+        <p style="margin-top: 10px;"><a href="{{ site.baseurl }}/fix/label/">Fix form labels</a></p>
+      </div>
+      <div class="card">
+        <span class="icon" aria-hidden="true">🔗</span>
+        <h3>Links and buttons with no name</h3>
+        <p>Often an icon on its own, like a social media logo.</p>
+        <p style="margin-top: 10px;"><a href="{{ site.baseurl }}/fix/link-name/">Fix unnamed links</a></p>
+      </div>
+      <div class="card">
+        <span class="icon" aria-hidden="true">🎬</span>
+        <h3>Videos and maps with no title</h3>
+        <p>A title tells people what's inside before they go in.</p>
+        <p style="margin-top: 10px;"><a href="{{ site.baseurl }}/fix/frame-title/">Fix missing titles</a></p>
+      </div>
+      <div class="card">
+        <span class="icon" aria-hidden="true">📱</span>
+        <h3>Zoom turned off on phones</h3>
+        <p>Some people need to pinch and zoom to read your page.</p>
+        <p style="margin-top: 10px;"><a href="{{ site.baseurl }}/fix/meta-viewport/">Turn zoom back on</a></p>
+      </div>
+    </div>
+    <p style="margin: 24px 0 0;"><a href="{{ site.baseurl }}/guides/">See all the guides</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="notyours">
+  <div class="wrap">
+    <h2 id="notyours">Not your mistake? We'll write the message.</h2>
+    <p class="intro">Some problems come from your theme or another plugin. If you can't fix one yourself, copy the message, send it to the author, and move on with your day.</p>
+    <figure class="shot-wide">
+      <figcaption>The technical details are filled in for you, so the author knows exactly what to look at.</figcaption>
+      <img src="{{ site.baseurl }}/assets/img/accessible-screenshot-3.png" alt="A problem titled 'List is built incorrectly', with a ready-to-send message for the theme's author. The message names the theme, the problem, who it affects and the technical details. Below it are a 'Copy message' button and a link to the theme's support forum." width="1400" height="1204" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section class="section alt" aria-labelledby="more">
+  <div class="wrap">
+    <h2 id="more" style="margin-bottom: 24px;">Also in the free plugin</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>A check before you publish</h3>
+        <p>When you press Publish in the block editor, your draft is checked first. You can fix a problem before anyone sees it.</p>
+      </div>
+      <div class="card">
+        <h3>Fix once, fixed everywhere</h3>
+        <p>Problems in your menu, header, footer or sidebar are marked as shared. One fix there clears them from every page.</p>
+      </div>
+      <div class="card">
+        <h3>11 optional safe fixes</h3>
+        <p>Small repairs for common theme problems, like a missing "Skip to content" link. They're all off until you turn them on.</p>
+      </div>
+      <div class="card">
+        <h3>Your pages stay private</h3>
+        <p>Checks run in your own browser. Your page content isn't sent to us or anyone else.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section alt" aria-labelledby="versions">
+<section class="section" aria-labelledby="versions">
   <div class="wrap">
     <h2 id="versions">Free or Pro?</h2>
     <p class="intro">The free plugin is complete for checking pages one at a time. Pro adds whole-site checks and client-ready reports.</p>
@@ -82,8 +159,11 @@ nav: accessible
         <tr><th scope="row">Check any page, one at a time</th><td class="y">Yes</td><td class="y">Yes</td></tr>
         <tr><th scope="row">Plain-English fix for every problem</th><td class="y">Yes</td><td class="y">Yes</td></tr>
         <tr><th scope="row">Shows which theme or plugin caused it</th><td class="y">Yes</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Check a draft when you press Publish</th><td class="y">Yes</td><td class="y">Yes</td></tr>
         <tr><th scope="row">Optional safe fixes (no overlay)</th><td class="y">11</td><td class="y">18, including form plugin labels</td></tr>
         <tr><th scope="row">Check your whole site in one click</th><td>No</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Weekly check, with an emailed summary</th><td>No</td><td class="y">Yes</td></tr>
+        <tr><th scope="row">Keep Publish locked until serious problems are fixed</th><td>No</td><td class="y">Yes</td></tr>
         <tr><th scope="row">Stylesheet and HTML checks</th><td>No</td><td class="y">Yes</td></tr>
         <tr><th scope="row">Section 508 as well as WCAG 2.2 and 2.1</th><td>No</td><td class="y">Yes</td></tr>
         <tr><th scope="row">Multisite: one overview of every site</th><td>No</td><td class="y">Yes</td></tr>
@@ -100,7 +180,7 @@ nav: accessible
   </div>
 </section>
 
-<section class="section" aria-labelledby="agencies">
+<section class="section alt" aria-labelledby="agencies">
   <div class="wrap">
     <h2 id="agencies">Look after client sites?</h2>
     <p class="intro">Accessible Pro Agency covers up to 50 sites. It shows you which client needs help first, and keeps every client up to date.</p>
@@ -130,11 +210,37 @@ nav: accessible
   </div>
 </section>
 
+<section class="section" aria-labelledby="questions">
+  <div class="wrap">
+    <h2 id="questions">Questions people often ask</h2>
+    <div style="max-width: 760px;">
+      <h3 style="margin: 26px 0 6px;">Will this make my site ADA compliant?</h3>
+      <p style="margin: 0;">No plugin can promise that. The ADA rules for state and local governments point to a standard called WCAG, and Plainly Accessible finds the WCAG problems a tool can find. You'll still need to check some things by hand. Our guide explains <a href="{{ site.baseurl }}/guides/ada-website-rules/">the ADA website rules</a> in plain English.</p>
+      <h3 style="margin: 26px 0 6px;">Is this an accessibility overlay?</h3>
+      <p style="margin: 0;">No. An overlay adds a widget to your site and tries to patch problems as visitors arrive. Plainly Accessible helps you fix the page itself. Here's <a href="{{ site.baseurl }}/guides/accessibility-overlays/">why that matters</a>.</p>
+      <h3 style="margin: 26px 0 6px;">Does it work with Elementor and Divi?</h3>
+      <p style="margin: 0;">Yes. It checks the finished page, the way your visitors see it, so it works with any theme or page builder. The check before you publish is only in the block editor.</p>
+      <h3 style="margin: 26px 0 6px;">Does it work with WooCommerce?</h3>
+      <p style="margin: 0;">Yes. You can check your shop, product, cart and checkout pages like any other page.</p>
+      <h3 style="margin: 26px 0 6px;">Will it slow down my site?</h3>
+      <p style="margin: 0;">No. A check only runs when you start one or press Publish. Nothing is added to your public pages unless you turn on a safe fix, and each of those is only a few lines of code.</p>
+      <h3 style="margin: 26px 0 6px;">Do I need to know how to code?</h3>
+      <p style="margin: 0;">Not for most of it. The steps use the normal WordPress screens. When a problem does need code, it's often in your theme, and you can send the ready-made message to its author.</p>
+      <h3 style="margin: 26px 0 6px;">What does it need to run?</h3>
+      <p style="margin: 0;">WordPress 6.0 or newer and PHP 7.4 or newer. Most sites already have both.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section alt" aria-labelledby="note">
   <div class="wrap">
     <h2 id="note">A quick note about limitations</h2>
-    <p class="intro">Automated checks find many common problems, but not all of them. Some things, like whether an image description makes sense, need a person to judge. That's why Plainly Accessible includes a short hand-checklist, and why we never promise that one click makes a site "compliant".</p>
-    <p><a href="{{ site.baseurl }}/guides/check-your-wordpress-site/">Read our free guide to checking your site in 20 minutes</a></p>
+    <p class="intro">A tool can tell you a picture has no description. It can't tell you whether the description makes sense. That takes a person, so your results come with a short list of things to check yourself.</p>
+    <figure class="shot-wide">
+      <figcaption>Six quick checks to do by hand on your most important pages.</figcaption>
+      <img src="{{ site.baseurl }}/assets/img/accessible-screenshot-4.png" alt="The 'Check by hand' list. It asks you to try the page with only the Tab key, read each image's alt text, zoom to 200%, listen with a screen reader, check videos for captions, and submit each form with a mistake in it." width="1400" height="551" loading="lazy">
+    </figure>
+    <p style="margin-top: 24px;">Want help with those? <a href="{{ site.baseurl }}/guides/check-your-wordpress-site/">Read our free guide to checking your site in 20 minutes</a>.</p>
   </div>
 </section>
 
@@ -142,7 +248,7 @@ nav: accessible
   <div class="wrap">
     <div class="cta">
       <h2>Check your first page today</h2>
-      <p>It's free, and you'll know exactly what to fix first.</p>
+      <p>Plainly Accessible is free on WordPress.org. Install it, open "Accessibility" in your menu and press "Check this page".</p>
       <div class="actions">
         <a class="btn" href="https://wordpress.org/plugins/plainly-accessible/">Get Plainly Accessible free</a>
       </div>

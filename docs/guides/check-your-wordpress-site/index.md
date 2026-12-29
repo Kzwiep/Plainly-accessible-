@@ -143,6 +143,7 @@ Accessibility isn't a one-and-done job. Every new page, image or plugin can brin
 - Check each new page before you publish it.
 - Re-check your important pages every few months, and any time you change your theme or add a plugin.
 - Keep a short list of what you fixed and when. It's handy if anyone ever asks what you've done.
+- Tell visitors how to reach you if they get stuck. Our [free statement maker](../../tools/accessibility-statement-generator/) writes a short page for you.
 
 Looking after several sites, or want to check every page at once and keep a history? [Plainly Accessible Pro](../../pricing/) adds whole-site checks, saved results and a PDF report you can share with clients.
 

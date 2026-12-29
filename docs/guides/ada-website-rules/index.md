@@ -112,7 +112,7 @@ Here's a calm, realistic plan. You don't have to do it all today.
 2. **Fix the problems that block people.** Start with anything that stops someone from finishing a task, like a form field with no label or a button with no name. Our [fix guides](../#fix-guides) show you how, step by step.
 3. **Do a few checks by hand.** Try using your site with only the keyboard. Zoom in to 200%. Computers can't catch everything.
 4. **Keep it up.** Accessibility isn't a one-time project. New pages, new plugins and theme updates can bring new problems, so check again regularly.
-5. **Write it down.** Keep a simple record of what you checked and fixed, and consider publishing an accessibility statement that tells visitors how to reach you if something doesn't work.
+5. **Write it down.** Keep a simple record of what you checked and fixed, and consider publishing an accessibility statement (you can [make one here for free](../../tools/accessibility-statement-generator/)) that tells visitors how to reach you if something doesn't work.
 
 ## A word of caution about "instant compliance"
 
