@@ -74,7 +74,7 @@ class Plainly_A11y_Settings {
 			),
 			'underline' => array(
 				'label' => __( 'Underline links in your content', 'plainly-accessible' ),
-				'help'  => __( 'Underlines links inside posts and pages, so people who cannot tell colours apart can still spot them. Menus and buttons are left alone.', 'plainly-accessible' ),
+				'help'  => __( 'Underlines links inside posts and pages, so people who cannot tell colors apart can still spot them. Menus and buttons are left alone.', 'plainly-accessible' ),
 			),
 			'motion'    => array(
 				'label' => __( 'Calm animations for people who ask for less motion', 'plainly-accessible' ),

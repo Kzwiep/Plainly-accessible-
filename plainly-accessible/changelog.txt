@@ -1,6 +1,9 @@
 Plainly Accessible changelog
 ============================
 
+= 1.8.1 =
+* New screenshots, small wording and spelling fixes.
+
 = 1.8.0 =
 * Separate counts and lists for problems on this page and in shared parts of the site.
 * "Go to this block" links select the exact block in the editor; Media Library links for pictures.

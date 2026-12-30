@@ -67,7 +67,7 @@ function plainly_a11y_plain_english_rules() {
 		'link-name'                    => array(
 			'title' => __( 'Link has no readable text', 'plainly-accessible' ),
 			'who'   => __( 'Screen reader users hear "link" with no idea where it goes.', 'plainly-accessible' ),
-			'fix'   => __( 'Add text to the link. For an icon-only link (like a social media icon), add an aria-label such as "Our Instagram page".', 'plainly-accessible' ),
+			'fix'   => __( 'Add text to the link. If the link is a picture, say where it goes in the picture\'s alternative text. For an icon-only link (like a social media icon), add an aria-label such as "Our Instagram page".', 'plainly-accessible' ),
 		),
 		'button-name'                  => array(
 			'title' => __( 'Button has no readable name', 'plainly-accessible' ),

@@ -4,7 +4,7 @@ Tags: accessibility, accessibility checker, ada, wcag, alt text
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Check your WordPress site for WCAG and ADA accessibility problems, and fix each 
 
 == Description ==
 
-**For site owners and the people who build their sites.** Plainly Accessible is a WordPress accessibility checker and scanner. It tests your website's pages against WCAG 2.2 and 2.1 (levels A and AA), the standard behind the ADA and the European Accessibility Act (EAA), and finds common accessibility (a11y) problems, the kind that make a site hard to use for people with disabilities, such as people who use a screen reader, have low vision, or use a keyboard instead of a mouse or touchscreen.Then it explains each one in plain English: what is wrong, who it affects, and exactly how to fix it in WordPress.
+**For site owners and the people who build their sites.** Plainly Accessible is a WordPress accessibility checker and scanner. It tests your website's pages against WCAG 2.2 and 2.1 (levels A and AA), the standard behind the ADA and the European Accessibility Act (EAA), and finds common accessibility (a11y) problems, the kind that make a site hard to use for people with disabilities, such as people who use a screen reader, have low vision, or use a keyboard instead of a mouse or touchscreen. Then it explains each one in plain English: what is wrong, who it affects, and exactly how to fix it in WordPress.
 
 No overlay. No false promise of instant compliance. Just real problems, found and explained, so you can fix them.
 
@@ -136,12 +136,17 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 
 == Screenshots ==
 
-1. Results start with a summary: how many problems were found, sorted from critical to minor.
-2. Each problem explains who it affects, how to fix it, and who can fix it.
-3. When a theme or plugin causes a problem, copy a ready-made message for its author.
-4. A short hand-check list covers what automated checks cannot find.
+1. The summary counts problems on this page, with shared parts of your site, such as the footer, counted separately.
+2. Each problem explains who it affects, how to fix it and who can fix it, with a button that goes straight to the block.
+3. "Go to this block" opens the editor with the exact block selected, ready to fix.
+4. When a theme or plugin causes a problem, copy a ready-made message for its author.
+5. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.8.1 =
+* Clearer help for links that are pictures.
+* New screenshots, and small wording and spelling fixes.
 
 = 1.8.0 =
 * New: problems on this page and problems in shared parts of your site (menu, header, footer or sidebar) now have separate counts and separate lists. The big numbers count this page only.
@@ -161,7 +166,7 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 
 = 1.6.0 =
 * Password-protected pages are now checked as the page itself, instead of the password form. Only people who can edit the page see it this way, and only inside the check; visitors still need the password.
-* Problems in a menu, the site header, the site footer or a sidebar are labelled with where they are, and a note explains that one fix there fixes every page.
+* Problems in a menu, the site header, the site footer or a sidebar are labeled with where they are, and a note explains that one fix there fixes every page.
 * The page list shows which pages are private or password protected.
 * Behind-the-scenes improvements so Plainly Accessible Pro can include private pages and list problems in shared parts of the site.
 
@@ -173,7 +178,7 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 * The check before publishing now catches images with no description that are not marked decorative, with a button to jump to each one. WordPress saves these in a way no page check can see, but the editor knows.
 
 = 1.4.0 =
-* New: contrast fixer. Text that is hard to read gets suggested colours that pass.
+* New: contrast fixer. Text that is hard to read gets suggested colors that pass.
 * New: check before publishing. The block editor checks the draft when you click Publish, and from its Accessibility panel any time.
 * New: Settings screen with five optional safe fixes (skip link, keyboard outline, search and comment field names, pinch-to-zoom, page language). All off by default.
 
@@ -208,8 +213,8 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 
 = 1.2.0 =
 * New look that stays close to WordPress: a small header, rounded cards and buttons.
-* Results open with four summary cards (Critical, Serious, Moderate, Minor), each with its own icon so severity never depends on colour alone.
-* Each problem shows who can fix it in a coloured strip, with "Edit this page" as a button.
+* Results open with four summary cards (Critical, Serious, Moderate, Minor), each with its own icon so severity never depends on color alone.
+* Each problem shows who can fix it in a colored strip, with "Edit this page" as a button.
 * A clear "No problems found" message when a page passes.
 
 Earlier versions are listed in changelog.txt.
