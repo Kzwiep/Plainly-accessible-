@@ -1,6 +1,13 @@
 Plainly Accessible changelog
 ============================
 
+= 1.8.0 =
+* Separate counts and lists for problems on this page and in shared parts of the site.
+* "Go to this block" links select the exact block in the editor; Media Library links for pictures.
+* WooCommerce product cards count as shared.
+* Fixed: body classes no longer make WooCommerce the owner of every problem.
+* Edit links open in a new tab.
+
 = 1.7.2 =
 * Readme only: clearer description, a list of the problems it finds, one new answer.
 

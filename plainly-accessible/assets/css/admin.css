@@ -165,6 +165,34 @@
 	color: #50575e;
 }
 
+.plainly-a11y-count-shared {
+	font-size: 13px;
+	font-weight: 600;
+	color: #3c434a;
+}
+
+/* Problems on this page, then problems in shared parts of the site */
+.plainly-a11y-group {
+	margin: 0 0 28px;
+}
+
+.plainly-a11y-group > h3 {
+	margin: 0 0 2px;
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+.plainly-a11y-group > .plainly-a11y-group-note {
+	margin: 0 0 12px;
+	font-size: 14px;
+	color: #3c434a;
+}
+
+.plainly-a11y-issue .plainly-a11y-jump {
+	margin: 4px 0 8px;
+	font-weight: 600;
+}
+
 /* Severity colours, always paired with an icon and a word */
 .plainly-a11y-impact-critical { --plainly-impact: #b32d2e; }
 .plainly-a11y-impact-serious  { --plainly-impact: #8a4d00; }
@@ -195,7 +223,7 @@
 	gap: 4px 12px;
 }
 
-.plainly-a11y-issue h3 {
+.plainly-a11y-issue .plainly-a11y-issue-title {
 	margin: 0;
 	font-size: 16px;
 	line-height: 1.5;
@@ -231,7 +259,8 @@
 	gap: 4px 24px;
 }
 
-.plainly-a11y-issue h4 {
+.plainly-a11y-issue h4,
+.plainly-a11y-issue h5 {
 	margin: 12px 0 2px;
 	font-size: 14px;
 }

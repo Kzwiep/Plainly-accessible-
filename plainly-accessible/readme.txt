@@ -4,7 +4,7 @@ Tags: accessibility, accessibility checker, ada, wcag, alt text
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.7.2
+Stable tag: 1.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,7 +22,8 @@ No overlay. No false promise of instant compliance. Just real problems, found an
 * Problems are sorted by severity, from critical to minor, with a clear summary at the top.
 * Every problem explains who it affects and how to fix it, with a link to a step-by-step guide. There are guides for 51 problem types.
 * "Who can fix this" tells you whether a problem is in your page content, the Site Editor, your theme or another plugin, so you know where to go.
-* Problems in your menu, header, footer or sidebar are marked as shared, so you know one fix there fixes every page.
+* Problems on the page itself and problems in shared parts of your site (menu, header, footer, sidebar and WooCommerce product cards) are counted and listed separately, so you know which ones need fixing only once.
+* "Go to this block" opens the block editor with the exact block selected. For pictures that get their description from the Media Library, a link opens that picture.
 * Password-protected pages are checked properly: you see the real page, not the password form.
 * When a theme or plugin causes a problem, you get a ready-to-send message for its author, with all the technical details filled in.
 * Contrast fixer: for text that is hard to read, it suggests the nearest text or background color that passes, in the same color family.
@@ -141,6 +142,14 @@ It uses the open-source axe-core engine to test for WCAG 2.0, 2.1 and 2.2 issues
 4. A short hand-check list covers what automated checks cannot find.
 
 == Changelog ==
+
+= 1.8.0 =
+* New: problems on this page and problems in shared parts of your site (menu, header, footer or sidebar) now have separate counts and separate lists. The big numbers count this page only.
+* New: "Go to this block" opens the block editor with the exact block selected and its settings open.
+* New: when a picture's description comes from the Media Library, a link opens that picture so you can add it.
+* New: problems in the design of a WooCommerce product card are marked as shared, because one fix covers every product.
+* Fixed: on sites with WooCommerce, problems in your own content, header or footer were often blamed on WooCommerce. "Who can fix this" now points to the right place.
+* Edit links open in a new tab, so your results stay open while you work.
 
 = 1.7.2 =
 * Clearer plugin description, a list of the problems it finds, and a new answer to a common question.

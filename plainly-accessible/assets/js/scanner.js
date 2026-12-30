@@ -213,7 +213,8 @@
 		var plugins = config.plugins || [];
 		var markup = element.outerHTML.slice( 0, 2000 ).toLowerCase();
 		var names = [];
-		for ( var node = element; node && node.nodeType === 1; node = node.parentElement ) {
+		// Stop before <body>: plugins such as WooCommerce put their name there on every page.
+		for ( var node = element; node && node.nodeType === 1 && node.tagName !== 'BODY' && node.tagName !== 'HTML'; node = node.parentElement ) {
 			names.push( ( node.id + ' ' + ( typeof node.className === 'string' ? node.className : '' ) ).toLowerCase() );
 		}
 		var trail = names.join( ' ' );
@@ -269,28 +270,134 @@
 		return '';
 	}
 
-	function ownerOf( doc, node, element ) {
+	/*
+	 * Which block each element came from. While a page is checked, the
+	 * server wraps every block in small comments (see
+	 * class-plainly-a11y-locate.php). Read them in page order, remember
+	 * the innermost block for each element, then take them out so the
+	 * check sees the page exactly as visitors do.
+	 */
+	var MARKER = /^plainly-a11y (\S+) (\S+)$/;
+	var MARKER_END = '/plainly-a11y';
+	var BLOCK_MARK = 'data-plainly-a11y-block';
+	var IMAGE_MARK = 'data-plainly-a11y-image';
+
+	function readMarkers( doc ) {
+		var found = { blocks: new Map(), images: new Map() };
+		var open = [];
+		var used = [];
+		var walker = doc.createTreeWalker( doc.documentElement, 1 | 128 ); // Elements and comments.
+		while ( walker.nextNode() ) {
+			var node = walker.currentNode;
+			if ( node.nodeType === 8 ) {
+				var match = MARKER.exec( node.data );
+				if ( match ) {
+					open.push( { path: match[ 1 ], name: match[ 2 ] } );
+					used.push( node );
+				} else if ( node.data === MARKER_END ) {
+					open.pop();
+					used.push( node );
+				}
+				continue;
+			}
+			if ( open.length ) {
+				found.blocks.set( node, open[ open.length - 1 ] );
+			}
+			if ( node.hasAttribute( BLOCK_MARK ) ) {
+				var parts = node.getAttribute( BLOCK_MARK ).split( ' ' );
+				found.blocks.set( node, { path: parts[ 0 ], name: parts[ 1 ] || '' } );
+				node.removeAttribute( BLOCK_MARK );
+			}
+			if ( node.hasAttribute( IMAGE_MARK ) ) {
+				found.images.set( node, node.getAttribute( IMAGE_MARK ) );
+				node.removeAttribute( IMAGE_MARK );
+			}
+		}
+		used.forEach( function ( comment ) {
+			comment.remove();
+		} );
+		return found;
+	}
+
+	function blockOf( marks, element ) {
+		for ( var node = element; node && marks; node = node.parentElement ) {
+			if ( marks.blocks.has( node ) ) {
+				return marks.blocks.get( node );
+			}
+		}
+		return null;
+	}
+
+	/*
+	 * The Media Library picture behind a problem that a picture description
+	 * would fix, such as a linked picture with no description.
+	 */
+	var PICTURE_RULES = [ 'image-alt', 'image-redundant-alt', 'link-name', 'button-name' ];
+
+	function pictureOf( marks, ruleId, element ) {
+		if ( ! marks || PICTURE_RULES.indexOf( ruleId ) === -1 ) {
+			return '';
+		}
+		var images = element.tagName === 'IMG' ? [ element ] : element.querySelectorAll( 'img' );
+		return images.length === 1 && marks.images.has( images[ 0 ] ) ? marks.images.get( images[ 0 ] ) : '';
+	}
+
+	/*
+	 * Product cards repeat for every product, so a problem in the card's
+	 * design is shared, wherever the list of products appears. It is not
+	 * shared when the card is built from blocks on this very page, or when
+	 * the fix is one product's own picture description.
+	 */
+	var PRODUCT_CARDS = 'ul.products > li.product, .wc-block-grid__product, .wc-block-product';
+
+	function inSharedCard( marks, element ) {
+		var card = element.closest( PRODUCT_CARDS );
+		if ( ! card ) {
+			return false;
+		}
+		var inner = blockOf( marks, element );
+		var outer = blockOf( marks, card.parentElement );
+		return ( inner ? inner.path : '' ) === ( outer ? outer.path : '' );
+	}
+
+	function ownerOf( doc, node, element, marks ) {
 		if ( ! element ) {
 			return { kind: 'theme' };
+		}
+		// WordPress's own blocks on this page are the page editor's to fix.
+		var block = blockOf( marks, element );
+		if ( block && block.name.indexOf( 'core/' ) === 0 && block.name !== 'core/shortcode' ) {
+			return { kind: 'content' };
 		}
 		var plugin = pluginFor( element );
 		if ( plugin ) {
 			return { kind: 'plugin', name: plugin.name, slug: plugin.slug, version: plugin.version };
 		}
-		if ( element.closest( CONTENT_AREAS ) ) {
+		if ( element.closest( CONTENT_AREAS ) || block ) {
 			return { kind: 'content' };
 		}
 		return { kind: config.isBlockTheme ? 'site' : 'theme' };
 	}
 
-	function classify( outcome, doc ) {
+	function classify( outcome, doc, marks ) {
 		outcome.violations.forEach( function ( rule ) {
 			rule.nodes.forEach( function ( node ) {
 				var element = elementFor( doc, node );
 				if ( ! node.owner ) {
-					node.owner = ownerOf( doc, node, element );
+					node.owner = ownerOf( doc, node, element, marks );
 				}
-				node.region = regionOf( element );
+				var block = element ? blockOf( marks, element ) : null;
+				node.region = block ? '' : regionOf( element );
+				if ( ! element ) {
+					return;
+				}
+				node.picture = pictureOf( marks, rule.id, element );
+				if ( ! node.region && ! node.picture && inSharedCard( marks, element ) ) {
+					node.region = 'products';
+				}
+				if ( block && ! node.region && ! node.picture ) {
+					node.block = block;
+				}
 			} );
 		} );
 	}
@@ -332,7 +439,10 @@
 			return node.region;
 		} );
 		if ( shared && strings.sharedNote ) {
-			text.appendChild( el( 'p', { 'class': 'plainly-a11y-shared-note' }, strings.sharedNote ) );
+			var cards = strings.sharedCard && rule.nodes.every( function ( node ) {
+				return node.region === 'products';
+			} );
+			text.appendChild( el( 'p', { 'class': 'plainly-a11y-shared-note' }, cards ? strings.sharedCard : strings.sharedNote ) );
 		}
 		box.appendChild( text );
 		return box;
@@ -611,13 +721,13 @@
 		return wrap;
 	}
 
-	function renderContrastFixer( rule ) {
+	function renderContrastFixer( rule, small ) {
 		var pairs = contrastPairs( rule );
 		if ( ! pairs.length ) {
 			return null;
 		}
 		var box = el( 'div', { 'class': 'plainly-a11y-contrast' } );
-		box.appendChild( el( 'h4', null, strings.contrastTitle ) );
+		box.appendChild( el( small, null, strings.contrastTitle ) );
 		var items = el( 'ul' );
 		pairs.slice( 0, MAX_COLOUR_PAIRS ).forEach( function ( pair ) {
 			var li = el( 'li' );
@@ -660,13 +770,96 @@
 		} );
 	}
 
-	function renderViolation( rule, editUrl, pageUrl ) {
+	// A link that keeps the results open while the problem is fixed in a new tab.
+	function newTabLink( url, label, className ) {
+		var link = el( 'a', { href: url, target: '_blank', rel: 'noopener' }, label + ' ' );
+		if ( className ) {
+			link.className = className;
+		}
+		link.appendChild( el( 'span', { 'class': 'screen-reader-text' }, strings.opensNewTab ) );
+		return link;
+	}
+
+	function blockUrl( editUrl, block ) {
+		var url = new URL( editUrl, window.location.href );
+		url.searchParams.set( config.blockArgs.path, block.path );
+		url.searchParams.set( config.blockArgs.name, block.name );
+		return url.toString();
+	}
+
+	function pictureUrl( id ) {
+		return config.mediaEdit + encodeURIComponent( id );
+	}
+
+	// Every place is in the same block, so one link is enough.
+	function inOneBlock( rule ) {
+		return rule.nodes.every( function ( node ) {
+			return node.block && rule.nodes[ 0 ].block && node.block.path === rule.nodes[ 0 ].block.path;
+		} );
+	}
+
+	// The main button: straight to the block or picture when we know it.
+	function renderFixLink( rule, editUrl ) {
+		var blocks = rule.nodes.filter( function ( node ) {
+			return node.block;
+		} );
+		var pictures = rule.nodes.filter( function ( node ) {
+			return node.picture;
+		} );
+		var main = 'button button-primary';
+		if ( editUrl && blocks.length ) {
+			return newTabLink( blockUrl( editUrl, blocks[ 0 ].block ), inOneBlock( rule ) ? strings.goToBlock : strings.goToFirst, main );
+		}
+		if ( pictures.length && pictures.length === rule.nodes.length ) {
+			return newTabLink( pictureUrl( pictures[ 0 ].picture ), pictures.length === 1 ? strings.openPicture : strings.goToFirst, main );
+		}
+		if ( editUrl && hasContentOwner( rule ) ) {
+			return newTabLink( editUrl, strings.editPage, main );
+		}
+		return null;
+	}
+
+	/*
+	 * Split what was found into problems on this page and problems in
+	 * shared parts of the site. A problem type found in both is listed in
+	 * both, each with its own places.
+	 */
+	function splitShared( violations ) {
+		var groups = { page: [], shared: [] };
+		violations.forEach( function ( rule ) {
+			var parts = { page: [], shared: [] };
+			rule.nodes.forEach( function ( node ) {
+				parts[ node.region ? 'shared' : 'page' ].push( node );
+			} );
+			[ 'page', 'shared' ].forEach( function ( key ) {
+				if ( parts[ key ].length ) {
+					groups[ key ].push( Object.assign( {}, rule, { nodes: parts[ key ] } ) );
+				}
+			} );
+		} );
+		return groups;
+	}
+
+	function renderGroup( key, title, note, rules, editUrl, pageUrl ) {
+		var id = 'plainly-a11y-group-' + key;
+		var section = el( 'section', { 'class': 'plainly-a11y-group', 'aria-labelledby': id } );
+		section.appendChild( el( 'h3', { id: id }, title + ' (' + rules.length + ')' ) );
+		section.appendChild( el( 'p', { 'class': 'plainly-a11y-group-note' }, note ) );
+		rules.forEach( function ( rule ) {
+			section.appendChild( renderViolation( rule, editUrl, pageUrl, 4 ) );
+		} );
+		return section;
+	}
+
+	function renderViolation( rule, editUrl, pageUrl, level ) {
+		level = level || 3;
+		var small = 'h' + ( level + 1 );
 		var text = plain( rule );
 		var impact = rule.impact || 'minor';
 		var article = el( 'article', { 'class': 'plainly-a11y-issue plainly-a11y-impact-' + impact, 'data-rule': rule.id } );
 
 		var head = el( 'div', { 'class': 'plainly-a11y-issue-head' } );
-		var title = el( 'h3' );
+		var title = el( 'h' + level, { 'class': 'plainly-a11y-issue-title' } );
 		var badge = el( 'span', { 'class': 'plainly-a11y-badge' } );
 		badge.appendChild( impactIcon( impact, 14 ) );
 		badge.appendChild( document.createTextNode( strings.impact[ impact ] || impact ) );
@@ -681,27 +874,28 @@
 
 		var grid = el( 'div', { 'class': 'plainly-a11y-issue-grid' } );
 		var who = el( 'div' );
-		who.appendChild( el( 'h4', null, strings.whoAffected ) );
+		who.appendChild( el( small, null, strings.whoAffected ) );
 		who.appendChild( el( 'p', null, text.who ) );
 		grid.appendChild( who );
 		if ( text.fix ) {
 			var how = el( 'div' );
-			how.appendChild( el( 'h4', null, strings.howToFix ) );
+			how.appendChild( el( small, null, strings.howToFix ) );
 			how.appendChild( el( 'p', null, text.fix ) );
 			grid.appendChild( how );
 		}
 		article.appendChild( grid );
 
 		if ( rule.id === 'color-contrast' ) {
-			var fixer = renderContrastFixer( rule );
+			var fixer = renderContrastFixer( rule, small );
 			if ( fixer ) {
 				article.appendChild( fixer );
 			}
 		}
 
 		var actions = el( 'div', { 'class': 'plainly-a11y-actions' } );
-		if ( editUrl && hasContentOwner( rule ) ) {
-			actions.appendChild( el( 'a', { href: editUrl, 'class': 'button button-primary' }, strings.editPage ) );
+		var fixLink = renderFixLink( rule, editUrl );
+		if ( fixLink ) {
+			actions.appendChild( fixLink );
 		}
 		var extra = ( config.ruleActions || {} )[ rule.id ];
 		if ( extra && extra.url && extra.label ) {
@@ -729,6 +923,13 @@
 			}
 			if ( node.region && strings.regions && strings.regions[ node.region ] ) {
 				item.appendChild( el( 'p', { 'class': 'plainly-a11y-node-owner' }, strings.foundIn + ': ' + strings.regions[ node.region ] ) );
+			}
+			if ( rule.nodes.length > 1 && ! inOneBlock( rule ) && ( node.picture || ( node.block && editUrl ) ) ) {
+				var jump = el( 'p', { 'class': 'plainly-a11y-jump' } );
+				jump.appendChild( node.picture ?
+					newTabLink( pictureUrl( node.picture ), strings.openPicture ) :
+					newTabLink( blockUrl( editUrl, node.block ), strings.goToBlock ) );
+				item.appendChild( jump );
 			}
 			if ( node.failureSummary ) {
 				var detail = el( 'p', { 'class': 'plainly-a11y-detail' } );
@@ -759,25 +960,45 @@
 		review.appendChild( details );
 	}
 
-	function renderCounts( violations ) {
+	function tallyOf( rules ) {
 		var tally = { critical: 0, serious: 0, moderate: 0, minor: 0 };
-		violations.forEach( function ( rule ) {
+		rules.forEach( function ( rule ) {
 			var impact = rule.impact || 'minor';
 			tally[ impact ] = ( tally[ impact ] || 0 ) + 1;
-		} );
-		Array.prototype.forEach.call( counts.querySelectorAll( '[data-impact]' ), function ( card ) {
-			var n = tally[ card.getAttribute( 'data-impact' ) ] || 0;
-			card.querySelector( '.plainly-a11y-count-number' ).textContent = String( n );
-			card.classList.toggle( 'plainly-a11y-count-none', n === 0 );
 		} );
 		return tally;
 	}
 
-	function renderResults( outcome, editUrl, pageUrl, pageTitle ) {
-		var violations = outcome.violations.slice().sort( byImpact );
-		var places = violations.reduce( function ( total, rule ) {
+	// The big number is this page only; shared parts get their own line.
+	function renderCounts( groups ) {
+		var page = tallyOf( groups.page );
+		var shared = tallyOf( groups.shared );
+		Array.prototype.forEach.call( counts.querySelectorAll( '[data-impact]' ), function ( card ) {
+			var impact = card.getAttribute( 'data-impact' );
+			var n = page[ impact ] || 0;
+			var number = card.querySelector( '.plainly-a11y-count-number' );
+			number.textContent = String( n );
+			card.classList.toggle( 'plainly-a11y-count-none', n === 0 );
+			var old = card.querySelector( '.plainly-a11y-count-shared' );
+			if ( old ) {
+				old.remove();
+			}
+			if ( shared[ impact ] ) {
+				number.after( el( 'span', { 'class': 'plainly-a11y-count-shared' }, format( strings.countShared, shared[ impact ] ) ) );
+			}
+		} );
+		return page.critical + shared.critical;
+	}
+
+	function placesIn( rules ) {
+		return rules.reduce( function ( total, rule ) {
 			return total + rule.nodes.length;
 		}, 0 );
+	}
+
+	function renderResults( outcome, editUrl, pageUrl, pageTitle ) {
+		var violations = outcome.violations.slice().sort( byImpact );
+		var groups = splitShared( violations );
 
 		list.textContent = '';
 		heading.textContent = pageTitle ? format( strings.resultsFor, pageTitle ) : heading.textContent;
@@ -788,19 +1009,33 @@
 		summary.hidden = ! found;
 
 		if ( found ) {
-			var tally = renderCounts( violations );
-			summary.textContent = format(
-				strings.summary,
-				count( violations.length, strings.problemOne, strings.problemMany ),
-				count( places, strings.placeOne, strings.placeMany )
-			) + ( tally.critical ? ' ' + strings.fixFirst : '' );
+			var critical = renderCounts( groups );
+			var sharedCount = count( groups.shared.length, strings.problemOne, strings.problemMany );
+			var text = '';
+			if ( groups.page.length ) {
+				text = format(
+					strings.summary,
+					count( groups.page.length, strings.problemOne, strings.problemMany ),
+					count( placesIn( groups.page ), strings.placeOne, strings.placeMany )
+				) + ( groups.shared.length ? ' ' + format( strings.sharedToo, sharedCount ) : '' );
+			} else {
+				text = format( strings.sharedOnly, sharedCount );
+			}
+			summary.textContent = text + ( critical ? ' ' + strings.fixFirst : '' );
 		} else {
 			summary.textContent = '';
 		}
 
-		violations.forEach( function ( rule ) {
-			list.appendChild( renderViolation( rule, editUrl, pageUrl ) );
-		} );
+		if ( groups.shared.length ) {
+			if ( groups.page.length ) {
+				list.appendChild( renderGroup( 'page', strings.groupPage, strings.groupPageNote, groups.page, editUrl, pageUrl ) );
+			}
+			list.appendChild( renderGroup( 'shared', strings.groupShared, strings.groupSharedNote, groups.shared, editUrl, pageUrl ) );
+		} else {
+			groups.page.forEach( function ( rule ) {
+				list.appendChild( renderViolation( rule, editUrl, pageUrl ) );
+			} );
+		}
 		renderReview( outcome.incomplete || [] );
 
 		results.hidden = false;
@@ -894,6 +1129,7 @@
 				if ( onStage ) {
 					onStage( 'scanning' );
 				}
+				var marks = readMarkers( doc );
 				var script = doc.createElement( 'script' );
 				script.src = config.engineUrl;
 				script.onerror = function () {
@@ -912,7 +1148,7 @@
 							return outcome;
 						} );
 					} ).then( function ( outcome ) {
-						classify( outcome, doc );
+						classify( outcome, doc, marks );
 						outcome = applyFilters( outcome, url );
 						cleanUp();
 						document.dispatchEvent( new CustomEvent( 'plainly-a11y-scanned', {

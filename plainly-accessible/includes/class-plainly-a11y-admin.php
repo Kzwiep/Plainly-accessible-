@@ -141,6 +141,11 @@ class Plainly_A11y_Admin {
 			'guides'        => plainly_a11y_guide_slugs(),
 			'rules'         => plainly_a11y_plain_english_rules(),
 			'timeoutMs'     => 30000,
+			'blockArgs'     => array(
+				'path' => Plainly_A11y_Locate::PATH_ARG,
+				'name' => Plainly_A11y_Locate::NAME_ARG,
+			),
+			'mediaEdit'     => admin_url( 'post.php?action=edit&post=' ),
 			'isBlockTheme'  => function_exists( 'wp_is_block_theme' ) && wp_is_block_theme(),
 			'plugins'       => self::active_plugin_list(),
 			'theme'         => array(
@@ -191,7 +196,22 @@ class Plainly_A11y_Admin {
 					'header'  => __( 'the site header, which usually appears on every page', 'plainly-accessible' ),
 					'footer'  => __( 'the site footer, which usually appears on every page', 'plainly-accessible' ),
 					'sidebar' => __( 'a sidebar or widget area, which often appears on many pages', 'plainly-accessible' ),
+					'products' => __( 'a product card, which repeats for every product in your shop', 'plainly-accessible' ),
 				),
+				'groupPage'    => __( 'On this page', 'plainly-accessible' ),
+				'groupPageNote' => __( 'Found outside your menu, header, footer and sidebar.', 'plainly-accessible' ),
+				'groupShared'  => __( 'In shared parts of your site', 'plainly-accessible' ),
+				'groupSharedNote' => __( 'These are in a menu, header, footer, sidebar or product card, so they usually show up on many pages. Fix each one once.', 'plainly-accessible' ),
+				/* translators: %s: "1 problem" or "N problems" */
+				'sharedToo'    => __( 'Shared parts of your site, such as the menu or footer, have %s too.', 'plainly-accessible' ),
+				/* translators: %s: "1 problem" or "N problems" */
+				'sharedOnly'   => __( 'This page\'s own content has no problems we can detect. Shared parts of your site, such as the menu or footer, have %s.', 'plainly-accessible' ),
+				/* translators: %s: number of problems */
+				'countShared'  => __( '+ %s in shared parts', 'plainly-accessible' ),
+				'sharedCard'   => __( 'This is in a product card that repeats across your shop. Fix it once and it is fixed for every product.', 'plainly-accessible' ),
+				'goToBlock'    => __( 'Go to this block', 'plainly-accessible' ),
+				'goToFirst'    => __( 'Go to the first one', 'plainly-accessible' ),
+				'openPicture'  => __( 'Open this picture in the Media Library', 'plainly-accessible' ),
 				'sharedNote'   => __( 'This is in a part of your site that is shared by many pages. Fix it once and it is fixed everywhere.', 'plainly-accessible' ),
 				'ownerSite'    => __( 'You can usually fix this in the Site Editor (Appearance > Editor), where the header, footer and templates live.', 'plainly-accessible' ),
 				'ownerTheme'   => __( 'This comes from your theme. Ask the theme author or your developer to fix it.', 'plainly-accessible' ),
