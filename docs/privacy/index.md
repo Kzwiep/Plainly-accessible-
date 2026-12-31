@@ -4,14 +4,14 @@ title: "Privacy"
 description: "How Plainly Plugins handles your information: what the plugins collect, what this website collects, and how to contact us."
 permalink: /privacy/
 no_cta: true
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 ---
 
 # Privacy
 
 Short version: our plugins check your site inside your own WordPress dashboard, and we don't collect your site's content. Here are the details.
 
-*Last updated: 28 December 2026*
+*Last updated: 31 December 2026*
 
 ## The free plugins
 
@@ -37,6 +37,8 @@ We count visits with [GoatCounter](https://www.goatcounter.com/), a small, priva
 It doesn't use cookies or save anything on your device. GoatCounter uses your IP address for a moment to work out your country and to avoid counting you twice, but it doesn't store it. We can't tell who you are, and we don't sell or share these numbers. You can read [GoatCounter's privacy details](https://www.goatcounter.com/help/privacy).
 
 What you type into our free tools stays in your browser. The counter never receives your text, your colors or your answers.
+
+Our home page shows a small badge from [PeerPush](https://peerpush.com/), a website that lists new products. The picture loads from their website when you scroll near the bottom of the page, so PeerPush can see your IP address and browser, the same way any website you visit can. You can read [PeerPush's privacy policy](https://peerpush.com/privacy).
 
 The site is hosted on GitHub Pages, which may keep standard server logs, such as IP addresses, for security. See [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 

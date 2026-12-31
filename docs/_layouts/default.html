@@ -79,6 +79,9 @@
         </ul>
       </div>
     </div>
+    {% if page.url == "/" %}
+    <p class="footer-badge"><a href="https://peerpush.com/p/plainly-plugins" rel="noopener"><img src="https://peerpush.com/p/plainly-plugins/badge.png" alt="Plainly Plugins on PeerPush" width="230" height="65" loading="lazy" style="width: 230px; height: auto;"></a></p>
+    {% endif %}
     <p class="footer-note">&copy; {{ site.time | date: "%Y" }} Plainly Plugins. Made in Georgia, USA.</p>
   </div>
 </footer>
